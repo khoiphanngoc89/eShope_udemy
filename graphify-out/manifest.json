@@ -1,0 +1,830 @@
+{
+  ".specify/init-options.json": {
+    "mtime": 1793117497.0072107,
+    "seen": 1796082295.1494167,
+    "ast_hash": "3dbb8d96d90de89295ca450c9581ca47",
+    "semantic_hash": "3dbb8d96d90de89295ca450c9581ca47"
+  },
+  ".specify/integration.json": {
+    "mtime": 1793117691.4610834,
+    "seen": 1796082295.1494212,
+    "ast_hash": "5aa3e61b534aaacd0208691c9d3876cf",
+    "semantic_hash": "5aa3e61b534aaacd0208691c9d3876cf"
+  },
+  ".specify/integrations/cursor-agent.manifest.json": {
+    "mtime": 1793117691.4624524,
+    "seen": 1796082295.1494234,
+    "ast_hash": "f2f1a7415acd473b6be0b74222ce9fd1",
+    "semantic_hash": "f2f1a7415acd473b6be0b74222ce9fd1"
+  },
+  ".specify/integrations/generic.manifest.json": {
+    "mtime": 1792901117.010792,
+    "seen": 1796082295.1494243,
+    "ast_hash": "2454a5577af8da7e760efae03eadb1cb",
+    "semantic_hash": "2454a5577af8da7e760efae03eadb1cb"
+  },
+  ".specify/integrations/speckit.manifest.json": {
+    "mtime": 1793117496.9953513,
+    "seen": 1796082295.1494255,
+    "ast_hash": "c8ecd3c05881143b94bdb32220987844",
+    "semantic_hash": "c8ecd3c05881143b94bdb32220987844"
+  },
+  ".specify/memory/.constitution-template.json": {
+    "mtime": 1792901117.2591052,
+    "seen": 1796082295.1494262,
+    "ast_hash": "7e3332a78cec1722b4351c6bf52dfc51",
+    "semantic_hash": "7e3332a78cec1722b4351c6bf52dfc51"
+  },
+  ".specify/scripts/bash/check-prerequisites.sh": {
+    "mtime": 1793117496.8872163,
+    "seen": 1796082295.1494272,
+    "ast_hash": "1e3da665a8cb076af9d7c862dbd84fd5",
+    "semantic_hash": "1e3da665a8cb076af9d7c862dbd84fd5"
+  },
+  ".specify/scripts/bash/common.sh": {
+    "mtime": 1793117496.9093316,
+    "seen": 1796082295.1494281,
+    "ast_hash": "da4d4e4c1b6c52769be18f528c22f362",
+    "semantic_hash": "da4d4e4c1b6c52769be18f528c22f362"
+  },
+  ".specify/scripts/bash/create-new-feature.sh": {
+    "mtime": 1793117496.920315,
+    "seen": 1796082295.1494293,
+    "ast_hash": "10712c1574d33ad2172e1cfa5011a4aa",
+    "semantic_hash": "10712c1574d33ad2172e1cfa5011a4aa"
+  },
+  ".specify/scripts/bash/resolve-template.sh": {
+    "mtime": 1793117496.9353142,
+    "seen": 1796082295.1494303,
+    "ast_hash": "8e3dfe574895c76bb9cd555fea0ce54d",
+    "semantic_hash": "8e3dfe574895c76bb9cd555fea0ce54d"
+  },
+  ".specify/scripts/bash/setup-plan.sh": {
+    "mtime": 1793117496.9412186,
+    "seen": 1796082295.1494312,
+    "ast_hash": "0a509dca68e823ab579ad941bb15691b",
+    "semantic_hash": "0a509dca68e823ab579ad941bb15691b"
+  },
+  ".specify/scripts/bash/setup-tasks.sh": {
+    "mtime": 1793117496.947317,
+    "seen": 1796082295.1494324,
+    "ast_hash": "30ec558a29cb7cee770f6a1238a6e68b",
+    "semantic_hash": "30ec558a29cb7cee770f6a1238a6e68b"
+  },
+  ".specify/workflows/workflow-registry.json": {
+    "mtime": 1792901117.249913,
+    "seen": 1796082295.1494334,
+    "ast_hash": "ed00feb8a6170456b8d41bab0bc75881",
+    "semantic_hash": "ed00feb8a6170456b8d41bab0bc75881"
+  },
+  "deploy/debezium/catalog-product-connector.json": {
+    "mtime": 1793499957.7903786,
+    "seen": 1796082295.1494343,
+    "ast_hash": "be394a2ee1cd5371653a7ff47f56d0d9",
+    "semantic_hash": "be394a2ee1cd5371653a7ff47f56d0d9"
+  },
+  "deploy/grafana/provisioning/dashboards/log-app.json": {
+    "mtime": 1793509242.8260221,
+    "seen": 1796082295.1494353,
+    "ast_hash": "26ced342dcf81598288ff6b003b579ea",
+    "semantic_hash": "26ced342dcf81598288ff6b003b579ea"
+  },
+  "deploy/grafana/provisioning/dashboards/ops-infra.json": {
+    "mtime": 1793515678.5647268,
+    "seen": 1796082295.1494365,
+    "ast_hash": "5d8ef84fe661ee16af29b29fa224dd21",
+    "semantic_hash": "5d8ef84fe661ee16af29b29fa224dd21"
+  },
+  "deploy/k8s/port-forward-localhost.sh": {
+    "mtime": 1793526511.082674,
+    "seen": 1796082295.1494374,
+    "ast_hash": "ee6e1480b6327fc0551b3ad68a689fdc",
+    "semantic_hash": "ee6e1480b6327fc0551b3ad68a689fdc"
+  },
+  "deploy/k8s/viewer/ops-infra.json": {
+    "mtime": 1793528445.678405,
+    "seen": 1796082295.1494386,
+    "ast_hash": "5d8ef84fe661ee16af29b29fa224dd21",
+    "semantic_hash": "5d8ef84fe661ee16af29b29fa224dd21"
+  },
+  "eShop.slnx": {
+    "mtime": 1793118515.5363874,
+    "seen": 1796082295.1494396,
+    "ast_hash": "fc62739e848d08510a942b622532446c",
+    "semantic_hash": "fc62739e848d08510a942b622532446c"
+  },
+  "specs/001-serilog-otel-logging/contracts/logging-configuration.schema.json": {
+    "mtime": 1792912423.6501968,
+    "seen": 1796082295.1494405,
+    "ast_hash": "675c114833caacbb7871ba17c649b166",
+    "semantic_hash": "675c114833caacbb7871ba17c649b166"
+  },
+  "src/BuildingBlocks/BuildBlock.Logging/BuildBlock.Logging.csproj": {
+    "mtime": 1792912752.6879995,
+    "seen": 1796082295.1494412,
+    "ast_hash": "0a4eb031a2e07c6b960cdfe05ec31cc2",
+    "semantic_hash": "0a4eb031a2e07c6b960cdfe05ec31cc2"
+  },
+  "src/BuildingBlocks/BuildBlock.Logging/Enrichers/SensitiveDataEnricher.cs": {
+    "mtime": 1792912804.4060454,
+    "seen": 1796082295.1494427,
+    "ast_hash": "3b538db9a0580bf5fb2f626c00a2ed72",
+    "semantic_hash": "3b538db9a0580bf5fb2f626c00a2ed72"
+  },
+  "src/BuildingBlocks/BuildBlock.Logging/Extensions/LoggingExtensions.cs": {
+    "mtime": 1793449673.2170236,
+    "seen": 1796082295.1494439,
+    "ast_hash": "e2f0bfadb7a90cafb0ee7ac8e0c7e48e",
+    "semantic_hash": "e2f0bfadb7a90cafb0ee7ac8e0c7e48e"
+  },
+  "src/BuildingBlocks/BuildingBlock/Abstractions/Cqrs/ICommand.cs": {
+    "mtime": 1793489956.6294403,
+    "seen": 1796082295.1494448,
+    "ast_hash": "d3233d67e0d96b704f8db6152ced8c63",
+    "semantic_hash": "d3233d67e0d96b704f8db6152ced8c63"
+  },
+  "src/BuildingBlocks/BuildingBlock/Abstractions/Cqrs/ICommandHandler.cs": {
+    "mtime": 1793492534.969567,
+    "seen": 1796082295.1494458,
+    "ast_hash": "cc4ca962e271dac3fc3143ddb779d601",
+    "semantic_hash": "cc4ca962e271dac3fc3143ddb779d601"
+  },
+  "src/BuildingBlocks/BuildingBlock/Abstractions/Cqrs/IQuery.cs": {
+    "mtime": 1793489968.3576345,
+    "seen": 1796082295.149447,
+    "ast_hash": "e5ec62b36956c2cb382eafd22c9c8952",
+    "semantic_hash": "e5ec62b36956c2cb382eafd22c9c8952"
+  },
+  "src/BuildingBlocks/BuildingBlock/Abstractions/Cqrs/IQueryHandler.cs": {
+    "mtime": 1793489976.4436936,
+    "seen": 1796082295.149448,
+    "ast_hash": "79e6126d296dfdb3ac4921a23f041ceb",
+    "semantic_hash": "79e6126d296dfdb3ac4921a23f041ceb"
+  },
+  "src/BuildingBlocks/BuildingBlock/Abstractions/Data/IRepository.cs": {
+    "mtime": 1793497611.215639,
+    "seen": 1796082295.1494486,
+    "ast_hash": "66f3b2872345a57c8cd494a3cb24a089",
+    "semantic_hash": "66f3b2872345a57c8cd494a3cb24a089"
+  },
+  "src/BuildingBlocks/BuildingBlock/Abstractions/Data/IRepositoryQueryBase.cs": {
+    "mtime": 1793497619.1843488,
+    "seen": 1796082295.1494498,
+    "ast_hash": "a877bcecec0c5e0fe0ba5e384fa1a825",
+    "semantic_hash": "a877bcecec0c5e0fe0ba5e384fa1a825"
+  },
+  "src/BuildingBlocks/BuildingBlock/Abstractions/Data/IUnitOfWork.cs": {
+    "mtime": 1793497626.6905615,
+    "seen": 1796082295.1494508,
+    "ast_hash": "64655da3dae968bcf81b89a20e67ce13",
+    "semantic_hash": "64655da3dae968bcf81b89a20e67ce13"
+  },
+  "src/BuildingBlocks/BuildingBlock/Abstractions/IActivable.cs": {
+    "mtime": 1793497793.9459937,
+    "seen": 1796082295.1494517,
+    "ast_hash": "1fcc5a55e4673f2529f3194c33cf6b70",
+    "semantic_hash": "1fcc5a55e4673f2529f3194c33cf6b70"
+  },
+  "src/BuildingBlocks/BuildingBlock/Abstractions/IAuditable.cs": {
+    "mtime": 1793497801.2348194,
+    "seen": 1796082295.1494527,
+    "ast_hash": "3bc4b4f481cd1e334d1a2535d3fac4d9",
+    "semantic_hash": "3bc4b4f481cd1e334d1a2535d3fac4d9"
+  },
+  "src/BuildingBlocks/BuildingBlock/Abstractions/IDeletable.cs": {
+    "mtime": 1793497808.4789705,
+    "seen": 1796082295.1494536,
+    "ast_hash": "4d313dc4b5b64b5640964366dd2409e4",
+    "semantic_hash": "4d313dc4b5b64b5640964366dd2409e4"
+  },
+  "src/BuildingBlocks/BuildingBlock/Behaviors/LoggingAndTelemetryBehavior.cs": {
+    "mtime": 1793462341.3215516,
+    "seen": 1796082295.1494546,
+    "ast_hash": "5e88094e634522f47c73f04a3c33ce37",
+    "semantic_hash": "5e88094e634522f47c73f04a3c33ce37"
+  },
+  "src/BuildingBlocks/BuildingBlock/Behaviors/ValidateBehavior.cs": {
+    "mtime": 1793457486.5393524,
+    "seen": 1796082295.1494555,
+    "ast_hash": "79e6b5511d76fe7068dc68b641c28d12",
+    "semantic_hash": "79e6b5511d76fe7068dc68b641c28d12"
+  },
+  "src/BuildingBlocks/BuildingBlock/BuildingBlock.csproj": {
+    "mtime": 1793502742.7528803,
+    "seen": 1796082295.1494567,
+    "ast_hash": "362798829849d377dad1250d5b0a0b2c",
+    "semantic_hash": "362798829849d377dad1250d5b0a0b2c"
+  },
+  "src/BuildingBlocks/BuildingBlock/Data/GenericRepository.cs": {
+    "mtime": 1793497892.7264688,
+    "seen": 1796082295.1494575,
+    "ast_hash": "e522a01078d91579e455abe960f1f917",
+    "semantic_hash": "e522a01078d91579e455abe960f1f917"
+  },
+  "src/BuildingBlocks/BuildingBlock/Data/Query.cs": {
+    "mtime": 1793497833.8788562,
+    "seen": 1796082295.1494584,
+    "ast_hash": "2d3917d1cada02ece33159019461e361",
+    "semantic_hash": "2d3917d1cada02ece33159019461e361"
+  },
+  "src/BuildingBlocks/BuildingBlock/Data/RepositoryQueryBase.cs": {
+    "mtime": 1793497996.634381,
+    "seen": 1796082295.1494596,
+    "ast_hash": "0a1f5669b61344c7448bc146aa6d6d6e",
+    "semantic_hash": "0a1f5669b61344c7448bc146aa6d6d6e"
+  },
+  "src/BuildingBlocks/BuildingBlock/Data/UnitOfWork.cs": {
+    "mtime": 1793497660.1391797,
+    "seen": 1796082295.1494606,
+    "ast_hash": "849521114f02baf0185df021793751b2",
+    "semantic_hash": "849521114f02baf0185df021793751b2"
+  },
+  "src/BuildingBlocks/BuildingBlock/Exceptions/NotFoundException.cs": {
+    "mtime": 1793440446.1059723,
+    "seen": 1796082295.1494615,
+    "ast_hash": "e0e1c940795a546db5390883d60d8a2f",
+    "semantic_hash": "e0e1c940795a546db5390883d60d8a2f"
+  },
+  "src/BuildingBlocks/BuildingBlock/Exceptions/SearchIndexUnavailableException.cs": {
+    "mtime": 1793547307.7788897,
+    "seen": 1796082295.1494625,
+    "ast_hash": "906bd4cb291812d21371a8b429ced2c2",
+    "semantic_hash": "906bd4cb291812d21371a8b429ced2c2"
+  },
+  "src/BuildingBlocks/BuildingBlock/Exceptions/ServiceUnavailableException.cs": {
+    "mtime": 1793499816.7272508,
+    "seen": 1796082295.1494634,
+    "ast_hash": "4cd8ac1b9a94ccbe4c5e50d2f2899e5e",
+    "semantic_hash": "4cd8ac1b9a94ccbe4c5e50d2f2899e5e"
+  },
+  "src/BuildingBlocks/BuildingBlock/Extensions/CarterExtensions.cs": {
+    "mtime": 1793118581.3079152,
+    "seen": 1796082295.1494648,
+    "ast_hash": "6f5aa39cf6b2da86217b0adc709d6e8a",
+    "semantic_hash": "6f5aa39cf6b2da86217b0adc709d6e8a"
+  },
+  "src/BuildingBlocks/BuildingBlock/Extensions/EndpointExceptionExtension.cs": {
+    "mtime": 1793499818.2061806,
+    "seen": 1796082295.1494656,
+    "ast_hash": "2c2ed9b8747cb2821f373ba5e535cdbb",
+    "semantic_hash": "2c2ed9b8747cb2821f373ba5e535cdbb"
+  },
+  "src/BuildingBlocks/BuildingBlock/Extensions/FluentValidationExtensions.cs": {
+    "mtime": 1793458747.8517733,
+    "seen": 1796082295.1494665,
+    "ast_hash": "7847a4766edd2a3a27dc87685c311b4e",
+    "semantic_hash": "7847a4766edd2a3a27dc87685c311b4e"
+  },
+  "src/BuildingBlocks/BuildingBlock/Extensions/MediatRExtentions.cs": {
+    "mtime": 1793458745.6669862,
+    "seen": 1796082295.1494675,
+    "ast_hash": "9d507fd81c9aba60134a6fca1f2c4114",
+    "semantic_hash": "9d507fd81c9aba60134a6fca1f2c4114"
+  },
+  "src/BuildingBlocks/BuildingBlock/Extensions/OpenTelemetryExtensions.cs": {
+    "mtime": 1793513037.9356933,
+    "seen": 1796082295.1494684,
+    "ast_hash": "ce147d6e86b1f9d28bea0abe1c8c861e",
+    "semantic_hash": "ce147d6e86b1f9d28bea0abe1c8c861e"
+  },
+  "src/BuildingBlocks/BuildingBlock/Extensions/RepositoryExtensions.cs": {
+    "mtime": 1793497669.5682728,
+    "seen": 1796082295.1494694,
+    "ast_hash": "81a1fdfca39d975fa75caecc96827eb4",
+    "semantic_hash": "81a1fdfca39d975fa75caecc96827eb4"
+  },
+  "src/BuildingBlocks/BuildingBlock/Extensions/SearchServiceCollectionExtensions.cs": {
+    "mtime": 1793513023.994684,
+    "seen": 1796082295.14947,
+    "ast_hash": "7d78cedbe9a5cc3f653d00095541362c",
+    "semantic_hash": "7d78cedbe9a5cc3f653d00095541362c"
+  },
+  "src/BuildingBlocks/BuildingBlock/Models/BaseEntity.cs": {
+    "mtime": 1793497866.7615912,
+    "seen": 1796082295.1494713,
+    "ast_hash": "68d33a4949d5db50e4eff3526d972b31",
+    "semantic_hash": "68d33a4949d5db50e4eff3526d972b31"
+  },
+  "src/BuildingBlocks/BuildingBlock/Models/PaginatedResult.cs": {
+    "mtime": 1793547263.5818012,
+    "seen": 1796082295.149472,
+    "ast_hash": "87a4062cbf7bd01cf0f5a5a63df0f4b5",
+    "semantic_hash": "87a4062cbf7bd01cf0f5a5a63df0f4b5"
+  },
+  "src/BuildingBlocks/BuildingBlock/Models/PaginationRequest.cs": {
+    "mtime": 1793547263.5818012,
+    "seen": 1796082295.149473,
+    "ast_hash": "d48971b4e76f878e3baf3ec29cb53879",
+    "semantic_hash": "d48971b4e76f878e3baf3ec29cb53879"
+  },
+  "src/BuildingBlocks/BuildingBlock/Search/ElasticsearchOptions.cs": {
+    "mtime": 1793500401.5866337,
+    "seen": 1796082295.1494744,
+    "ast_hash": "78ab0bebd03a08d1a87aec254b1ed388",
+    "semantic_hash": "78ab0bebd03a08d1a87aec254b1ed388"
+  },
+  "src/BuildingBlocks/BuildingBlock/Search/ElasticsearchSearchStore.cs": {
+    "mtime": 1793547265.4406035,
+    "seen": 1796082295.149475,
+    "ast_hash": "b3ce535042ad3ba6bcd30b34d1affe2e",
+    "semantic_hash": "b3ce535042ad3ba6bcd30b34d1affe2e"
+  },
+  "src/BuildingBlocks/BuildingBlock/Search/ISearchStore.cs": {
+    "mtime": 1793546955.4114282,
+    "seen": 1796082295.149476,
+    "ast_hash": "e1f8c246dd2e7eb825f1c6a6aeaf0c6a",
+    "semantic_hash": "e1f8c246dd2e7eb825f1c6a6aeaf0c6a"
+  },
+  "src/BuildingBlocks/BuildingBlock/Search/InMemorySearchStore.cs": {
+    "mtime": 1793547264.5943503,
+    "seen": 1796082295.1494768,
+    "ast_hash": "980cf470d0988f86daee9bca58f84fe6",
+    "semantic_hash": "980cf470d0988f86daee9bca58f84fe6"
+  },
+  "src/BuildingBlocks/BuildingBlock/Search/KafkaOptions.cs": {
+    "mtime": 1793500408.9493768,
+    "seen": 1796082295.149478,
+    "ast_hash": "4a49da9747040cabdd1c2edee1ac5ce5",
+    "semantic_hash": "4a49da9747040cabdd1c2edee1ac5ce5"
+  },
+  "src/BuildingBlocks/BuildingBlock/Search/SearchIndexer.cs": {
+    "mtime": 1793500423.2160125,
+    "seen": 1796082295.149479,
+    "ast_hash": "190af2348844b83c9ecfca9901925e1a",
+    "semantic_hash": "190af2348844b83c9ecfca9901925e1a"
+  },
+  "src/BuildingBlocks/BuildingBlock/Search/SearchIndexerHostedService.cs": {
+    "mtime": 1793500431.270522,
+    "seen": 1796082295.1494796,
+    "ast_hash": "b8afa38f6ba7b2077da69ffbca680756",
+    "semantic_hash": "b8afa38f6ba7b2077da69ffbca680756"
+  },
+  "src/BuildingBlocks/BuildingBlock/Search/SearchMetrics.cs": {
+    "mtime": 1793513023.994684,
+    "seen": 1796082295.1494808,
+    "ast_hash": "fe1020b85f8ccea648db103e7b3a614d",
+    "semantic_hash": "fe1020b85f8ccea648db103e7b3a614d"
+  },
+  "src/BuildingBlocks/BuildingBlock/Search/SearchQuery.cs": {
+    "mtime": 1793500400.9343686,
+    "seen": 1796082295.1494815,
+    "ast_hash": "ee19a4f9439ba57b2605bc5aea65ac71",
+    "semantic_hash": "ee19a4f9439ba57b2605bc5aea65ac71"
+  },
+  "src/BuildingBlocks/BuildingBlock/Search/UnavailableSearchStore.cs": {
+    "mtime": 1793547331.1109562,
+    "seen": 1796082295.1494825,
+    "ast_hash": "87db47a192eda628a75b9f2b47538fdd",
+    "semantic_hash": "87db47a192eda628a75b9f2b47538fdd"
+  },
+  "src/Services/eShop.Catalog.Api/Abstractions/ICatalogUnitOfWork.cs": {
+    "mtime": 1796081780.2857544,
+    "seen": 1796082295.1494834,
+    "ast_hash": "7824ec1afaaf37fe433ddfa945434a00",
+    "semantic_hash": "7824ec1afaaf37fe433ddfa945434a00"
+  },
+  "src/Services/eShop.Catalog.Api/Abstractions/IImportProductsReader.cs": {
+    "mtime": 1793494200.1860082,
+    "seen": 1796082295.1494844,
+    "ast_hash": "dd4b5a82561ce799f1b69730a887539e",
+    "semantic_hash": "dd4b5a82561ce799f1b69730a887539e"
+  },
+  "src/Services/eShop.Catalog.Api/Data/CatalogUnitOfWork.cs": {
+    "mtime": 1796081780.2877548,
+    "seen": 1796082295.1494853,
+    "ast_hash": "76fd487ddcdbc1fe82e03292dda56284",
+    "semantic_hash": "76fd487ddcdbc1fe82e03292dda56284"
+  },
+  "src/Services/eShop.Catalog.Api/DependencyInjection.cs": {
+    "mtime": 1796081780.289755,
+    "seen": 1796082295.1494863,
+    "ast_hash": "d9ed92c3b7bc87515f74ff41a1039e82",
+    "semantic_hash": "d9ed92c3b7bc87515f74ff41a1039e82"
+  },
+  "src/Services/eShop.Catalog.Api/Exceptions/ProductNotFoundException.cs": {
+    "mtime": 1793456987.9315746,
+    "seen": 1796082295.1494873,
+    "ast_hash": "733e63dd327097787d2eb8c6e7e3c69f",
+    "semantic_hash": "733e63dd327097787d2eb8c6e7e3c69f"
+  },
+  "src/Services/eShop.Catalog.Api/GlobalUsing.cs": {
+    "mtime": 1793547401.4584568,
+    "seen": 1796082295.1494884,
+    "ast_hash": "71029ee042898a0223774e9f62a05455",
+    "semantic_hash": "71029ee042898a0223774e9f62a05455"
+  },
+  "src/Services/eShop.Catalog.Api/Logging/CatalogErrorDocument.cs": {
+    "mtime": 1793508925.4243302,
+    "seen": 1796082295.1494894,
+    "ast_hash": "2120a2be4709d7c0becd6997262c036f",
+    "semantic_hash": "2120a2be4709d7c0becd6997262c036f"
+  },
+  "src/Services/eShop.Catalog.Api/Logging/CatalogErrorLogSinkExtensions.cs": {
+    "mtime": 1793508975.0180027,
+    "seen": 1796082295.1494906,
+    "ast_hash": "f3664c385166bc18f9db5abcee9a87dd",
+    "semantic_hash": "f3664c385166bc18f9db5abcee9a87dd"
+  },
+  "src/Services/eShop.Catalog.Api/Models/Product.cs": {
+    "mtime": 1796081780.2907555,
+    "seen": 1796082295.1494918,
+    "ast_hash": "f52a39f1f96a234bf809ce031cde2863",
+    "semantic_hash": "f52a39f1f96a234bf809ce031cde2863"
+  },
+  "src/Services/eShop.Catalog.Api/Options/DatabaseOptions.cs": {
+    "mtime": 1793115256.3883028,
+    "seen": 1796082295.1494925,
+    "ast_hash": "5c95f6aba5f6af7e80fa331dc001624f",
+    "semantic_hash": "5c95f6aba5f6af7e80fa331dc001624f"
+  },
+  "src/Services/eShop.Catalog.Api/Products/CreateProduct/CreateProductEndpoint.cs": {
+    "mtime": 1796081780.2927554,
+    "seen": 1796082295.1494935,
+    "ast_hash": "c6fca3040a657b498fb4ddb95cc44c63",
+    "semantic_hash": "c6fca3040a657b498fb4ddb95cc44c63"
+  },
+  "src/Services/eShop.Catalog.Api/Products/CreateProduct/CreateProductHandler.cs": {
+    "mtime": 1796081780.2937553,
+    "seen": 1796082295.1494942,
+    "ast_hash": "e9525d84e109e264fd449904d9521962",
+    "semantic_hash": "e9525d84e109e264fd449904d9521962"
+  },
+  "src/Services/eShop.Catalog.Api/Products/GetById/GetByIdEndpoint.cs": {
+    "mtime": 1796081780.2947555,
+    "seen": 1796082295.1494954,
+    "ast_hash": "cf6f884cdd5bf7092e41672e0eca81bf",
+    "semantic_hash": "cf6f884cdd5bf7092e41672e0eca81bf"
+  },
+  "src/Services/eShop.Catalog.Api/Products/GetById/GetByIdHandler.cs": {
+    "mtime": 1793547409.9036086,
+    "seen": 1796082295.1494963,
+    "ast_hash": "37e97a2b5c341623ceb648c1ae4d7704",
+    "semantic_hash": "37e97a2b5c341623ceb648c1ae4d7704"
+  },
+  "src/Services/eShop.Catalog.Api/Products/GetProducts/GetProductsEndpoint.cs": {
+    "mtime": 1796081780.295755,
+    "seen": 1796082295.1494973,
+    "ast_hash": "bc7dd76eb7dbf2de2fd5a4d0d954e3af",
+    "semantic_hash": "bc7dd76eb7dbf2de2fd5a4d0d954e3af"
+  },
+  "src/Services/eShop.Catalog.Api/Products/GetProducts/GetProductsHandler.cs": {
+    "mtime": 1796081780.2967544,
+    "seen": 1796082295.1494985,
+    "ast_hash": "5ae6bd102ccba6fba27c7446201bdd5a",
+    "semantic_hash": "5ae6bd102ccba6fba27c7446201bdd5a"
+  },
+  "src/Services/eShop.Catalog.Api/Products/ImportProducts/ImportProductsEndpoint.cs": {
+    "mtime": 1796081780.298753,
+    "seen": 1796082295.1494994,
+    "ast_hash": "20241ffb7bf2fe801d037d7d849701c9",
+    "semantic_hash": "20241ffb7bf2fe801d037d7d849701c9"
+  },
+  "src/Services/eShop.Catalog.Api/Products/ImportProducts/ImportProductsHandler.cs": {
+    "mtime": 1796081780.3424823,
+    "seen": 1796082295.1495004,
+    "ast_hash": "4c74de76aa58bfe7fdfeba004a73cdeb",
+    "semantic_hash": "4c74de76aa58bfe7fdfeba004a73cdeb"
+  },
+  "src/Services/eShop.Catalog.Api/Products/UpdateProduct/UpdateProductEndpoint.cs": {
+    "mtime": 1796081780.3459978,
+    "seen": 1796082295.149501,
+    "ast_hash": "bbb9fd10da910964f42e593effd7b571",
+    "semantic_hash": "bbb9fd10da910964f42e593effd7b571"
+  },
+  "src/Services/eShop.Catalog.Api/Products/UpdateProduct/UpdateProductHandler.cs": {
+    "mtime": 1796081780.3473268,
+    "seen": 1796082295.1495023,
+    "ast_hash": "ae47467c092f95c0241f436ae62110dd",
+    "semantic_hash": "ae47467c092f95c0241f436ae62110dd"
+  },
+  "src/Services/eShop.Catalog.Api/Program.cs": {
+    "mtime": 1793449839.8736367,
+    "seen": 1796082295.149503,
+    "ast_hash": "a3440f1f049f229893d1ba4477004153",
+    "semantic_hash": "a3440f1f049f229893d1ba4477004153"
+  },
+  "src/Services/eShop.Catalog.Api/Properties/launchSettings.json": {
+    "mtime": 1792937860.425168,
+    "seen": 1796082295.149504,
+    "ast_hash": "b567d7666ead0c0090436ddf8765521e",
+    "semantic_hash": "b567d7666ead0c0090436ddf8765521e"
+  },
+  "src/Services/eShop.Catalog.Api/Search/CatalogSearchMetrics.cs": {
+    "mtime": 1793500468.7670162,
+    "seen": 1796082295.1495051,
+    "ast_hash": "33a3e54e3699b16a059140aed0152d89",
+    "semantic_hash": "33a3e54e3699b16a059140aed0152d89"
+  },
+  "src/Services/eShop.Catalog.Api/Services/ImportProductsReader.cs": {
+    "mtime": 1793494193.4167,
+    "seen": 1796082295.1495068,
+    "ast_hash": "c9b78c10feec14c2b09ca8e21d794b81",
+    "semantic_hash": "c9b78c10feec14c2b09ca8e21d794b81"
+  },
+  "src/Services/eShop.Catalog.Api/appsettings.Development.json": {
+    "mtime": 1793116288.8989654,
+    "seen": 1796082295.1495078,
+    "ast_hash": "87ff65205e7b6b159132f56fe6e20b7d",
+    "semantic_hash": "87ff65205e7b6b159132f56fe6e20b7d"
+  },
+  "src/Services/eShop.Catalog.Api/appsettings.json": {
+    "mtime": 1793508935.9282777,
+    "seen": 1796082295.1495087,
+    "ast_hash": "85a1c5a8dba92f9faa64d88b43304dbc",
+    "semantic_hash": "85a1c5a8dba92f9faa64d88b43304dbc"
+  },
+  "src/Services/eShop.Catalog.Api/eShop.Catalog.Api.csproj": {
+    "mtime": 1793508936.195549,
+    "seen": 1796082295.1495097,
+    "ast_hash": "ab4f1b0da99e338a924fb205a9054060",
+    "semantic_hash": "ab4f1b0da99e338a924fb205a9054060"
+  },
+  "tests/BuildingBlocks/BuildBlock.Logging.Tests/AssemblyInfo.cs": {
+    "mtime": 1792912849.531548,
+    "seen": 1796082295.1495109,
+    "ast_hash": "4c8946c15da46027b830102a840e550b",
+    "semantic_hash": "4c8946c15da46027b830102a840e550b"
+  },
+  "tests/BuildingBlocks/BuildBlock.Logging.Tests/BuildBlock.Logging.Tests.csproj": {
+    "mtime": 1792912751.6261258,
+    "seen": 1796082295.149512,
+    "ast_hash": "33c40ae84d8bfb5375cd006c443397ab",
+    "semantic_hash": "33c40ae84d8bfb5375cd006c443397ab"
+  },
+  "tests/BuildingBlocks/BuildBlock.Logging.Tests/GlobalUsings.cs": {
+    "mtime": 1792912786.1489053,
+    "seen": 1796082295.149513,
+    "ast_hash": "c3e519221de089efbc6b81008eceeb7c",
+    "semantic_hash": "c3e519221de089efbc6b81008eceeb7c"
+  },
+  "tests/BuildingBlocks/BuildBlock.Logging.Tests/LoggingConfigurationTests.cs": {
+    "mtime": 1792912866.0650034,
+    "seen": 1796082295.149514,
+    "ast_hash": "d9865ae24e863b7b2e44bde1738b2598",
+    "semantic_hash": "d9865ae24e863b7b2e44bde1738b2598"
+  },
+  "tests/BuildingBlocks/BuildBlock.Logging.Tests/LoggingEnableTests.cs": {
+    "mtime": 1792912883.388964,
+    "seen": 1796082295.149515,
+    "ast_hash": "25b82b2ee493e9d8df7fa3b5923f251d",
+    "semantic_hash": "25b82b2ee493e9d8df7fa3b5923f251d"
+  },
+  "tests/BuildingBlocks/BuildBlock.Logging.Tests/LoggingRedactionTests.cs": {
+    "mtime": 1792912766.1066718,
+    "seen": 1796082295.149516,
+    "ast_hash": "c95ce9cc97ce2a106bdb15d550b3545e",
+    "semantic_hash": "c95ce9cc97ce2a106bdb15d550b3545e"
+  },
+  "tests/BuildingBlocks/BuildBlock.Logging.Tests/Support/CollectingSink.cs": {
+    "mtime": 1792912757.6019492,
+    "seen": 1796082295.149517,
+    "ast_hash": "c13dfe17bf3e4d834831d950defbda9a",
+    "semantic_hash": "c13dfe17bf3e4d834831d950defbda9a"
+  },
+  "tests/BuildingBlocks/BuildBlock.Logging.Tests/Support/LoggingTestHost.cs": {
+    "mtime": 1792912882.9823012,
+    "seen": 1796082295.1495178,
+    "ast_hash": "79214849e6b085759c6ce1bd96da8c8a",
+    "semantic_hash": "79214849e6b085759c6ce1bd96da8c8a"
+  },
+  "tests/BuildingBlocks/BuildBlock.Logging.Tests/TraceCorrelationTests.cs": {
+    "mtime": 1793449673.2403033,
+    "seen": 1796082295.149519,
+    "ast_hash": "6f06e0e3380bce33678323b2acebcf7a",
+    "semantic_hash": "6f06e0e3380bce33678323b2acebcf7a"
+  },
+  "tests/BuildingBlocks/BuildingBlock.Tests/AddAppCarterTests.cs": {
+    "mtime": 1793118598.664167,
+    "seen": 1796082295.1495197,
+    "ast_hash": "aaf21cd3fddb674caffa4ab80240ea43",
+    "semantic_hash": "aaf21cd3fddb674caffa4ab80240ea43"
+  },
+  "tests/BuildingBlocks/BuildingBlock.Tests/BaseEntityTests.cs": {
+    "mtime": 1793463167.7560625,
+    "seen": 1796082295.1495206,
+    "ast_hash": "92e342904e10b568d28db9258269c3be",
+    "semantic_hash": "92e342904e10b568d28db9258269c3be"
+  },
+  "tests/BuildingBlocks/BuildingBlock.Tests/BaseQueryTests.cs": {
+    "mtime": 1793493727.0065012,
+    "seen": 1796082295.1495216,
+    "ast_hash": "09aef6231ccb0446297f97a99070d740",
+    "semantic_hash": "09aef6231ccb0446297f97a99070d740"
+  },
+  "tests/BuildingBlocks/BuildingBlock.Tests/BuildingBlock.Tests.csproj": {
+    "mtime": 1793118514.3236365,
+    "seen": 1796082295.1495228,
+    "ast_hash": "4f81b0c485b13fc54504a858940844d7",
+    "semantic_hash": "4f81b0c485b13fc54504a858940844d7"
+  },
+  "tests/BuildingBlocks/BuildingBlock.Tests/CommandHandlingTests.cs": {
+    "mtime": 1793493727.0277455,
+    "seen": 1796082295.1495235,
+    "ast_hash": "3cb088c3199e32316d754b88880f5622",
+    "semantic_hash": "3cb088c3199e32316d754b88880f5622"
+  },
+  "tests/BuildingBlocks/BuildingBlock.Tests/GlobalUsings.cs": {
+    "mtime": 1793118529.7655632,
+    "seen": 1796082295.1495245,
+    "ast_hash": "6f72a02c8d7ed24d6ac7672331ef4dd4",
+    "semantic_hash": "6f72a02c8d7ed24d6ac7672331ef4dd4"
+  },
+  "tests/BuildingBlocks/BuildingBlock.Tests/LoggingAndTelemetryBehaviorTests.cs": {
+    "mtime": 1793501656.2665236,
+    "seen": 1796082295.1495252,
+    "ast_hash": "d770b6765c06478441ef1d42560bc7b1",
+    "semantic_hash": "d770b6765c06478441ef1d42560bc7b1"
+  },
+  "tests/BuildingBlocks/BuildingBlock.Tests/PaginatedResultTests.cs": {
+    "mtime": 1793547235.7785938,
+    "seen": 1796082295.1495264,
+    "ast_hash": "dbd2c5b1f522bc925e01b727c5845739",
+    "semantic_hash": "dbd2c5b1f522bc925e01b727c5845739"
+  },
+  "tests/BuildingBlocks/BuildingBlock.Tests/RequestTraceTests.cs": {
+    "mtime": 1793513004.129315,
+    "seen": 1796082295.149527,
+    "ast_hash": "5e4e25bc5446cccd3479b1648461503a",
+    "semantic_hash": "5e4e25bc5446cccd3479b1648461503a"
+  },
+  "tests/BuildingBlocks/BuildingBlock.Tests/SearchStoreTests.cs": {
+    "mtime": 1793546902.1454377,
+    "seen": 1796082295.149528,
+    "ast_hash": "e86762e5d83c1d8f59e590501350294c",
+    "semantic_hash": "e86762e5d83c1d8f59e590501350294c"
+  },
+  "tests/BuildingBlocks/BuildingBlock.Tests/Support/TestCarterModule.cs": {
+    "mtime": 1793118581.7294497,
+    "seen": 1796082295.1495287,
+    "ast_hash": "eeb43c6fb8fbc32c3c9dbfe1744b55dc",
+    "semantic_hash": "eeb43c6fb8fbc32c3c9dbfe1744b55dc"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/CatalogApiMetricsTests.cs": {
+    "mtime": 1796081780.3513353,
+    "seen": 1796082295.14953,
+    "ast_hash": "db45098783c4bc4c672c993fa4a6e4d0",
+    "semantic_hash": "db45098783c4bc4c672c993fa4a6e4d0"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/CatalogErrorDocumentTests.cs": {
+    "mtime": 1796081780.3533356,
+    "seen": 1796082295.149531,
+    "ast_hash": "b9e0018613d6973e9cfd1043d91e30a6",
+    "semantic_hash": "b9e0018613d6973e9cfd1043d91e30a6"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/CatalogProductSearchIntegrationTests.cs": {
+    "mtime": 1796081780.3553374,
+    "seen": 1796082295.1495316,
+    "ast_hash": "29666482209b272f6670b397d9454952",
+    "semantic_hash": "29666482209b272f6670b397d9454952"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/CatalogSearchMetricsTests.cs": {
+    "mtime": 1796081780.3583364,
+    "seen": 1796082295.1495326,
+    "ast_hash": "7c4b83e0935739d3e41ee912ebb0d3d8",
+    "semantic_hash": "7c4b83e0935739d3e41ee912ebb0d3d8"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/CatalogStartupTests.cs": {
+    "mtime": 1796081780.359336,
+    "seen": 1796082295.1495337,
+    "ast_hash": "736a0b05ceaf056984beedecffc064b8",
+    "semantic_hash": "736a0b05ceaf056984beedecffc064b8"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/CatalogUnitOfWorkTests.cs": {
+    "mtime": 1796081780.3613362,
+    "seen": 1796082295.1495347,
+    "ast_hash": "b7e28cb1b2839e2379edc1d4e2b5d723",
+    "semantic_hash": "b7e28cb1b2839e2379edc1d4e2b5d723"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/CreateProductEndpointTests.cs": {
+    "mtime": 1796081780.3673365,
+    "seen": 1796082295.1495354,
+    "ast_hash": "7a45a97b4712b68b0000ad3776304102",
+    "semantic_hash": "7a45a97b4712b68b0000ad3776304102"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/CreateProductHandlerTests.cs": {
+    "mtime": 1796081780.3703349,
+    "seen": 1796082295.1495366,
+    "ast_hash": "f1b64df853e9fa3f268fff69323c9c94",
+    "semantic_hash": "f1b64df853e9fa3f268fff69323c9c94"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/GenericRepositoryTests.cs": {
+    "mtime": 1796081780.3713365,
+    "seen": 1796082295.1495373,
+    "ast_hash": "cb175a46eab92703b188c93fb1c8a5e1",
+    "semantic_hash": "cb175a46eab92703b188c93fb1c8a5e1"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/GetByIdEndpointTests.cs": {
+    "mtime": 1796081780.3733356,
+    "seen": 1796082295.1495383,
+    "ast_hash": "3057e1318ef5165c8d997800d9831ff1",
+    "semantic_hash": "3057e1318ef5165c8d997800d9831ff1"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/GetByIdHandlerTests.cs": {
+    "mtime": 1796081780.3743355,
+    "seen": 1796082295.1495392,
+    "ast_hash": "582e7543b887558e6775e520612bcdb9",
+    "semantic_hash": "582e7543b887558e6775e520612bcdb9"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/GetProductsEndpointTests.cs": {
+    "mtime": 1796081780.376335,
+    "seen": 1796082295.1495402,
+    "ast_hash": "38b8434f5c67960b2b77c3f4c059f16f",
+    "semantic_hash": "38b8434f5c67960b2b77c3f4c059f16f"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/GetProductsHandlerTests.cs": {
+    "mtime": 1796081780.377338,
+    "seen": 1796082295.1495411,
+    "ast_hash": "6b5eb32015ef0229f7f4ee107c7251b1",
+    "semantic_hash": "6b5eb32015ef0229f7f4ee107c7251b1"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/GlobalUsings.cs": {
+    "mtime": 1796081780.378337,
+    "seen": 1796082295.1495419,
+    "ast_hash": "6f72a02c8d7ed24d6ac7672331ef4dd4",
+    "semantic_hash": "6f72a02c8d7ed24d6ac7672331ef4dd4"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/HybridLogCollectorFailOpenTests.cs": {
+    "mtime": 1796081780.3797035,
+    "seen": 1796082295.1495428,
+    "ast_hash": "7838460cb9ccb7c2b50e75507a74de6a",
+    "semantic_hash": "7838460cb9ccb7c2b50e75507a74de6a"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/HybridLogCollectorRulesTests.cs": {
+    "mtime": 1796081780.3852184,
+    "seen": 1796082295.149544,
+    "ast_hash": "bb074d8170f32c2649f26b7194ff02e4",
+    "semantic_hash": "bb074d8170f32c2649f26b7194ff02e4"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/HybridObservabilityFailOpenTests.cs": {
+    "mtime": 1796081780.3882172,
+    "seen": 1796082295.149545,
+    "ast_hash": "c5db69182141f5c84bd6fc3049789985",
+    "semantic_hash": "c5db69182141f5c84bd6fc3049789985"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/HybridObservabilityRulesTests.cs": {
+    "mtime": 1796081780.3912177,
+    "seen": 1796082295.1495457,
+    "ast_hash": "ea373eacc39d2cbce8f1beba03e0182a",
+    "semantic_hash": "ea373eacc39d2cbce8f1beba03e0182a"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/ImportProductsReaderTests.cs": {
+    "mtime": 1796081780.3942175,
+    "seen": 1796082295.1495469,
+    "ast_hash": "2d7654decff3eeca2ce483fdcde96f4f",
+    "semantic_hash": "2d7654decff3eeca2ce483fdcde96f4f"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/LocalK8sRulesTests.cs": {
+    "mtime": 1796081780.396217,
+    "seen": 1796082295.1495478,
+    "ast_hash": "b7ecea3206b03c4ce5988ef61b7a6bb1",
+    "semantic_hash": "b7ecea3206b03c4ce5988ef61b7a6bb1"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/OpenApiDocumentTests.cs": {
+    "mtime": 1796081780.3972178,
+    "seen": 1796082295.1495485,
+    "ast_hash": "3570650918c44a7f29ddbc1496c7b5a2",
+    "semantic_hash": "3570650918c44a7f29ddbc1496c7b5a2"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/ProductSearchIndexerTests.cs": {
+    "mtime": 1796081780.3982174,
+    "seen": 1796082295.1495495,
+    "ast_hash": "b5aac499b70ea2590343604048da54a2",
+    "semantic_hash": "b5aac499b70ea2590343604048da54a2"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/Support/CatalogApiFactory.cs": {
+    "mtime": 1796081780.437173,
+    "seen": 1796082295.1495504,
+    "ast_hash": "0d33e937b1b21de85cb77803169db2a6",
+    "semantic_hash": "0d33e937b1b21de85cb77803169db2a6"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/Support/InMemoryDocumentSession.cs": {
+    "mtime": 1796081780.5275567,
+    "seen": 1796082295.1495514,
+    "ast_hash": "4fed4ef480cdd66a9f8e797eafa13c2c",
+    "semantic_hash": "4fed4ef480cdd66a9f8e797eafa13c2c"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/Support/RepoRoot.cs": {
+    "mtime": 1796081780.5315652,
+    "seen": 1796082295.149552,
+    "ast_hash": "5b74c5ccd970b467e3617318e0a606ac",
+    "semantic_hash": "5b74c5ccd970b467e3617318e0a606ac"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/UnitOfWorkTests.cs": {
+    "mtime": 1796081780.533892,
+    "seen": 1796082295.149553,
+    "ast_hash": "37584a6670f685fff8e717497938a069",
+    "semantic_hash": "37584a6670f685fff8e717497938a069"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/UpdateProductHandlerTests.cs": {
+    "mtime": 1796081780.535365,
+    "seen": 1796082295.1495543,
+    "ast_hash": "67f4ee6516bdba5a14ede853b532e451",
+    "semantic_hash": "67f4ee6516bdba5a14ede853b532e451"
+  },
+  "tests/Services/eShop.Catalog.Api.Tests/eShop.Catalog.Api.Tests.csproj": {
+    "mtime": 1793118513.0374105,
+    "seen": 1796082295.149555,
+    "ast_hash": "3c19373686de43b0b2002c05704cb244",
+    "semantic_hash": "3c19373686de43b0b2002c05704cb244"
+  }
+}
