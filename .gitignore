@@ -542,6 +542,7 @@ eshop-catalog-api-local.tar
 /.claude/
 /.cursor/
 /.specify/
+/.agents/
 /graphify-out/
 /graphify_out/
 /specs/
