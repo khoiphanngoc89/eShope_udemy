@@ -1,4 +1,4 @@
-using BuildingBlock.Data;
+using BuildingBlock.Core.Data;
 using eShop.Catalog.Api.Abstractions;
 using eShop.Catalog.Api.Data;
 using eShop.Catalog.Api.Models;

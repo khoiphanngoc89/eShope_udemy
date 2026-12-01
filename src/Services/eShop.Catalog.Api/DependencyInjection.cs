@@ -1,6 +1,6 @@
 using BuildBlock.Logging.Extensions;
-using BuildingBlock.Extensions;
-using BuildingBlock.Search;
+using BuildingBlock.Core.Extensions;
+using BuildingBlock.Core.Search;
 using eShop.Catalog.Api.Data;
 using eShop.Catalog.Api.Logging;
 using eShop.Catalog.Api.Search;
@@ -9,7 +9,7 @@ using Microsoft.Extensions.Options;
 using eShop.Catalog.Api.Options;
 using JasperFx;
 using JasperFx.OpenTelemetry;
-using BuildingBlock.Abstractions.Data;
+using BuildingBlock.Core.Abstractions.Data;
 using OpenTelemetry.Metrics;
 
 namespace eShop.Catalog.Api;

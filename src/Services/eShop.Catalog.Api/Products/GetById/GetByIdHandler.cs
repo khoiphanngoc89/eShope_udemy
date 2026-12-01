@@ -1,4 +1,4 @@
-using BuildingBlock.Search;
+using BuildingBlock.Core.Search;
 using eShop.Catalog.Api.Exceptions;
 
 namespace eShop.Catalog.Api.Products.GetById;

@@ -32,7 +32,7 @@ Client  →  catalogapi :8080 (published :5000)  →  catalogdb :5432 (Marten)
 eShop.slnx
 src/
   BuildingBlocks/
-    BuildingBlock/          CQRS (ICommand / IQuery) + AddAppCarter()
+    BuildingBlock.Core/     CQRS (ICommand / IQuery) + AddAppCarter()
     BuildBlock.Logging/     Serilog + OTLP; AddAppLogging()
   Services/
     eShop.Catalog.Api/      HTTP API, Marten, product create/update/get/browse
@@ -48,7 +48,7 @@ specs/                      Feature specs, plans, contracts
 
 | Project | Role |
 |---------|------|
-| `BuildingBlock` | MediatR command/query markers; Carter module registration |
+| `BuildingBlock.Core` | MediatR command/query markers; Carter module registration |
 | `BuildBlock.Logging` | Shared logging. Each service owns `Serilog` in its own `appsettings.json` |
 | `eShop.Catalog.Api` | Public Catalog HTTP API |
 
@@ -70,7 +70,7 @@ dotnet restore eShop.slnx
 
 | Project | Package | Version | Role |
 |---------|---------|---------|------|
-| `BuildingBlock` | Carter | 10.0.0 | HTTP modules |
+| `BuildingBlock.Core` | Carter | 10.0.0 | HTTP modules |
 | | MediatR | 12.5.0 | Commands / queries |
 | | Marten | 9.54.2 | Catalog store (PostgreSQL) |
 | | FluentValidation | 12.2.0 | Request validation |

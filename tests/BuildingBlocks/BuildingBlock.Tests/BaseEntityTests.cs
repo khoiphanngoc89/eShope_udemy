@@ -1,6 +1,6 @@
-using BuildingBlock.Models;
+using BuildingBlock.Core.Models;
 
-namespace BuildingBlock.Tests;
+namespace BuildingBlock.Core.Tests;
 
 public class BaseEntityTests
 {

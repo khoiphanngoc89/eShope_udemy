@@ -1,4 +1,4 @@
-using BuildingBlock.Search;
+using BuildingBlock.Core.Search;
 using eShop.Catalog.Api.Models;
 using eShop.Catalog.Api.Products.CreateProduct;
 using eShop.Catalog.Api.Tests.Support;

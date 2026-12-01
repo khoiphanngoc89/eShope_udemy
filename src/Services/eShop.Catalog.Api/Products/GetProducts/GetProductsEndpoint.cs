@@ -1,5 +1,5 @@
-using BuildingBlock.Extensions;
-using BuildingBlock.Models;
+using BuildingBlock.Core.Extensions;
+using BuildingBlock.Core.Models;
 
 namespace eShop.Catalog.Api.Products.GetProducts;
 

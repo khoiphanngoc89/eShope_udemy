@@ -537,3 +537,12 @@ kubeconfig*
 
 # Local Catalog image tar for k3s import (dotnet publish /t:PublishContainer)
 eshop-catalog-api-local.tar
+
+# Local agent tooling, generated analysis, and planning files
+/.claude/
+/.cursor/
+/.specify/
+/graphify-out/
+/graphify_out/
+/specs/
+/specify/

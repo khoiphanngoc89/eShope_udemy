@@ -1,9 +1,9 @@
 using System.Diagnostics;
-using BuildingBlock.Behaviors;
-using BuildingBlock.Abstractions.Cqrs;
+using BuildingBlock.Core.Behaviors;
+using BuildingBlock.Core.Abstractions.Cqrs;
 using Microsoft.Extensions.Logging;
 
-namespace BuildingBlock.Tests;
+namespace BuildingBlock.Core.Tests;
 
 public class LoggingAndTelemetryBehaviorTests
 {

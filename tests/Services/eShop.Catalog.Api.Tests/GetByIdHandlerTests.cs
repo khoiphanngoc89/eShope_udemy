@@ -1,5 +1,5 @@
-using BuildingBlock.Exceptions;
-using BuildingBlock.Search;
+using BuildingBlock.Core.Exceptions;
+using BuildingBlock.Core.Search;
 using eShop.Catalog.Api.Exceptions;
 using eShop.Catalog.Api.Models;
 using eShop.Catalog.Api.Products.GetById;

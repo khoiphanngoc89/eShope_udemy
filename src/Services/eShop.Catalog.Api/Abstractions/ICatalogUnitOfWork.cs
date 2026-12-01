@@ -1,5 +1,5 @@
-using BuildingBlock.Abstractions.Data;
-using BuildingBlock.Data;
+using BuildingBlock.Core.Abstractions.Data;
+using BuildingBlock.Core.Data;
 
 namespace eShop.Catalog.Api.Abstractions;
 

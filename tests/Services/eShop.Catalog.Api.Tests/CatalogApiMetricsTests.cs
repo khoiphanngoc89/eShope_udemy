@@ -12,7 +12,7 @@ public class CatalogApiMetricsTests
             RepoRoot.Path,
             "src",
             "BuildingBlocks",
-            "BuildingBlock",
+            "BuildingBlock.Core",
             "Extensions",
             "OpenTelemetryExtensions.cs");
         var catalogPath = Path.Combine(

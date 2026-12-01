@@ -1,4 +1,4 @@
-using BuildingBlock.Search;
+using BuildingBlock.Core.Search;
 using eShop.Catalog.Api.Models;
 using Marten;
 using Microsoft.AspNetCore.Hosting;

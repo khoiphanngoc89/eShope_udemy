@@ -1,5 +1,5 @@
 using System.Text.Json;
-using BuildingBlock.Search;
+using BuildingBlock.Core.Search;
 using eShop.Catalog.Api.Models;
 using Microsoft.Extensions.Logging.Abstractions;
 

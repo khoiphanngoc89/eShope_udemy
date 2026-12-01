@@ -1,4 +1,4 @@
-using BuildingBlock.Extensions;
+using BuildingBlock.Core.Extensions;
 using eShop.Catalog.Api.Exceptions;
 
 namespace eShop.Catalog.Api.Products.UpdateProduct;

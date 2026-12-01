@@ -1,4 +1,4 @@
-using BuildingBlock.Exceptions;
+using BuildingBlock.Core.Exceptions;
 
 namespace eShop.Catalog.Api.Exceptions;
 

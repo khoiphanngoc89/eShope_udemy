@@ -1,8 +1,8 @@
-using BuildingBlock.Abstractions.Cqrs;
-using BuildingBlock.Data;
-using BuildingBlock.Models;
+using BuildingBlock.Core.Abstractions.Cqrs;
+using BuildingBlock.Core.Data;
+using BuildingBlock.Core.Models;
 
-namespace BuildingBlock.Tests;
+namespace BuildingBlock.Core.Tests;
 
 public class QueryTests
 {

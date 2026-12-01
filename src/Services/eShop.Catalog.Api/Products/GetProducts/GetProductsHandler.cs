@@ -1,8 +1,8 @@
 using System.Diagnostics;
 using System.Text.Json.Serialization;
-using BuildingBlock.Exceptions;
-using BuildingBlock.Models;
-using BuildingBlock.Search;
+using BuildingBlock.Core.Exceptions;
+using BuildingBlock.Core.Models;
+using BuildingBlock.Core.Search;
 using eShop.Catalog.Api.Search;
 using FluentValidation;
 

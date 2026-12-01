@@ -1,4 +1,4 @@
-using BuildingBlock.Extensions;
+using BuildingBlock.Core.Extensions;
 
 namespace eShop.Catalog.Api.Products.GetById;
 

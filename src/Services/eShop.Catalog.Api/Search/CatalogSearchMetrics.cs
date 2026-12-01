@@ -1,4 +1,4 @@
-using BuildingBlock.Search;
+using BuildingBlock.Core.Search;
 
 namespace eShop.Catalog.Api.Search;
 

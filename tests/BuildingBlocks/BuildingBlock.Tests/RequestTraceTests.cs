@@ -1,10 +1,10 @@
 using System.Diagnostics;
-using BuildingBlock.Extensions;
+using BuildingBlock.Core.Extensions;
 using Microsoft.Extensions.DependencyInjection;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Trace;
 
-namespace BuildingBlock.Tests;
+namespace BuildingBlock.Core.Tests;
 
 public class RequestTraceTests
 {

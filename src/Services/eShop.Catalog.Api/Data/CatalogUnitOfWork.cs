@@ -1,4 +1,4 @@
-using BuildingBlock.Abstractions.Data;
+using BuildingBlock.Core.Abstractions.Data;
 
 namespace eShop.Catalog.Api.Data;
 

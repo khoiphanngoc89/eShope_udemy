@@ -1,8 +1,8 @@
-using BuildingBlock.Abstractions.Cqrs;
+using BuildingBlock.Core.Abstractions.Cqrs;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace BuildingBlock.Tests;
+namespace BuildingBlock.Core.Tests;
 
 public class CommandHandlingTests
 {
