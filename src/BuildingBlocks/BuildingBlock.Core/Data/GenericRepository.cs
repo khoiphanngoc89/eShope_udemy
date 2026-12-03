@@ -4,26 +4,22 @@ using Marten;
 
 namespace BuildingBlock.Core.Data;
 
-public class GenericRepository<T>(IDocumentSession session) : RepositoryQueryBase<T>(session), IRepository<T>
+public abstract class GenericRepository<T>(IDocumentSession session) : RepositoryQueryBase<T>(session), IRepository<T>
     where T : BaseEntity
 {
-    public void Create(T entity)
+    public void Create(T entity) => Store(entity, now => entity.CreatedAt = now);
+
+    public void Update(T entity) => Store(entity);
+
+    public void Delete(T entity) => Store(entity, _ => entity.IsDeleted = true);
+
+    private void Store(T entity, Action<DateTimeOffset>? change = null)
     {
+        var documentSession = Session; // throws once disposed, before the entity is touched
         var now = DateTimeOffset.UtcNow;
-        entity.CreatedAt = now;
+        change?.Invoke(now);
         entity.LastModified = now;
-        Session.Store(entity);
-    }
-
-    public void Update(T entity)
-    {
-        entity.LastModified = DateTimeOffset.UtcNow;
-        Session.Store(entity);
-    }
-
-    public void Delete(T entity)
-    {
-        entity.IsDeleted = true;
-        Update(entity);
+        T[] entities = [entity];
+        documentSession.Store(entities);
     }
 }

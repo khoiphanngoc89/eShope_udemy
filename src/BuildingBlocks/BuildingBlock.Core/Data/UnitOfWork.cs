@@ -1,25 +1,30 @@
 using BuildingBlock.Core.Abstractions.Data;
-using BuildingBlock.Core.Models;
 using Marten;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace BuildingBlock.Core.Data;
 
-public class UnitOfWork(IDocumentSession session) : IUnitOfWork
+public abstract class UnitOfWork(IDocumentSession session, IServiceProvider serviceProvider)
+    : DocumentSessionBase(session), IUnitOfWork
 {
-    private readonly Dictionary<Type, object> _repositories = new();
+    private IServiceProvider? _serviceProvider = serviceProvider;
 
-    public IRepository<T> Repository<T>() where T : BaseEntity
+    protected TRepository GetRepository<TRepository>() where TRepository : class
     {
-        if (_repositories.TryGetValue(typeof(T), out var existing))
-        {
-            return (IRepository<T>)existing;
-        }
-
-        IRepository<T> repository = new GenericRepository<T>(session);
-        _repositories[typeof(T)] = repository;
-        return repository;
+        ObjectDisposedException.ThrowIf(_serviceProvider is null, this);
+        return _serviceProvider.GetRequiredService<TRepository>();
     }
 
     public Task SaveChangesAsync(CancellationToken cancellationToken = default) =>
-        session.SaveChangesAsync(cancellationToken);
+        Session.SaveChangesAsync(cancellationToken);
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            _serviceProvider = null;
+        }
+
+        base.Dispose(disposing);
+    }
 }

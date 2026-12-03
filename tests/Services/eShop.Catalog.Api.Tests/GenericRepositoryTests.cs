@@ -1,4 +1,4 @@
-using BuildingBlock.Core.Data;
+using eShop.Catalog.Api.Data.Repositories;
 using eShop.Catalog.Api.Models;
 using eShop.Catalog.Api.Tests.Support;
 
@@ -12,7 +12,7 @@ public class GenericRepositoryTests
         var memory = new InMemoryDocumentSession();
         var product = CreateProduct(Guid.NewGuid(), isDeleted: false, isActive: true);
         memory.Store(product);
-        var repository = new GenericRepository<Product>(memory.CreateSession());
+        var repository = new ProductRepository(memory.CreateSession());
 
         var loaded = await repository.GetByIdAsync(product.Id, CancellationToken.None);
 
@@ -28,7 +28,7 @@ public class GenericRepositoryTests
         var memory = new InMemoryDocumentSession();
         var product = CreateProduct(Guid.NewGuid(), isDeleted, isActive);
         memory.Store(product);
-        var repository = new GenericRepository<Product>(memory.CreateSession());
+        var repository = new ProductRepository(memory.CreateSession());
 
         var loaded = await repository.GetByIdAsync(product.Id, CancellationToken.None);
 
@@ -43,7 +43,7 @@ public class GenericRepositoryTests
         memory.Store(visible);
         memory.Store(CreateProduct(Guid.NewGuid(), isDeleted: true, isActive: true));
         memory.Store(CreateProduct(Guid.NewGuid(), isDeleted: false, isActive: false));
-        var repository = new GenericRepository<Product>(memory.CreateSession());
+        var repository = new ProductRepository(memory.CreateSession());
 
         var items = repository.FindAll().ToList();
 
@@ -59,7 +59,7 @@ public class GenericRepositoryTests
         memory.Store(CreateProduct(Guid.NewGuid(), isDeleted: false, isActive: true, name: "Road Bike"));
         memory.Store(CreateProduct(Guid.NewGuid(), isDeleted: true, isActive: true, name: "Trail Bike"));
         memory.Store(CreateProduct(Guid.NewGuid(), isDeleted: false, isActive: false, name: "Trail Bike"));
-        var repository = new GenericRepository<Product>(memory.CreateSession());
+        var repository = new ProductRepository(memory.CreateSession());
 
         var items = repository.FindByCondition(product => product.Name == "Trail Bike").ToList();
 
@@ -70,9 +70,8 @@ public class GenericRepositoryTests
     public async Task Create_ThenSaveChanges_PersistsEntity()
     {
         var memory = new InMemoryDocumentSession();
-        var session = memory.CreateSession();
-        var repository = new GenericRepository<Product>(session);
-        var unitOfWork = new UnitOfWork(session);
+        var unitOfWork = memory.CreateUnitOfWork();
+        var repository = unitOfWork.Products;
         var product = CreateProduct(Guid.NewGuid(), isDeleted: false, isActive: true);
 
         repository.Create(product);
@@ -90,9 +89,8 @@ public class GenericRepositoryTests
     public async Task Update_ThenSaveChanges_PreservesCreationAuditAndRefreshesModificationTime()
     {
         var memory = new InMemoryDocumentSession();
-        var session = memory.CreateSession();
-        var repository = new GenericRepository<Product>(session);
-        var unitOfWork = new UnitOfWork(session);
+        var unitOfWork = memory.CreateUnitOfWork();
+        var repository = unitOfWork.Products;
         var createdAt = DateTimeOffset.UtcNow.AddHours(-1);
         var product = CreateProduct(Guid.NewGuid(), isDeleted: false, isActive: true);
         product.CreatedAt = createdAt;
@@ -118,9 +116,8 @@ public class GenericRepositoryTests
         var memory = new InMemoryDocumentSession();
         var product = CreateProduct(Guid.NewGuid(), isDeleted: false, isActive: true);
         memory.Store(product);
-        var session = memory.CreateSession();
-        var repository = new GenericRepository<Product>(session);
-        var unitOfWork = new UnitOfWork(session);
+        var unitOfWork = memory.CreateUnitOfWork();
+        var repository = unitOfWork.Products;
 
         repository.Delete(product);
         await unitOfWork.SaveChangesAsync();

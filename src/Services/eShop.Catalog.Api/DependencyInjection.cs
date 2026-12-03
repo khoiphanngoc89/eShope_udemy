@@ -2,6 +2,7 @@ using BuildBlock.Logging.Extensions;
 using BuildingBlock.Core.Extensions;
 using BuildingBlock.Core.Search;
 using eShop.Catalog.Api.Data;
+using eShop.Catalog.Api.Data.Repositories;
 using eShop.Catalog.Api.Logging;
 using eShop.Catalog.Api.Search;
 using eShop.Catalog.Api.Services;
@@ -9,7 +10,6 @@ using Microsoft.Extensions.Options;
 using eShop.Catalog.Api.Options;
 using JasperFx;
 using JasperFx.OpenTelemetry;
-using BuildingBlock.Core.Abstractions.Data;
 using OpenTelemetry.Metrics;
 
 namespace eShop.Catalog.Api;
@@ -42,10 +42,9 @@ public static class DependencyInjection
         builder.Services.AddFluentValidation();
         builder.Services.AddAppCarter();
         builder.Services.AddAppMediatR();
-        builder.Services.AddGenericRepository();
+        builder.Services.AddScoped<IProductRepository, ProductRepository>();
         builder.Services.AddScoped<ICatalogUnitOfWork, CatalogUnitOfWork>();
         builder.Services.AddScoped<IImportProductsReader, ImportProductsReader>();
-        builder.Services.AddScoped<IUnitOfWork>(provider => provider.GetRequiredService<ICatalogUnitOfWork>());
         builder.Services.AddOptions<DatabaseOptions>()
             .Bind(builder.Configuration.GetSection(DatabaseOptions.SectionName))
             .Validate(options => !string.IsNullOrWhiteSpace(options.CatalogDb),

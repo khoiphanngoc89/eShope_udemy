@@ -3,7 +3,7 @@ using BuildingBlock.Core.Models;
 
 namespace BuildingBlock.Core.Abstractions.Data;
 
-public interface IRepositoryQueryBase<T> where T : BaseEntity
+public interface IRepositoryQueryBase<T> : IDisposable, IAsyncDisposable where T : BaseEntity
 {
     Task<T?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
     IQueryable<T> FindAll();

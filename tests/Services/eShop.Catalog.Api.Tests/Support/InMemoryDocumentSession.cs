@@ -1,9 +1,11 @@
 using BuildingBlock.Core.Data;
 using eShop.Catalog.Api.Abstractions;
 using eShop.Catalog.Api.Data;
+using eShop.Catalog.Api.Data.Repositories;
 using eShop.Catalog.Api.Models;
 using Marten;
 using Marten.Linq;
+using Microsoft.Extensions.DependencyInjection;
 using NSubstitute;
 
 namespace eShop.Catalog.Api.Tests.Support;
@@ -47,10 +49,13 @@ public sealed class InMemoryDocumentSession
         return session;
     }
 
-    public ICatalogUnitOfWork CreateUnitOfWork()
+    public ICatalogUnitOfWork CreateUnitOfWork(IDocumentSession? session = null)
     {
-        var session = CreateSession();
-        return new CatalogUnitOfWork(session, new GenericRepository<Product>(session));
+        var services = new ServiceCollection();
+        services.AddScoped<IDocumentSession>(_ => session ?? CreateSession());
+        services.AddScoped<IProductRepository, ProductRepository>();
+        services.AddScoped<ICatalogUnitOfWork, CatalogUnitOfWork>();
+        return services.BuildServiceProvider().CreateScope().ServiceProvider.GetRequiredService<ICatalogUnitOfWork>();
     }
 
     private IMartenQueryable<Product> CreateQueryable()

@@ -1,31 +1,32 @@
-using BuildingBlock.Core.Abstractions.Data;
-using BuildingBlock.Core.Data;
 using eShop.Catalog.Api.Abstractions;
 using eShop.Catalog.Api.Data;
+using eShop.Catalog.Api.Data.Repositories;
 using eShop.Catalog.Api.Models;
 using eShop.Catalog.Api.Tests.Support;
+using Marten;
+using Microsoft.Extensions.DependencyInjection;
+using NSubstitute;
 
 namespace eShop.Catalog.Api.Tests;
 
 public class CatalogUnitOfWorkTests
 {
     [Fact]
-    public void Products_HoldsInjectedProductRepository()
+    public void Products_IsTheProductRepositoryContract()
     {
-        var session = new InMemoryDocumentSession().CreateSession();
-        IRepository<Product> products = new GenericRepository<Product>(session);
-        var unitOfWork = new CatalogUnitOfWork(session, products);
+        using var scope = CreateScope(new InMemoryDocumentSession());
 
-        Assert.Same(products, unitOfWork.Products);
-        Assert.Same(products, unitOfWork.Repository<Product>());
+        var unitOfWork = scope.ServiceProvider.GetRequiredService<ICatalogUnitOfWork>();
+
+        Assert.IsAssignableFrom<IProductRepository>(unitOfWork.Products);
     }
 
     [Fact]
     public async Task SaveChangesAsync_CommitsProductsCreate()
     {
         var memory = new InMemoryDocumentSession();
-        var session = memory.CreateSession();
-        ICatalogUnitOfWork unitOfWork = new CatalogUnitOfWork(session, new GenericRepository<Product>(session));
+        using var scope = CreateScope(memory);
+        var unitOfWork = scope.ServiceProvider.GetRequiredService<ICatalogUnitOfWork>();
         var product = new Product
         {
             Id = Guid.NewGuid(),
@@ -42,5 +43,39 @@ public class CatalogUnitOfWorkTests
         var stored = await memory.LoadAsync(product.Id);
         Assert.NotNull(stored);
         Assert.Equal(product.Name, stored.Name);
+    }
+
+    [Fact]
+    public void Products_WhenReadTwice_ReturnsSameInstance()
+    {
+        using var scope = CreateScope(new InMemoryDocumentSession());
+        var unitOfWork = scope.ServiceProvider.GetRequiredService<ICatalogUnitOfWork>();
+
+        Assert.Same(unitOfWork.Products, unitOfWork.Products);
+    }
+
+    [Fact]
+    public void Products_WhenSubstituteIsRegistered_ReturnsTheSubstitute()
+    {
+        var substitute = Substitute.For<IProductRepository>();
+        using var scope = CreateScope(
+            new InMemoryDocumentSession(),
+            services => services.AddScoped(_ => substitute));
+
+        var unitOfWork = scope.ServiceProvider.GetRequiredService<ICatalogUnitOfWork>();
+
+        Assert.Same(substitute, unitOfWork.Products);
+    }
+
+    private static IServiceScope CreateScope(
+        InMemoryDocumentSession memory,
+        Action<IServiceCollection>? overrides = null)
+    {
+        var services = new ServiceCollection();
+        services.AddScoped<IDocumentSession>(_ => memory.CreateSession());
+        services.AddScoped<IProductRepository, ProductRepository>();
+        services.AddScoped<ICatalogUnitOfWork, CatalogUnitOfWork>();
+        overrides?.Invoke(services);
+        return services.BuildServiceProvider().CreateScope();
     }
 }
