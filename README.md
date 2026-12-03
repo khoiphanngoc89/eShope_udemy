@@ -26,16 +26,57 @@ Client  →  catalogapi :8080 (published :5000)  →  catalogdb :5432 (Marten)
 
 ---
 
+## Catch up quickly
+
+```mermaid
+flowchart LR
+    client([Client]) -- "POST / PUT / import" --> api["eShop.Catalog.Api"]
+    client -- "GET" --> api
+    api -- writes --> postgres[("PostgreSQL")]
+    api -- reads --> elastic[("Elasticsearch")]
+    postgres -. "Debezium CDC" .-> kafka["Kafka"]
+    kafka -. "indexer in Catalog.Api" .-> elastic
+    api -- "logs, traces, metrics" --> lgtm["Grafana LGTM"]
+```
+
+- **Write:** endpoint → MediatR (logging, validation) → handler → `CatalogUnitOfWork` → PostgreSQL.
+- **Read:** endpoint → MediatR → handler → search store → Elasticsearch.
+- **Search sync:** Debezium → Kafka → indexer → Elasticsearch, so a saved product is readable only after sync.
+
+Detailed diagram: [src/Services/eShop.Catalog.Api/README.md](src/Services/eShop.Catalog.Api/README.md).
+
+### Where to look
+
+| To understand | Start at |
+|---------------|----------|
+| Startup and registrations | [Program.cs](src/Services/eShop.Catalog.Api/Program.cs), [DependencyInjection.cs](src/Services/eShop.Catalog.Api/DependencyInjection.cs) |
+| A feature (endpoint + handler) | [Products/](src/Services/eShop.Catalog.Api/Products/), one folder per feature |
+| Catalog data access | [Data/](src/Services/eShop.Catalog.Api/Data/) |
+| Shared repository and unit of work | [BuildingBlock.Core/Data/](src/BuildingBlocks/BuildingBlock.Core/Data/) |
+| Search and sync | [BuildingBlock.Core/Search/](src/BuildingBlocks/BuildingBlock.Core/Search/) |
+| Local stack | [deploy/compose.yaml](deploy/compose.yaml), then [Run locally](#run-locally) |
+
+### Data access
+
+- Each entity has its own repository contract (for Catalog, `IProductRepository`) built on `GenericRepository<T>`.
+- A service unit of work derives from `UnitOfWork`, exposes typed repository properties and commits everything with one `SaveChangesAsync`. Repositories come from the request's `IServiceProvider`.
+- Repositories and units of work are registered as **scoped**. The request scope disposes them and the Marten session, so handlers do not dispose what they are given.
+- Delete is a soft delete. Repository reads return only active, not-deleted records.
+
+To add a repository: declare `IXRepository : IRepository<X>`, implement it from `GenericRepository<X>`, register it with `AddScoped`, and add a property on the service's unit of work that returns `GetRepository<IXRepository>()`.
+
+---
+
 ## Layout
 
 ```
 eShop.slnx
 src/
   BuildingBlocks/
-    BuildingBlock.Core/     CQRS (ICommand / IQuery) + AddAppCarter()
+    BuildingBlock.Core/     CQRS, Carter, repository / unit of work, search
     BuildBlock.Logging/     Serilog + OTLP; AddAppLogging()
   Services/
-    eShop.Catalog.Api/      HTTP API, Marten, product create/update/get/browse
+    eShop.Catalog.Api/      HTTP API, Marten, product create/update/import/get/browse
 tests/                      Isolated suites (no live Postgres, no Grafana)
 deploy/
   compose.yaml              Service names and images
@@ -43,12 +84,13 @@ deploy/
   k8s/                      k3s kustomize (catalog + search + viewer)
   prometheus/               Extended LGTM Prometheus scrape (ES + Kafka exporters)
   grafana/provisioning/     Ops/Infra + Log/App dashboards and alerts
+docs/diagrams/              Editable draw.io diagrams
 specs/                      Feature specs, plans, contracts
 ```
 
 | Project | Role |
 |---------|------|
-| `BuildingBlock.Core` | MediatR command/query markers; Carter module registration |
+| `BuildingBlock.Core` | MediatR command/query markers and behaviors; Carter module registration; generic repository and unit of work on Marten; search store and indexer |
 | `BuildBlock.Logging` | Shared logging. Each service owns `Serilog` in its own `appsettings.json` |
 | `eShop.Catalog.Api` | Public Catalog HTTP API |
 

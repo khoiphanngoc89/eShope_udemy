@@ -1,0 +1,111 @@
+<mxfile host="localhost">
+  <diagram id="sbymbzw6-2pcp" name="Page-1">
+    <mxGraphModel dx="1394" dy="574" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="box" parent="1" style="rounded=0;verticalAlign=top;fontStyle=1;fillColor=#fafafa;strokeColor=#666666;whiteSpace=wrap;html=1;" value="eShop.Catalog.Api (.NET 10)" vertex="1">
+          <mxGeometry height="420" width="480" x="130" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="we" parent="box" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;whiteSpace=wrap;html=1;" value="&lt;b&gt;Write endpoints&lt;/b&gt;&lt;br&gt;POST /products&lt;br&gt;PUT /products/{id}&lt;br&gt;POST /products/import" vertex="1">
+          <mxGeometry height="70" width="125" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="re" parent="box" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;whiteSpace=wrap;html=1;" value="&lt;b&gt;Read endpoints&lt;/b&gt;&lt;br&gt;GET /products&lt;br&gt;GET /products/{id}" vertex="1">
+          <mxGeometry height="70" width="125" x="20" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="mp" parent="box" style="rounded=1;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;whiteSpace=wrap;html=1;" value="&lt;b&gt;MediatR&lt;/b&gt;&lt;br&gt;&lt;br&gt;Logging +&lt;br&gt;Validation&lt;br&gt;behaviors" vertex="1">
+          <mxGeometry height="180" width="70" x="165" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="wh" parent="box" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;whiteSpace=wrap;html=1;" value="Create, Update,&lt;br&gt;Import handlers" vertex="1">
+          <mxGeometry height="70" width="95" x="255" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="uow" parent="box" style="rounded=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;whiteSpace=wrap;html=1;" value="CatalogUnitOfWork&lt;br&gt;+ Product&lt;br&gt;Repository" vertex="1">
+          <mxGeometry height="70" width="105" x="365" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="rh" parent="box" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;whiteSpace=wrap;html=1;" value="GetProducts,&lt;br&gt;GetById&lt;br&gt;handlers" vertex="1">
+          <mxGeometry height="70" width="95" x="255" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="ss" parent="box" style="rounded=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;whiteSpace=wrap;html=1;" value="ISearchStore&lt;br&gt;&amp;lt;Product&amp;gt;" vertex="1">
+          <mxGeometry height="70" width="105" x="365" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="ix" parent="box" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;whiteSpace=wrap;html=1;" value="&lt;b&gt;Background worker&lt;/b&gt;&lt;br&gt;SearchIndexerHostedService&lt;br&gt;+ SearchIndexer" vertex="1">
+          <mxGeometry height="60" width="215" x="255" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="obs" parent="box" style="rounded=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;whiteSpace=wrap;html=1;" value="Serilog +&lt;br&gt;OpenTelemetry" vertex="1">
+          <mxGeometry height="60" width="150" x="20" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="client" parent="1" style="rounded=1;fillColor=#f5f5f5;strokeColor=#666666;whiteSpace=wrap;html=1;" value="Client" vertex="1">
+          <mxGeometry height="60" width="75" x="20" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="pg" parent="1" style="shape=cylinder3;size=10;boundedLbl=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;whiteSpace=wrap;html=1;" value="PostgreSQL&lt;br&gt;mt_doc_product&lt;br&gt;(Marten)" vertex="1">
+          <mxGeometry height="80" width="110" x="660" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="es" parent="1" style="shape=cylinder3;size=10;boundedLbl=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;whiteSpace=wrap;html=1;" value="Elasticsearch&lt;br&gt;catalog-products&lt;br&gt;+ error logs" vertex="1">
+          <mxGeometry height="80" width="110" x="660" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="kf" parent="1" style="rounded=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;whiteSpace=wrap;html=1;" value="Kafka&lt;br&gt;product changes&lt;br&gt;topic" vertex="1">
+          <mxGeometry height="60" width="110" x="660" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="lgtm" parent="1" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;whiteSpace=wrap;html=1;" value="Grafana LGTM&lt;br&gt;logs, traces, metrics" vertex="1">
+          <mxGeometry height="55" width="150" x="150" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.3;entryX=0;entryY=0.5;html=1;" target="we">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.7;entryX=0;entryY=0.5;html=1;" target="re">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="we" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.194;html=1;" target="mp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="re" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.806;html=1;" target="mp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="mp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.194;entryX=0;entryY=0.5;html=1;" target="wh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="mp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.806;entryX=0;entryY=0.5;html=1;" target="rh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="wh" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=10;html=1;" target="uow">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="rh" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=10;html=1;" target="ss">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="uow" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=10;html=1;" target="pg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="ss" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=10;html=1;" target="es">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="pg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=1;entryY=0.5;fontSize=10;dashed=1;html=1;labelBackgroundColor=default;" target="kf" value="CDC (Debezium)">
+          <mxGeometry relative="1" x="0.217" as="geometry">
+            <Array as="points">
+              <mxPoint x="790" y="105" />
+              <mxPoint x="790" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="kf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;dashed=1;html=1;" target="ix">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="ix" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.756;exitY=0;entryX=0.5;entryY=1;dashed=1;fontSize=10;html=1;" target="ss" value="upsert / delete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="obs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=10;html=1;" target="lgtm" value="OTLP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="obs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.85;exitY=1;entryX=0;entryY=0.85;fontSize=10;jumpStyle=arc;jumpSize=10;html=1;" target="es" value="error logs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="278" y="475" />
+              <mxPoint x="632" y="475" />
+              <mxPoint x="632" y="243" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
