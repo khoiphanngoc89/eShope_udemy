@@ -124,7 +124,7 @@ public class LocalK8sRulesTests
         var connect = ReadRequired("deploy", "k8s", "search", "connect.yaml");
         var catalogDi = ReadRequired("src", "Services", "eShop.Catalog.Api", "DependencyInjection.cs");
         var catalogdb = ReadRequired("deploy", "k8s", "catalog", "catalogdb.yaml");
-        var readme = ReadRequired("README.md");
+        var readme = ReadRequired("docs", "local-k8s.md");
 
         Assert.Contains("POSTGRES_DB", catalogdb, StringComparison.Ordinal);
         Assert.Contains("Schema.For<Product>", catalogDi, StringComparison.Ordinal);
@@ -274,7 +274,7 @@ public class LocalK8sRulesTests
     [Fact]
     public void Readme_DocumentsWsl2K3sFullStackWithoutComposeRun()
     {
-        var readme = ReadRequired("README.md");
+        var readme = ReadRequired("docs", "local-k8s.md");
 
         Assert.Contains("INSTALL_K3S_EXEC=\"--disable traefik --disable servicelb\"", readme, StringComparison.Ordinal);
         Assert.DoesNotContain("kind create cluster", readme, StringComparison.Ordinal);
@@ -318,7 +318,7 @@ public class LocalK8sRulesTests
     [Fact]
     public void Readme_DocumentsK3sCheckScripts()
     {
-        var readme = ReadRequired("README.md");
+        var readme = ReadRequired("docs", "local-k8s.md");
 
         Assert.Contains("systemctl is-active k3s", readme, StringComparison.Ordinal);
         Assert.Contains("kubectl get pods -A", readme, StringComparison.Ordinal);
@@ -350,7 +350,7 @@ public class LocalK8sRulesTests
     [Fact]
     public void Readme_DocumentsCatalogRedeploy()
     {
-        var readme = ReadRequired("README.md");
+        var readme = ReadRequired("docs", "local-k8s.md");
 
         Assert.Contains("-t:PublishContainer", readme, StringComparison.Ordinal);
         Assert.Contains("-p:ContainerRepository=eshop-catalog-api", readme, StringComparison.Ordinal);
@@ -365,7 +365,7 @@ public class LocalK8sRulesTests
     [Fact]
     public void Readme_DocumentsFullStackDeploy()
     {
-        var readme = ReadRequired("README.md");
+        var readme = ReadRequired("docs", "local-k8s.md");
 
         Assert.Contains("kubectl apply -f deploy/k8s/namespace.yaml", readme, StringComparison.Ordinal);
         Assert.Contains("kubectl apply -k deploy/k8s", readme, StringComparison.Ordinal);

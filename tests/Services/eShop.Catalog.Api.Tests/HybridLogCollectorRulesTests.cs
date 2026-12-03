@@ -65,7 +65,7 @@ public class HybridLogCollectorRulesTests
     [Fact]
     public void Readme_DocumentsAllContainerLogqlWithoutCatalogDuplicatePath()
     {
-        var readmePath = Path.Combine(RepoRoot.Path, "README.md");
+        var readmePath = Path.Combine(RepoRoot.Path, "docs", "observability.md");
         Assert.True(File.Exists(readmePath), readmePath);
 
         var readme = File.ReadAllText(readmePath);
