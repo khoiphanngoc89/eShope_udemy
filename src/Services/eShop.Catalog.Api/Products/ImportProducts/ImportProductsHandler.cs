@@ -34,7 +34,7 @@ public sealed class ImportProductsValidator : AbstractValidator<ImportProductsCo
     }
 }
 
-public sealed class ImportProductsHandler(ICatalogUnitOfWork unitOfWork)
+public sealed class ImportProductsHandler(ICatalogUnitOfWork unitOfWork, IMapper mapper)
     : ICommandHandler<ImportProductsCommand, ImportProductsResult>
 {
     public async Task<ImportProductsResult> Handle(
@@ -43,21 +43,7 @@ public sealed class ImportProductsHandler(ICatalogUnitOfWork unitOfWork)
     {
         foreach (var row in command.Products)
         {
-            unitOfWork.Products.Create(new Product
-            {
-                Id = Guid.NewGuid(),
-                Name = row.Name,
-                Amount = row.Amount,
-                CostPrice = row.CostPrice,
-                SewingCost = row.SewingCost,
-                FabricCostAccessoriesCost = row.FabricCostAccessoriesCost,
-                PackagingCost = row.PackagingCost,
-                Description = row.Description,
-                ImageFile = row.ImageFile,
-                Categories = row.Categories,
-                IsActive = true,
-                IsDeleted = false
-            });
+            unitOfWork.Products.Create(mapper.Map<Product>(row));
         }
 
         await unitOfWork.SaveChangesAsync(cancellationToken);

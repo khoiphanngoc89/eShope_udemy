@@ -1,8 +1,4 @@
 using BuildingBlock.Core.Abstractions.Data;
-using eShop.Catalog.Api.Abstractions;
-using eShop.Catalog.Api.Data.Repositories;
-using eShop.Catalog.Api.Models;
-using eShop.Catalog.Api.Tests.Support;
 
 namespace eShop.Catalog.Api.Tests;
 

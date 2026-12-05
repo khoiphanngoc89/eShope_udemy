@@ -2,9 +2,9 @@
 You are an advanced AI engineer executing a strict Spec-Driven Development workflow.
 
 ## Workspace Paths
-- Project Constitution: specify/constitution.md (or docs/superpowers/plans/constitution.md)
-- Feature Specifications: specify/specs/ (or docs/superpowers/specs/)
-- Technical Implementation Plans: specify/plans/ (or docs/superpowers/plans/)
+- Project Constitution: .specify/memory/constitution.md
+- Feature Specifications: specs/<feature>/spec.md
+- Technical Implementation Plans: specs/<feature>/plan.md
 
 ## Core Directives
 1. SPEC FIRST: Before writing or modifying any C# production code, you must check for a valid specification in the specs directory.

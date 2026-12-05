@@ -1,8 +1,3 @@
-using BuildBlock.Logging.Tests.Support;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
-using Serilog.Events;
-
 namespace BuildBlock.Logging.Tests;
 
 public class LoggingConfigurationTests

@@ -1,6 +1,4 @@
 using System.Collections.Concurrent;
-using Serilog.Core;
-using Serilog.Events;
 
 namespace BuildBlock.Logging.Tests.Support;
 

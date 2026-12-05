@@ -1,7 +1,3 @@
-using eShop.Catalog.Api.Abstractions;
-using eShop.Catalog.Api.Tests.Support;
-using Microsoft.Extensions.DependencyInjection;
-
 namespace eShop.Catalog.Api.Tests;
 
 public class CatalogDataRegistrationTests

@@ -1,10 +1,3 @@
-using BuildBlock.Logging.Extensions;
-using BuildBlock.Logging.Tests.Support;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
-using Serilog.Events;
-
 namespace BuildBlock.Logging.Tests;
 
 public class LoggingEnableTests

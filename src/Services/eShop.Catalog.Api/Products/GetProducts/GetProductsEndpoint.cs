@@ -23,19 +23,10 @@ public sealed class GetProductsEndpoint : ICarterModule
         app.MapGet("/products", async (
             ISender sender,
             [AsParameters] GetProductsRequest request,
+            IMapper mapper,
             CancellationToken cancellationToken = default) =>
         {
-            var query = new GetProductsQuery(
-                request.PageNumber,
-                request.PageSize,
-                request.Name,
-                request.CostPrice,
-                request.SewingCost,
-                request.FabricCostAccessoriesCost,
-                request.PackagingCost,
-                request.Category,
-                request.OrderBy,
-                request.OrderDirection);
+            var query = mapper.Map<GetProductsQuery>(request);
             var result = await sender.Send(query, cancellationToken);
             return Results.Ok(result);
         })

@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="BuildingBlock.Tests" />
+    <InternalsVisibleTo Include="BuildingBlock.Core.Tests" />
   </ItemGroup>
 
   <ItemGroup>

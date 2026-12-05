@@ -1,7 +1,3 @@
-using eShop.Catalog.Api.Data.Repositories;
-using eShop.Catalog.Api.Models;
-using eShop.Catalog.Api.Tests.Support;
-
 namespace eShop.Catalog.Api.Tests;
 
 public class GenericRepositoryTests

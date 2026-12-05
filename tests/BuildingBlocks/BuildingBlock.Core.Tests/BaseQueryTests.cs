@@ -1,7 +1,3 @@
-using BuildingBlock.Core.Abstractions.Cqrs;
-using BuildingBlock.Core.Data;
-using BuildingBlock.Core.Models;
-
 namespace BuildingBlock.Core.Tests;
 
 public class QueryTests

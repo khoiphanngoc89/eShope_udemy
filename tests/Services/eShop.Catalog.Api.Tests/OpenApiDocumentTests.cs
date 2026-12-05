@@ -1,6 +1,3 @@
-using System.Text.Json;
-using eShop.Catalog.Api.Tests.Support;
-
 namespace eShop.Catalog.Api.Tests;
 
 public class OpenApiDocumentTests

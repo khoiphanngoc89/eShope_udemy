@@ -42,6 +42,7 @@ public static class DependencyInjection
         builder.Services.AddFluentValidation();
         builder.Services.AddAppCarter();
         builder.Services.AddAppMediatR();
+        builder.Services.AddAppMapster();
         builder.Services.AddScoped<IProductRepository, ProductRepository>();
         builder.Services.AddScoped<ICatalogUnitOfWork, CatalogUnitOfWork>();
         builder.Services.AddScoped<IImportProductsReader, ImportProductsReader>();

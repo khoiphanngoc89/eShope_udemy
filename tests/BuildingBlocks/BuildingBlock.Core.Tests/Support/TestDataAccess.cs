@@ -1,11 +1,6 @@
 using BuildingBlock.Core.Abstractions.Data;
-using BuildingBlock.Core.Data;
-using BuildingBlock.Core.Models;
-using Marten;
-using Microsoft.Extensions.DependencyInjection;
-using NSubstitute;
 
-namespace BuildingBlock.Tests.Support;
+namespace BuildingBlock.Core.Tests.Support;
 
 public sealed class Widget : BaseEntity;
 

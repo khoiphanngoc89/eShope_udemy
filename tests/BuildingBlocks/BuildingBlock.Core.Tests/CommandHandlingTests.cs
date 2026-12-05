@@ -1,6 +1,4 @@
-using BuildingBlock.Core.Abstractions.Cqrs;
 using MediatR;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace BuildingBlock.Core.Tests;
 

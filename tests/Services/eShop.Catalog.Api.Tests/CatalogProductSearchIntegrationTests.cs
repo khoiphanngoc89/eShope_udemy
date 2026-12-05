@@ -1,8 +1,3 @@
-using System.Net;
-using System.Net.Http.Json;
-using System.Text.Json;
-using eShop.Catalog.Api.Tests.Support;
-
 namespace eShop.Catalog.Api.Tests;
 
 [Trait("Category", "Integration")]

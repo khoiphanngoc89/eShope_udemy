@@ -1,8 +1,3 @@
-using BuildingBlock.Core.Search;
-using eShop.Catalog.Api.Models;
-using eShop.Catalog.Api.Products.CreateProduct;
-using eShop.Catalog.Api.Tests.Support;
-
 namespace eShop.Catalog.Api.Tests;
 
 public class CreateProductHandlerTests
@@ -87,5 +82,5 @@ public class CreateProductHandlerTests
     }
 
     private static CreateProductHandler CreateHandler(InMemoryDocumentSession memory) =>
-        new(memory.CreateUnitOfWork());
+        new(memory.CreateUnitOfWork(), TestMapper.Create());
 }

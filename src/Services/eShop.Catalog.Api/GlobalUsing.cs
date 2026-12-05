@@ -1,7 +1,7 @@
 global using MediatR;
 global using Marten;
 global using Carter;
-global using Mapster;
+global using MapsterMapper;
 global using FluentValidation;
 global using BuildingBlock.Core.Extensions;
 global using BuildingBlock.Core.Data;

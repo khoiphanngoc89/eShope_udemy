@@ -1,8 +1,4 @@
-using BuildingBlock.Tests.Support;
-using Marten;
-using NSubstitute;
-
-namespace BuildingBlock.Tests;
+namespace BuildingBlock.Core.Tests;
 
 public class RepositoryDisposalTests
 {

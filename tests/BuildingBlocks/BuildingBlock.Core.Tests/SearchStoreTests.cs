@@ -1,7 +1,5 @@
 using BuildingBlock.Core.Exceptions;
-using BuildingBlock.Core.Models;
 using BuildingBlock.Core.Search;
-using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace BuildingBlock.Core.Tests;

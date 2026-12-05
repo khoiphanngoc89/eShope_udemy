@@ -1,5 +1,3 @@
-using BuildingBlock.Core.Models;
-
 namespace BuildingBlock.Core.Tests;
 
 public class PaginatedResultTests

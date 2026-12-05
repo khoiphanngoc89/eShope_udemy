@@ -1,8 +1,3 @@
-using BuildingBlock.Core.Exceptions;
-using BuildingBlock.Core.Search;
-using eShop.Catalog.Api.Models;
-using eShop.Catalog.Api.Products.GetProducts;
-
 namespace eShop.Catalog.Api.Tests;
 
 public class GetProductsHandlerTests

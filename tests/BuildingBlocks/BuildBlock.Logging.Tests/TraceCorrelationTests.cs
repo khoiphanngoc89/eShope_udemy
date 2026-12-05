@@ -1,7 +1,4 @@
 using System.Diagnostics;
-using BuildBlock.Logging.Tests.Support;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
 
 namespace BuildBlock.Logging.Tests;
 

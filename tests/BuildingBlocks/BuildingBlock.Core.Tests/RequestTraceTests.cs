@@ -1,6 +1,3 @@
-using System.Diagnostics;
-using BuildingBlock.Core.Extensions;
-using Microsoft.Extensions.DependencyInjection;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Trace;
 

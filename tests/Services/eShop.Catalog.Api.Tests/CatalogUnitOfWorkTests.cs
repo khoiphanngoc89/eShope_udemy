@@ -1,12 +1,3 @@
-using eShop.Catalog.Api.Abstractions;
-using eShop.Catalog.Api.Data;
-using eShop.Catalog.Api.Data.Repositories;
-using eShop.Catalog.Api.Models;
-using eShop.Catalog.Api.Tests.Support;
-using Marten;
-using Microsoft.Extensions.DependencyInjection;
-using NSubstitute;
-
 namespace eShop.Catalog.Api.Tests;
 
 public class CatalogUnitOfWorkTests

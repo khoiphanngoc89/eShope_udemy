@@ -1,7 +1,6 @@
 using eShop.Catalog.Api.Data;
 using eShop.Catalog.Api.Exceptions;
 using FluentValidation;
-using Mapster;
 
 namespace eShop.Catalog.Api.Products.UpdateProduct;
 
@@ -33,7 +32,7 @@ public sealed class UpdateProductValidator : AbstractValidator<UpdateProductComm
         RuleFor(x => x.Categories).NotEmpty().WithMessage("At least one category is required.");
     }
 }
-public sealed class UpdateProductHandler(ICatalogUnitOfWork unitOfWork) : IRequestHandler<UpdateProductCommand, UpdateProductResult>
+public sealed class UpdateProductHandler(ICatalogUnitOfWork unitOfWork, IMapper mapper) : IRequestHandler<UpdateProductCommand, UpdateProductResult>
 {
     public async Task<UpdateProductResult> Handle(UpdateProductCommand command, CancellationToken cancellationToken)
     {
@@ -44,7 +43,7 @@ public sealed class UpdateProductHandler(ICatalogUnitOfWork unitOfWork) : IReque
             throw new ProductNotFoundException(command.Id);
         }
 
-        command.Adapt(product);
+        mapper.Map(command, product);
         products.Update(product);
         await unitOfWork.SaveChangesAsync(cancellationToken);
 

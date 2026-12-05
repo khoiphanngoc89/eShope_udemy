@@ -1,7 +1,4 @@
-using System.Diagnostics;
 using BuildingBlock.Core.Behaviors;
-using BuildingBlock.Core.Abstractions.Cqrs;
-using Microsoft.Extensions.Logging;
 
 namespace BuildingBlock.Core.Tests;
 

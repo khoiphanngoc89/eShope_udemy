@@ -1,10 +1,6 @@
-using BuildingBlock.Tests.Support;
-using Marten;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using NSubstitute;
 
-namespace BuildingBlock.Tests;
+namespace BuildingBlock.Core.Tests;
 
 public class UnitOfWorkTests
 {

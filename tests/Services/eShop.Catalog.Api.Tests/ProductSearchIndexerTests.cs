@@ -1,6 +1,3 @@
-using System.Text.Json;
-using BuildingBlock.Core.Search;
-using eShop.Catalog.Api.Models;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace eShop.Catalog.Api.Tests;

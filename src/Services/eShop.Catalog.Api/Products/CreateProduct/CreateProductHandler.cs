@@ -30,25 +30,11 @@ public sealed class CreateProductValidator : AbstractValidator<CreateProductComm
     }
 }
 
-public sealed class CreateProductHandler(ICatalogUnitOfWork unitOfWork) : ICommandHandler<CreateProductCommand, CreateProductResult>
+public sealed class CreateProductHandler(ICatalogUnitOfWork unitOfWork, IMapper mapper) : ICommandHandler<CreateProductCommand, CreateProductResult>
 {
     public async Task<CreateProductResult> Handle(CreateProductCommand command, CancellationToken cancellationToken)
     {
-        var product = new Product
-        {
-            Id = Guid.NewGuid(),
-            Name = command.Name,
-            Amount = command.Amount,
-            CostPrice = command.CostPrice,
-            SewingCost = command.SewingCost,
-            FabricCostAccessoriesCost = command.FabricCostAccessoriesCost,
-            PackagingCost = command.PackagingCost,
-            Description = command.Description,
-            ImageFile = command.ImageFile,
-            Categories = command.Categories,
-            IsActive = true,
-            IsDeleted = false
-        };
+        var product = mapper.Map<Product>(command);
 
         unitOfWork.Products.Create(product);
         await unitOfWork.SaveChangesAsync(cancellationToken);

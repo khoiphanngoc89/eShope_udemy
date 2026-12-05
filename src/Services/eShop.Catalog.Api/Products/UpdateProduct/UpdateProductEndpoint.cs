@@ -19,13 +19,13 @@ public sealed class UpdateProductEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/products/{id:guid}", async (Guid id, UpdateProductRequest request, ISender sender, CancellationToken cancellationToken) =>
+        app.MapPut("/products/{id:guid}", async (Guid id, UpdateProductRequest request, IMapper mapper, ISender sender, CancellationToken cancellationToken) =>
         {
             if (id != request.Id || request.Id == Guid.Empty)
             {
                 return Results.NotFound("The product ID in the URL does not match the product ID in the request body.");
             }
-            var command = request.Adapt<UpdateProductCommand>();
+            var command = mapper.Map<UpdateProductCommand>(request);
             var resp = await sender.Send(command, cancellationToken);
             var response = new UpdateProductResponse(resp.IsSuccess);
             return Results.Ok(response);

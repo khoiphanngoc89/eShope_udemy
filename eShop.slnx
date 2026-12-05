@@ -10,7 +10,7 @@
   <Folder Name="/tests/" />
   <Folder Name="/tests/BuildingBlocks/">
     <Project Path="tests/BuildingBlocks/BuildBlock.Logging.Tests/BuildBlock.Logging.Tests.csproj" />
-    <Project Path="tests/BuildingBlocks/BuildingBlock.Tests/BuildingBlock.Tests.csproj" />
+    <Project Path="tests/BuildingBlocks/BuildingBlock.Core.Tests/BuildingBlock.Core.Tests.csproj" />
   </Folder>
   <Folder Name="/tests/Services/">
     <Project Path="tests/Services/eShop.Catalog.Api.Tests/eShop.Catalog.Api.Tests.csproj" />

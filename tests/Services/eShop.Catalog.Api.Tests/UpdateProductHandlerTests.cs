@@ -1,7 +1,3 @@
-using eShop.Catalog.Api.Models;
-using eShop.Catalog.Api.Products.UpdateProduct;
-using eShop.Catalog.Api.Tests.Support;
-
 namespace eShop.Catalog.Api.Tests;
 
 public class UpdateProductHandlerTests
@@ -25,7 +21,7 @@ public class UpdateProductHandlerTests
             IsActive = true,
             IsDeleted = false
         });
-        var handler = new UpdateProductHandler(memory.CreateUnitOfWork());
+        var handler = new UpdateProductHandler(memory.CreateUnitOfWork(), TestMapper.Create());
         var command = new UpdateProductCommand(id, "New", 3, 2m, 1m, 0.5m, 0.25m, "New desc", "new.png", ["new"]);
 
         var result = await handler.Handle(command, CancellationToken.None);

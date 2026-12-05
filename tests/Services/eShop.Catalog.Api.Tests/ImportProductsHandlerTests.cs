@@ -1,7 +1,3 @@
-using eShop.Catalog.Api.Products.ImportProducts;
-using eShop.Catalog.Api.Tests.Support;
-using NSubstitute;
-
 namespace eShop.Catalog.Api.Tests;
 
 public class ImportProductsHandlerTests
@@ -16,7 +12,7 @@ public class ImportProductsHandlerTests
     public async Task Handle_StoresEveryRowAsAnActiveProduct()
     {
         var unitOfWork = new InMemoryDocumentSession().CreateUnitOfWork();
-        var handler = new ImportProductsHandler(unitOfWork);
+        var handler = new ImportProductsHandler(unitOfWork, TestMapper.Create());
 
         var result = await handler.Handle(new ImportProductsCommand(Rows), CancellationToken.None);
 
@@ -48,7 +44,7 @@ public class ImportProductsHandlerTests
     {
         var memory = new InMemoryDocumentSession();
         var session = memory.CreateSession();
-        var handler = new ImportProductsHandler(memory.CreateUnitOfWork(session));
+        var handler = new ImportProductsHandler(memory.CreateUnitOfWork(session), TestMapper.Create());
 
         await handler.Handle(new ImportProductsCommand(Rows), CancellationToken.None);
 
