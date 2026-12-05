@@ -37,6 +37,20 @@ All commands below are run **inside Ubuntu WSL**, from the repo root (example: `
 - [Check Kubernetes](#check-kubernetes)
 - [Stop](#stop)
 
+**One command** (after the one-time setup): build and import the Catalog image, deploy every service, restart Catalog, wait, then port-forward to localhost. Ctrl+C stops the forwards.
+
+In Ubuntu WSL:
+
+```bash
+bash deploy/k8s/deploy-local.sh
+```
+
+In Windows PowerShell (runs the same script inside WSL; add `-Distro <name>` if your distribution is not `Ubuntu`):
+
+```powershell
+.\deploy\k8s\deploy-local.ps1
+```
+
 ### One-time setup
 
 Enable systemd if `systemctl` is missing. In Ubuntu:

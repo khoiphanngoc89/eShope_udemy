@@ -25,20 +25,39 @@ Reads are eventually consistent: a saved product is readable only after search s
 
 Detailed component diagram and data access rules: [Catalog README](src/Services/eShop.Catalog.Api/README.md#architecture).
 
-## Quick start
+## Run locally
 
-Inside Ubuntu on WSL2, after the [one-time setup](docs/local-k8s.md#one-time-setup):
+The project runs on **k3s in Ubuntu on WSL2**. Docker is not needed.
+
+**1. Set up once.** If Ubuntu is not installed yet, run this in Windows PowerShell:
+
+```powershell
+wsl --install -d Ubuntu
+```
+
+Then follow the [one-time setup](docs/local-k8s.md#one-time-setup): enable systemd, install k3s and install the .NET 10 SDK inside Ubuntu.
+
+**2. Run.** Pick one terminal.
+
+From **Windows PowerShell**, in the repository root:
+
+```powershell
+cd C:\Khoi\Rider\eShop                               # your clone path
+.\deploy\k8s\deploy-local.ps1                       # add -Distro <name> if your distribution is not Ubuntu
+```
+
+From **Ubuntu (WSL2)**:
 
 ```bash
-cd /mnt/c/Khoi/Rider/eShop
-dotnet publish src/Services/eShop.Catalog.Api/eShop.Catalog.Api.csproj -c Release \
-  -t:PublishContainer -p:ContainerRepository=eshop-catalog-api -p:ContainerImageTag=local \
-  -p:ContainerArchiveOutputPath=./eshop-catalog-api-local.tar
-sudo k3s ctr images import src/Services/eShop.Catalog.Api/eshop-catalog-api-local.tar
-sudo k3s kubectl apply -f deploy/k8s/namespace.yaml
-sudo k3s kubectl apply -k deploy/k8s
-bash deploy/k8s/port-forward-localhost.sh   # leave open
+cd /mnt/c/Khoi/Rider/eShop                          # your clone path
+bash deploy/k8s/deploy-local.sh
 ```
+
+Both do the same thing: the PowerShell script runs the Bash script inside WSL2. It starts k3s, builds the Catalog image and imports it, deploys every service, restarts Catalog, waits for the rollouts and forwards the ports to localhost. It may ask for your Ubuntu `sudo` password. Run it again after you change code or YAML.
+
+Each step shows a spinner with the elapsed seconds, then `[ OK ]` or `[FAIL]`. A failed step prints its log. To see the full output as it happens, run `VERBOSE=1 bash deploy/k8s/deploy-local.sh` in Ubuntu.
+
+**3. Open.** Keep the terminal running while you use these:
 
 | Open | URL |
 |------|-----|
@@ -47,7 +66,25 @@ bash deploy/k8s/port-forward-localhost.sh   # leave open
 | Kafka UI | http://localhost:8080 |
 | Kibana | http://localhost:5601 |
 
-Run the tests (no cluster or database needed):
+**4. Stop.** Press Ctrl+C to end the port forwards. The services keep running until you stop k3s.
+
+From Windows PowerShell:
+
+```powershell
+wsl -d Ubuntu -u root systemctl stop k3s
+```
+
+From Ubuntu (WSL2):
+
+```bash
+sudo systemctl stop k3s
+```
+
+Database data is kept. To run the steps by hand, check the cluster or troubleshoot, see [docs/local-k8s.md](docs/local-k8s.md).
+
+## Run the tests
+
+No cluster or database is needed:
 
 ```bash
 dotnet test eShop.slnx
