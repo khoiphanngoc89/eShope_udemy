@@ -37,7 +37,7 @@ All commands below are run **inside Ubuntu WSL**, from the repo root (example: `
 - [Check Kubernetes](#check-kubernetes)
 - [Stop](#stop)
 
-**One command** (after the one-time setup): build and import the Catalog image, deploy every service, restart Catalog, wait, then port-forward to localhost. Ctrl+C stops the forwards.
+**One command** (after the one-time setup): start k3s, build and import the Catalog and API gateway images, create the nginx TLS certificate (`scripts/gen-dev-cert.sh`, only if missing) and the tools sign-in secrets (`scripts/gen-tools-secrets.sh`), deploy every service including the gateway and Keycloak, restart Catalog and the gateway, wait for Keycloak, the gateway and nginx, then port-forward to localhost. Needs `openssl` and `python3` in Ubuntu. Ctrl+C stops the forwards.
 
 In Ubuntu WSL:
 

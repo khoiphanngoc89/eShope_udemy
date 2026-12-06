@@ -1,6 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Use the k3s bundled kubectl when none is on PATH (same fallback as gen-dev-cert.sh).
+if ! command -v kubectl >/dev/null 2>&1; then
+  SUDO=sudo
+  if [ "$(id -u)" -eq 0 ]; then SUDO=; fi
+  kubectl() {
+    $SUDO k3s kubectl "$@"
+  }
+fi
+
 realm_file="$(dirname "$0")/../deploy/keycloak/eshop-realm.dev.json"
 
 client_secret() {
