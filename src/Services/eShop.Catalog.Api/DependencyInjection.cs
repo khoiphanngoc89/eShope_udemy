@@ -11,6 +11,8 @@ using eShop.Catalog.Api.Options;
 using JasperFx;
 using JasperFx.OpenTelemetry;
 using OpenTelemetry.Metrics;
+using BuildBlock.Security;
+using Microsoft.AspNetCore.Authorization;
 
 namespace eShop.Catalog.Api;
 
@@ -34,6 +36,8 @@ public static class DependencyInjection
     {
         builder.AddCatalogErrorLogSink();
         builder.AddAppLogging();
+        builder.Services.AddEShopAuthentication(builder.Configuration, builder.Environment);
+        builder.Services.AddAuthorization(options => options.FallbackPolicy = new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
         // Add services to the container.
         // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
         builder.Services.AddOpenApi();
@@ -111,6 +115,8 @@ public static class DependencyInjection
         }
 
         app.UseHttpsRedirection();
+        app.UseAuthentication();
+        app.UseAuthorization();
         app.MapCarter();
         return app;
     }

@@ -1,4 +1,5 @@
 using BuildingBlock.Core.Extensions;
+using BuildBlock.Security;
 
 namespace eShop.Catalog.Api.Products.GetById;
 
@@ -14,6 +15,7 @@ public sealed class GetByIdEndpoint : ICarterModule
             return Results.Ok(result);
         })
         .WithName("GetById")
+        .RequireAuthorization(EShopPolicies.CatalogRead)
         .WithSummary("Get a product by ID")
         .WithDescription("Retrieves a product by its ID.")
         .WithTags("Products")

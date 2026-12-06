@@ -1,5 +1,7 @@
 using BuildingBlock.Core.Extensions;
 using BuildingBlock.Core.Models;
+using BuildBlock.Security;
+using Microsoft.AspNetCore.Authorization;
 
 namespace eShop.Catalog.Api.Products.GetProducts;
 
@@ -31,6 +33,7 @@ public sealed class GetProductsEndpoint : ICarterModule
             return Results.Ok(result);
         })
         .WithName("GetProducts")
+        .RequireAuthorization(EShopPolicies.CatalogRead)
         .WithSummary("Get a page of products")
         .WithDescription("Returns a page of catalog products with optional filters and sorting. Defaults to CreatedAt descending.")
         .WithTags("Products")

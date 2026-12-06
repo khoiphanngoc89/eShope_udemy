@@ -21,7 +21,9 @@ Reads are eventually consistent: a saved product is readable only after search s
 |---------|------|
 | [BuildingBlock.Core](src/BuildingBlocks/BuildingBlock.Core/) | Shared CQRS markers and behaviors, Carter registration, repository and unit of work, search store and indexer |
 | [BuildBlock.Logging](src/BuildingBlocks/BuildBlock.Logging/) | Shared Serilog and OTLP logging |
+| [BuildBlock.Security](src/BuildingBlocks/BuildBlock.Security/) | Keycloak JWT authentication, role policies, user-token forwarding |
 | [eShop.Catalog.Api](src/Services/eShop.Catalog.Api/) | Catalog HTTP API |
+| [eShop.ApiGateway](src/Gateways/eShop.ApiGateway/) | YARP gateway behind nginx |
 
 Detailed component diagram and data access rules: [Catalog README](src/Services/eShop.Catalog.Api/README.md#architecture).
 
@@ -82,6 +84,36 @@ sudo systemctl stop k3s
 
 Database data is kept. To run the steps by hand, check the cluster or troubleshoot, see [docs/local-k8s.md](docs/local-k8s.md).
 
+## API gateway
+
+Every client request goes **client → nginx (edge) → YARP (.NET gateway) → service**. Catalog is the first service behind it and is no longer reachable from outside the cluster.
+
+| What | Where |
+|------|-------|
+| Gateway (HTTP / TLS) | `http://localhost:8088`, `https://localhost:8443` (self-signed dev certificate from `scripts/gen-dev-cert.sh`) |
+| Catalog through the gateway | `http://localhost:8088/api/catalog/products` |
+| Keycloak | `http://localhost:8180` (realm `eshop`; users `customer1`, `manager1`, `admin1`; roles `Customer`, `CatalogManager`, `Administrator`) |
+| nginx | TLS, request size and per-client rate limits, JSON error pages, JSON access log with the trace ID |
+| YARP | routing, JWT check and role policies, trace ID header `X-Trace-Id`, masking, reserved-header removal |
+| Port-forwards | `bash deploy/k8s/port-forward-localhost.sh` |
+
+Grafana, Kibana and Kafka UI also sign in through Keycloak (Administrator only). Services that call other services forward the user's token with `AddUserTokenForwarding()` from `BuildBlock.Security`.
+
+**Add a route for a new service (configuration only):**
+
+1. Deploy the service in its own namespace with a ClusterIP Service and a NetworkPolicy that admits only pods labelled `app=apigateway` from namespace `gateway`.
+2. Add a route and a cluster to `ReverseProxy` in [appsettings.json](src/Gateways/eShop.ApiGateway/appsettings.json): path `/api/<name>/{**catch-all}`, a `PathRemovePrefix` transform, the Service address as the destination, and an `AuthorizationPolicy` (`default` requires sign-in; use `public` for open routes; `anonymous` is reserved by YARP and fails at startup).
+3. Rebuild and import the gateway image, then restart it (commands below). For a quick trial the same settings work as `ReverseProxy__Routes__<name>__...` environment variables on the `apigateway` Deployment, with no rebuild.
+
+```bash
+dotnet publish src/Gateways/eShop.ApiGateway/eShop.ApiGateway.csproj -c Release -t:PublishContainer   -p:ContainerRepository=eshop-api-gateway -p:ContainerImageTag=local   -p:ContainerArchiveOutputPath=./eshop-api-gateway-local.tar
+wsl -u root -e bash -lc 'cd /mnt/c/Khoi/Rider/eShop &&
+  k3s ctr images import src/Gateways/eShop.ApiGateway/eshop-api-gateway-local.tar &&
+  k3s kubectl apply -k deploy/k8s/gateway && k3s kubectl -n gateway rollout restart deploy/apigateway'
+```
+
+Checks: `scripts/gateway-trace-check.sh` (one trace ID across hops), `scripts/gateway-rbac-check.sh` (role matrix), `scripts/tools-sso-check.sh` (tool sign-in), `scripts/gateway-load.sh` (load and rate-limit fairness), `scripts/gateway-rollout-check.sh` (no drops during a rollout). More: [docs/local-k8s.md](docs/local-k8s.md#api-gateway-nginx--yarp--catalog).
+
 ## Run the tests
 
 No cluster or database is needed:
@@ -96,6 +128,7 @@ dotnet test eShop.slnx
 |-------|-------|
 | API, configuration, data access, architecture | [Catalog README](src/Services/eShop.Catalog.Api/README.md) |
 | Deploy, redeploy, check, stop, Compose, troubleshooting | [docs/local-k8s.md](docs/local-k8s.md) |
+| Gateway, Keycloak, tool sign-in | [API gateway](#api-gateway) and [docs/local-k8s.md](docs/local-k8s.md) |
 | Logs, metrics, traces | [docs/observability.md](docs/observability.md) |
 | NuGet packages and versions | [docs/packages.md](docs/packages.md) |
 | Feature specs | [docs/specs.md](docs/specs.md) |

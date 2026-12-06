@@ -16,14 +16,44 @@ spec:
       containers:
         - name: kafka-ui
           image: provectuslabs/kafka-ui:v0.7.2
-          ports:
-            - containerPort: 8080
-              name: http
+          # Access control rests on the Keycloak Administrator-only gate.
           env:
             - name: KAFKA_CLUSTERS_0_NAME
               value: local
             - name: KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS
               value: kafka:9092
+            - name: AUTH_TYPE
+              value: OAUTH2
+            - name: AUTH_OAUTH2_CLIENT_KEYCLOAK_CLIENTID
+              value: kafka-ui
+            - name: AUTH_OAUTH2_CLIENT_KEYCLOAK_CLIENTSECRET
+              valueFrom:
+                secretKeyRef:
+                  name: kafka-ui-oidc
+                  key: client-secret
+            - name: AUTH_OAUTH2_CLIENT_KEYCLOAK_CLIENTNAME
+              value: keycloak
+            - name: AUTH_OAUTH2_CLIENT_KEYCLOAK_PROVIDER
+              value: keycloak
+            - name: AUTH_OAUTH2_CLIENT_KEYCLOAK_REDIRECTURI
+              value: http://localhost:8080/login/oauth2/code/keycloak
+            - name: AUTH_OAUTH2_CLIENT_KEYCLOAK_SCOPE
+              value: openid
+            - name: AUTH_OAUTH2_CLIENT_KEYCLOAK_AUTHORIZATIONGRANTTYPE
+              value: authorization_code
+            - name: AUTH_OAUTH2_CLIENT_KEYCLOAK_AUTHORIZATIONURI
+              value: http://localhost:8180/realms/eshop/protocol/openid-connect/auth
+            - name: AUTH_OAUTH2_CLIENT_KEYCLOAK_TOKENURI
+              value: http://keycloak.identity.svc:8080/realms/eshop/protocol/openid-connect/token
+            - name: AUTH_OAUTH2_CLIENT_KEYCLOAK_USERINFOURI
+              value: http://keycloak.identity.svc:8080/realms/eshop/protocol/openid-connect/userinfo
+            - name: AUTH_OAUTH2_CLIENT_KEYCLOAK_JWKSETURI
+              value: http://keycloak.identity.svc:8080/realms/eshop/protocol/openid-connect/certs
+            - name: AUTH_OAUTH2_CLIENT_KEYCLOAK_USERNAMEATTRIBUTE
+              value: preferred_username
+          ports:
+            - containerPort: 8080
+              name: http
           readinessProbe:
             tcpSocket:
               port: 8080

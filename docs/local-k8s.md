@@ -6,11 +6,11 @@ Deploy, connect, redeploy, check and stop the local stack. Overview: [repository
 
 | Service | Port-forward or Compose | k3s NodePort | In-stack | Sign-in / notes |
 |---------|-------------------------|--------------|----------|-----------------|
-| Catalog / Swagger | http://localhost:5000 | `http://<wsl-ip>:30050` | `catalogapi:8080` | no auth |
-| Grafana (`lgtm`) | http://localhost:3000 | `http://<wsl-ip>:30000` | `lgtm:3000` | admin / admin |
+| API Gateway / Catalog | http://localhost:8088/api/catalog/products | | `catalogapi:8080` via gateway | no auth |
+| Grafana (`lgtm`) | http://localhost:3000 | `http://<wsl-ip>:30000` | `lgtm:3000` | Keycloak; Administrator only |
 | Grafana Ops/Infra | http://localhost:3000/d/eshop-ops-infra/ops-infra | `http://<wsl-ip>:30000/d/eshop-ops-infra/ops-infra` | | product-stack health, CPU, RAM |
 | Kafka UI | http://localhost:8080 | `http://<wsl-ip>:30080` | | filter topics `eshop.catalog.sync` |
-| Kibana | http://localhost:5601 | `http://<wsl-ip>:30561` | | data view `catalog-products` |
+| Kibana | http://localhost:5601 | — | | Keycloak via oauth2-proxy; data view `catalog-products` |
 | PostgreSQL (`catalogdb`) | `localhost:5432` | host `<wsl-ip>`, port `30432` | `catalogdb:5432` | database / user / password `catalog` |
 | Elasticsearch | http://localhost:9200 | | `elasticsearch:9200` | |
 | Debezium Connect | http://localhost:8083 | | | |
@@ -20,7 +20,7 @@ Deploy, connect, redeploy, check and stop the local stack. Overview: [repository
 | Postgres exporter | http://localhost:9187/metrics | | | `pg_up` |
 | cadvisor | http://localhost:8081 | | | |
 
-How to reach them on k3s: [Connect](#connect). PostgreSQL uses local-development credentials with TLS off.
+How to reach them on k3s: [Connect](#connect). PostgreSQL uses local-development credentials with TLS off. Compose (`deploy/compose*.yaml`) still publishes Catalog on port 5000; that path is not covered by the gateway guarantee.
 
 ## k3s cluster
 
@@ -107,7 +107,7 @@ sudo k3s ctr images import src/Services/eShop.Catalog.Api/eshop-catalog-api-loca
 # image name: eshop-catalog-api:local
 ```
 
-First-time import only. After Catalog code changes, use [Redeploy Catalog](#redeploy-catalog-code-changes) — the same tag with `imagePullPolicy: Never` does not restart the pod.
+First-time import only. After Catalog code changes, use [Redeploy Catalog](#redeploy-catalog-code-changes) Ã¢â‚¬â€ the same tag with `imagePullPolicy: Never` does not restart the pod.
 
 ### Deploy all services
 
@@ -195,14 +195,16 @@ Official apply hosts namespaces `catalog`, `search`, and `viewer`. Catalog HTTP 
 
 #### Port-forward to localhost
 
-NodePort cannot be `5000` (Kubernetes NodePort range is 30000–32767), so the host URL is port-forward. Leave this terminal open:
+Catalog is reached through the gateway port-forward. Leave this terminal open:
 
 ```bash
 bash deploy/k8s/port-forward-localhost.sh
 # uses sudo k3s kubectl if kubectl is not on PATH
 ```
 
-Or Catalog only: `kubectl -n catalog port-forward svc/catalogapi 5000:8080`.
+The gateway forward is `kubectl -n gateway port-forward svc/nginx 8088:8080`.
+
+Catalog requests go through `http://localhost:8088/api/catalog/products?pageNumber=1&pageSize=10`. The Catalog Service is ClusterIP and is reachable only through the gateway.
 
 The script opens the localhost addresses listed in [Service URLs](#service-urls) on Windows (it binds `--address 0.0.0.0`). Ctrl+C stops every forward.
 
@@ -212,7 +214,7 @@ After `lgtm` and the metric exporters have been Ready about one minute (search m
 
 #### NodePort (without the script)
 
-Grafana, Kafka UI, Kibana, Catalog, and Postgres publish NodePorts. Those stay reachable after you close the port-forward script. Kubernetes NodePort cannot be `5000` or `5432`, so Catalog is `:30050` and Postgres is `:30432`.
+Grafana, Kafka UI, and Postgres publish NodePorts. Kibana is available only through the oauth2-proxy port-forward. Postgres is `:30432`; Catalog is ClusterIP and has no NodePort.
 
 **`EXTERNAL-IP` stays `<none>`.** That column is for LoadBalancer. This cluster installed k3s with `--disable servicelb`, so nothing assigns an External-IP. ClusterIP never gets one either. That is expected. You do **not** wait for an External-IP.
 
@@ -225,7 +227,7 @@ sudo k3s kubectl apply -k deploy/k8s
 sudo k3s kubectl -n catalog get svc catalogapi catalogdb
 ```
 
-Expect `8080:30050/TCP` and `5432:30432/TCP`. `EXTERNAL-IP` is still `<none>`.
+Expect the Catalog Service type to be `ClusterIP` with port `8080`, and Postgres `5432:30432/TCP`. `EXTERNAL-IP` is still `<none>`.
 
 In WSL, get the Ubuntu address:
 
@@ -235,11 +237,7 @@ hostname -I | awk '{print $1}'
 
 On Windows, open that IP (not `localhost`) with the NodePort addresses in [Service URLs](#service-urls).
 
-`localhost:5000` still needs the port-forward script. Optional Catalog-only tunnel (leave it running):
-
-```bash
-sudo k3s kubectl -n catalog port-forward svc/catalogapi 5000:8080 --address 0.0.0.0
-```
+Catalog is available through the gateway at `http://localhost:8088/api/catalog/products?pageNumber=1&pageSize=10`.
 
 ### Redeploy Catalog (code changes)
 
@@ -265,7 +263,7 @@ sudo k3s kubectl -n catalog rollout status deploy/catalogapi
 <details>
 <summary>Same steps from Windows Git Bash</summary>
 
-From Windows Git Bash (if `sudo` waits for a password, run k3s as root — no `sudo`):
+From Windows Git Bash (if `sudo` waits for a password, run k3s as root Ã¢â‚¬â€ no `sudo`):
 
 ```bash
 cd /c/Khoi/Rider/eShop
@@ -285,7 +283,7 @@ wsl.exe -d Ubuntu -u root -- bash -lc \
 
 </details>
 
-Expect Catalog `1/1`. Then `GET http://<wsl-ip>:30050/products?pageNumber=1&pageSize=10`.
+Expect Catalog `1/1`. Then use `GET http://localhost:8088/api/catalog/products?pageNumber=1&pageSize=10` through the gateway.
 
 ### Redeploy all services (YAML changes)
 
@@ -378,7 +376,7 @@ Expect catalog `catalogdb` and `catalogapi` `1/1`. Search/viewer may still be `0
 
 Rollout status: use the `rollout status` commands in [Deploy all services](#deploy-all-services) (prefix `sudo k3s` if needed).
 
-Services, NodePorts, PVC, image:
+Services, PVC, image:
 
 ```bash
 sudo k3s kubectl -n catalog get svc catalogapi catalogdb
@@ -386,7 +384,7 @@ sudo k3s kubectl -n catalog get pvc catalogdb-data
 sudo k3s ctr images ls | grep eshop-catalog
 ```
 
-Expect `8080:30050/TCP`, `5432:30432/TCP`, PVC `Bound`, image `eshop-catalog-api:local`. `EXTERNAL-IP` stays `<none>`.
+Expect Catalog `ClusterIP` port `8080`, Postgres `5432:30432/TCP`, PVC `Bound`, image `eshop-catalog-api:local`. `EXTERNAL-IP` stays `<none>`.
 
 Not Ready, events, logs:
 
@@ -411,11 +409,11 @@ sudo k3s kubectl -n search exec deploy/elasticsearch -- \
 
 Empty PVC: no `mt_doc_product` until Catalog starts (or first write). Browse reads Elasticsearch `catalog-products`, not Postgres.
 
-Catalog HTTP (WSL IP + NodePort, no port-forward):
+Catalog HTTP (gateway port-forward):
 
 ```bash
 hostname -I | awk '{print $1}'
-curl -sS "http://<wsl-ip>:30050/products?pageNumber=1&pageSize=10"
+curl -sS "http://localhost:8088/api/catalog/products?pageNumber=1&pageSize=10"
 ```
 
 ### Stop
@@ -471,7 +469,7 @@ First time (empty PVC): Postgres **auto create**s database `catalog` (`POSTGRES_
 
 `GET /products` and `GET /products/{id}` both read Elasticsearch `catalog-products`, not `mt_doc_product`. If Debezium registered **before** Marten created that table, the publication is empty and **no Kafka events fire**. Browse stays empty and get-by-id is 404 until sync runs; Postgres may still have the rows.
 
-Re-snapshot the 46 (or any) existing rows — in WSL:
+Re-snapshot the 46 (or any) existing rows Ã¢â‚¬â€ in WSL:
 
 ```bash
 # Connect API (script or one-shot)
@@ -504,7 +502,56 @@ sudo k3s kubectl -n search logs job/connect-register --follow
 Expect connector `RUNNING`, then:
 
 ```bash
-curl -sS http://<wsl-ip>:30050/products?pageNumber=1\&pageSize=10
+curl -sS http://localhost:8088/api/catalog/products?pageNumber=1\&pageSize=10
 ```
 
 `connect-register` now waits until `public.mt_doc_product` exists before it POSTs the connector.
+
+## API gateway (nginx Ã¢â€ â€™ YARP Ã¢â€ â€™ Catalog)
+
+From Windows Git Bash (`wsl -u root` avoids the sudo password):
+
+```bash
+cd /c/Khoi/Rider/eShop
+
+dotnet publish src/Gateways/eShop.ApiGateway/eShop.ApiGateway.csproj -c Release -t:PublishContainer \
+  -p:ContainerRepository=eshop-api-gateway -p:ContainerImageTag=local \
+  -p:ContainerArchiveOutputPath=./eshop-api-gateway-local.tar
+
+wsl -u root -e bash -lc 'cd /mnt/c/Khoi/Rider/eShop &&
+  k3s ctr images import src/Gateways/eShop.ApiGateway/eshop-api-gateway-local.tar &&
+  k3s kubectl apply -f deploy/k8s/namespace.yaml && k3s kubectl apply -k deploy/k8s/gateway &&
+  k3s kubectl -n gateway rollout restart deploy/apigateway deploy/nginx &&
+  k3s kubectl -n gateway rollout status deploy/apigateway deploy/nginx'
+```
+
+`deploy/k8s/port-forward-localhost.sh` forwards nginx to `localhost:8088`. Check: `curl -i http://localhost:8088/health`, `curl -i http://localhost:8088/api/catalog/products`. The nginx config lives in `deploy/k8s/gateway/nginx.conf` (kustomize cannot read files outside its folder).
+
+## Keycloak sign-in and roles
+
+Keycloak runs in namespace `identity` (`deploy/k8s/keycloak/dev` is listed in `deploy/k8s/kustomization.yaml`, local use only). The port-forward script exposes it at `kubectl -n identity port-forward svc/keycloak 8180:8080` (http://localhost:8180, admin console login `admin` / `admin`, development only).
+
+- Realm `eshop` with roles `Customer`, `CatalogManager`, `Administrator`; sample users `customer1`, `manager1`, `admin1` (development passwords are in `deploy/keycloak/eshop-realm.dev.json`). The base realm file `deploy/keycloak/eshop-realm.json` has no users and no password-grant client.
+- Keycloak runs in dev mode with an in-memory database: after a restart the realm is re-imported and new signing keys are generated, so old tokens stop working. Ask for a new token.
+- Check the permission matrix through the gateway: `bash scripts/gateway-rbac-check.sh` (add `--promote` for the role-change check).
+- Use long-lived pods for in-cluster probes: a brand-new pod can be refused by the network policies for a few seconds.
+
+### Tools sign-in
+
+Grafana, Kafka UI, and Kibana sign in through Keycloak. Only users with the `Administrator` realm role can pass the tool clients' browser flow; for local development, use `admin1` / `Dev-admin1!` from the dev realm. Run `bash scripts/gen-tools-secrets.sh` after applying the namespaces to create or update the local Kubernetes OIDC Secrets. It reads client secrets from `deploy/keycloak/eshop-realm.dev.json`; never commit generated Secrets.
+
+Kibana on `http://localhost:5601` is served through `oauth2-proxy`; the Kibana Service is ClusterIP and only the proxy may connect to port 5601. Kafka UI has no in-tool role enforcement, so access control rests on Keycloak's Administrator-only gate. Kibana grants every admitted Administrator the same access because Elasticsearch security is off. Elasticsearch (`:9200`) and Kafka (`:9092`) ports remain unauthenticated.
+
+### Forwarding the user's token between services
+
+When a service calls another service while handling a user request, it passes the user's original Keycloak token on unchanged; it never mints its own token and never copies a user ID into a header. In the calling service, register the handler on every service-to-service `HttpClient`:
+
+```csharp
+builder.Services.AddHttpClient("orders", c => c.BaseAddress = new Uri("http://orders.orders.svc:8080"))
+    .AddUserTokenForwarding();   // BuildBlock.Security.Forwarding
+```
+
+- The token is copied only to hosts listed in `Security:ForwardTo` (default `*.svc`, `*.svc.cluster.local`); other hosts get no token. A call made without a user token (for example a background job) carries none.
+- The receiving service uses `AddEShopAuthentication` with the same audience `eshop-api` and reads the user from claims (`sub`, `preferred_username`, `realm_access.roles`); `X-User-*` headers are ignored and stripped at YARP.
+- The header value is never logged. Every service shares the audience `eshop-api`, so the 600-second token lifetime is the limit if a service leaks a token.
+- Proof: `tests/BuildingBlocks/BuildBlock.Security.Tests/TokenForwardingTests.cs` (two in-process services).

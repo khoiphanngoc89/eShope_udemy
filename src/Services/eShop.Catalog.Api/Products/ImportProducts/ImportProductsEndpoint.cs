@@ -1,5 +1,6 @@
 
 namespace eShop.Catalog.Api.Products.ImportProducts;
+using BuildBlock.Security;
 
 public sealed record ImportProductsResponse(int ImportedCount);
 public sealed class ImportProductEndpoint : ICarterModule
@@ -34,6 +35,7 @@ public sealed class ImportProductEndpoint : ICarterModule
             return Results.Ok(new ImportProductsResponse(result.ImportedCount));
         })
         .WithName("ImportProducts")
+        .RequireAuthorization(EShopPolicies.CatalogImport)
         .WithSummary("Import products from an Excel workbook")
         .WithDescription("Uploads an .xlsx workbook with product columns and imports its rows.")
         .WithTags("Products")

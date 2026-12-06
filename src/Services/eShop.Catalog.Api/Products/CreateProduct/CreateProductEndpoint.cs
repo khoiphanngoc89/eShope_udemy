@@ -1,4 +1,5 @@
 namespace eShop.Catalog.Api.Products.CreateProduct;
+using BuildBlock.Security;
 
 public sealed record CreateProductRequest(
     string Name,
@@ -21,6 +22,7 @@ public sealed class CreateProductEndpoint : ICarterModule
             return Results.Created($"/products/{result.Id}", result);
         })
         .WithName("CreateProduct")
+        .RequireAuthorization(EShopPolicies.CatalogWrite)
         .WithSummary("Create a product")
         .WithDescription("Creates a product and returns the created product result.")
         .WithTags("Products")

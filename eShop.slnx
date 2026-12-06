@@ -3,17 +3,26 @@
   <Folder Name="/src/BuildingBlocks/">
     <Project Path="src/BuildingBlocks/BuildingBlock.Core/BuildingBlock.Core.csproj" />
     <Project Path="src/BuildingBlocks/BuildBlock.Logging/BuildBlock.Logging.csproj" />
+    <Project Path="src/BuildingBlocks/BuildBlock.Security/BuildBlock.Security.csproj" />
   </Folder>
   <Folder Name="/src/Services/">
     <Project Path="src/Services/eShop.Catalog.Api/eShop.Catalog.Api.csproj" />
   </Folder>
+  <Folder Name="/src/Gateways/">
+    <Project Path="src/Gateways/eShop.ApiGateway/eShop.ApiGateway.csproj" />
+  </Folder>
   <Folder Name="/tests/" />
   <Folder Name="/tests/BuildingBlocks/">
+    <Project Path="tests/BuildingBlocks/BuildBlock.Security.Tests/BuildBlock.Security.Tests.csproj" />
     <Project Path="tests/BuildingBlocks/BuildBlock.Logging.Tests/BuildBlock.Logging.Tests.csproj" />
     <Project Path="tests/BuildingBlocks/BuildingBlock.Core.Tests/BuildingBlock.Core.Tests.csproj" />
   </Folder>
   <Folder Name="/tests/Services/">
     <Project Path="tests/Services/eShop.Catalog.Api.Tests/eShop.Catalog.Api.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Gateways/">
+    <Project Path="tests/Gateways/eShop.ApiGateway.Tests/eShop.ApiGateway.Tests.csproj" />
+    <Project Path="tests/Gateways/eShop.Gateways.RulesTests/eShop.Gateways.RulesTests.csproj" />
   </Folder>
 </Solution>
 

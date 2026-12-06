@@ -1,0 +1,35 @@
+{
+  "realm": "eshop",
+  "enabled": true,
+  "sslRequired": "external",
+  "accessTokenLifespan": 600,
+  "roles": {
+    "realm": [
+      {
+        "name": "Customer",
+        "description": "Default customer role"
+      },
+      {
+        "name": "CatalogManager",
+        "description": "Can create and update catalog products"
+      },
+      {
+        "name": "Administrator",
+        "description": "Full administrative access"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "eshop-api",
+      "name": "eShop API Resource Server",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "bearerOnly": true,
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false
+    }
+  ]
+}
