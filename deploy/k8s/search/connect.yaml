@@ -11,13 +11,14 @@ data:
         "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
         "database.hostname": "catalogdb.catalog.svc",
         "database.port": "5432",
-        "database.user": "catalog",
-        "database.password": "catalog",
+        "database.user": "${env:DEBEZIUM_DB_USER}",
+        "database.password": "${env:DEBEZIUM_DB_PASSWORD}",
         "database.dbname": "catalog",
         "topic.prefix": "eshop.catalog.sync",
         "plugin.name": "pgoutput",
         "slot.name": "eshop_catalog_sync",
-        "publication.autocreate.mode": "filtered",
+        "publication.name": "dbz_publication",
+        "publication.autocreate.mode": "disabled",
         "table.include.list": "public.mt_doc_product",
         "snapshot.mode": "initial",
         "schema.history.internal.kafka.bootstrap.servers": "kafka:9092",
@@ -40,15 +41,27 @@ spec:
       labels:
         app: connect
     spec:
+      automountServiceAccountToken: false
       initContainers:
         - name: wait-product-table
           image: postgres:16.15
+          env:
+            - name: PGUSER
+              valueFrom:
+                secretKeyRef:
+                  name: catalogdb-debezium-credentials
+                  key: username
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: catalogdb-debezium-credentials
+                  key: password
           command:
             - sh
             - -c
             - |
-              until pg_isready -h catalogdb.catalog.svc -U catalog -d catalog; do sleep 2; done
-              until [ "$(PGPASSWORD=catalog psql -h catalogdb.catalog.svc -U catalog -d catalog -tAc "SELECT to_regclass('public.mt_doc_product')")" = "mt_doc_product" ]; do echo waiting for mt_doc_product; sleep 2; done
+              until pg_isready -h catalogdb.catalog.svc -d catalog; do sleep 2; done
+              until [ "$(psql -h catalogdb.catalog.svc -d catalog -tAc "SELECT to_regclass('public.mt_doc_product')")" = "mt_doc_product" ]; do echo waiting for mt_doc_product; sleep 2; done
       containers:
         - name: connect
           image: quay.io/debezium/connect:2.7.3.Final
@@ -56,6 +69,20 @@ spec:
             - containerPort: 8083
               name: http
           env:
+            - name: CONNECT_CONFIG_PROVIDERS
+              value: env
+            - name: CONNECT_CONFIG_PROVIDERS_ENV_CLASS
+              value: org.apache.kafka.common.config.provider.EnvVarConfigProvider
+            - name: DEBEZIUM_DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: catalogdb-debezium-credentials
+                  key: username
+            - name: DEBEZIUM_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: catalogdb-debezium-credentials
+                  key: password
             - name: BOOTSTRAP_SERVERS
               value: kafka:9092
             - name: GROUP_ID
@@ -101,12 +128,23 @@ spec:
       initContainers:
         - name: wait-product-table
           image: postgres:16.15
+          env:
+            - name: PGUSER
+              valueFrom:
+                secretKeyRef:
+                  name: catalogdb-debezium-credentials
+                  key: username
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: catalogdb-debezium-credentials
+                  key: password
           command:
             - sh
             - -c
             - |
-              until pg_isready -h catalogdb.catalog.svc -U catalog -d catalog; do sleep 2; done
-              until [ "$(PGPASSWORD=catalog psql -h catalogdb.catalog.svc -U catalog -d catalog -tAc "SELECT to_regclass('public.mt_doc_product')")" = "mt_doc_product" ]; do echo waiting for mt_doc_product; sleep 2; done
+              until pg_isready -h catalogdb.catalog.svc -d catalog; do sleep 2; done
+              until [ "$(psql -h catalogdb.catalog.svc -d catalog -tAc "SELECT to_regclass('public.mt_doc_product')")" = "mt_doc_product" ]; do echo waiting for mt_doc_product; sleep 2; done
       containers:
         - name: connect-register
           image: quay.io/debezium/connect:2.7.3.Final

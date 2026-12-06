@@ -79,7 +79,11 @@ public sealed class ElasticsearchSearchStore<T> : ISearchStore<T> where T : Base
         {
             throw;
         }
-        catch (Exception ex)
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex) when (IsTransportFailure(ex))
         {
             throw new SearchIndexUnavailableException("Search index is unavailable", ex);
         }
@@ -109,7 +113,11 @@ public sealed class ElasticsearchSearchStore<T> : ISearchStore<T> where T : Base
         {
             throw;
         }
-        catch (Exception ex)
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex) when (IsTransportFailure(ex))
         {
             throw new SearchIndexUnavailableException("Search index is unavailable", ex);
         }
@@ -129,7 +137,11 @@ public sealed class ElasticsearchSearchStore<T> : ISearchStore<T> where T : Base
         {
             throw;
         }
-        catch (Exception ex)
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex) when (IsTransportFailure(ex))
         {
             throw new SearchIndexUnavailableException("Search index is unavailable", ex);
         }
@@ -141,11 +153,22 @@ public sealed class ElasticsearchSearchStore<T> : ISearchStore<T> where T : Base
         {
             await _client.DeleteAsync(new DeleteRequest(_indexName, id), cancellationToken);
         }
-        catch (Exception ex)
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex) when (IsTransportFailure(ex))
         {
             throw new SearchIndexUnavailableException("Search index is unavailable", ex);
         }
     }
+
+    // Only connectivity/transport failures mean the index is unavailable. Client
+    // cancellation and programming errors (bad query building, etc.) must not be
+    // reported as a 503 search outage. A timeout-driven cancellation (token not
+    // cancelled) is still a transport failure.
+    private static bool IsTransportFailure(Exception ex) =>
+        ex is Elastic.Transport.TransportException or HttpRequestException or TimeoutException or OperationCanceledException;
 
     // Before: wildcard on the analyzed text field (e.g. name).
     // ES standard analyzer splits "Đầm Alice - size 1 (Xanh dương)" into tokens

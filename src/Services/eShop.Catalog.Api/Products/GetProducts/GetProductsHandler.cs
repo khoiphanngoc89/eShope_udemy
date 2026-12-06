@@ -65,12 +65,6 @@ public sealed class GetProductsHandler(ISearchStore<Product> searchStore) : IQue
             CatalogSearchMetrics.RecordError();
             throw;
         }
-        catch (Exception ex)
-        {
-            CatalogSearchMetrics.RecordDuration(stopwatch.Elapsed.TotalMilliseconds);
-            CatalogSearchMetrics.RecordError();
-            throw new SearchIndexUnavailableException("Search index is unavailable", ex);
-        }
     }
 }
 

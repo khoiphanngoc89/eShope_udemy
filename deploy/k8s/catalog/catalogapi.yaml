@@ -16,10 +16,21 @@ spec:
       initContainers:
         - name: wait-catalogdb
           image: postgres:16.15
+          env:
+            - name: PGUSER
+              valueFrom:
+                secretKeyRef:
+                  name: catalogdb-credentials
+                  key: username
+            - name: PGDATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: catalogdb-credentials
+                  key: database
           command:
             - sh
             - -c
-            - until pg_isready -h catalogdb -U catalog -d catalog; do sleep 2; done
+            - until pg_isready -h catalogdb; do sleep 2; done
       containers:
         - name: catalogapi
           image: eshop-catalog-api:local
@@ -31,7 +42,10 @@ spec:
             - name: ASPNETCORE_ENVIRONMENT
               value: Development
             - name: ConnectionStrings__CatalogDb
-              value: Host=catalogdb;Port=5432;Database=catalog;Username=catalog;Password=catalog
+              valueFrom:
+                secretKeyRef:
+                  name: catalogdb-credentials
+                  key: connectionString
             - name: Elasticsearch__Uri
               value: http://elasticsearch.search.svc:9200
             - name: Kafka__BootstrapServers

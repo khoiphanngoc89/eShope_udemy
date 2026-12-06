@@ -3,6 +3,7 @@ kind: Kustomization
 namespace: search
 resources:
   - kafka.yaml
+  - connect-secret.yaml
   - connect.yaml
   - elasticsearch.yaml
   - kibana.yaml

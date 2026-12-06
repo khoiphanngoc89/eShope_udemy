@@ -45,10 +45,9 @@ public sealed class LoggingAndTelemetryBehavior<TRequest, TResponse>
 
             _logger.LogError(
                 ex,
-                "Request {RequestName} failed after {ElapsedMs}ms\n{StackTrace}",
+                "Request {RequestName} failed after {ElapsedMs}ms",
                 requestName,
-                stopwatch.ElapsedMilliseconds,
-                ex.ToString());
+                stopwatch.ElapsedMilliseconds);
             throw;
         }
     }

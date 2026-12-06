@@ -16,9 +16,10 @@ public class LoggingAndTelemetryBehaviorTests
         var entry = Assert.Single(logger.Entries, item => item.Exception is not null);
         Assert.Same(exception, entry.Exception);
         Assert.Contains("BoomCommand", entry.Message, StringComparison.Ordinal);
-        Assert.Contains("boom from handler", entry.Message, StringComparison.Ordinal);
-        Assert.Contains("at ", entry.Message, StringComparison.Ordinal);
-        Assert.Contains(nameof(BoomHandler), entry.Message, StringComparison.Ordinal);
+        // The stack trace travels on the structured exception, not duplicated in the message.
+        Assert.DoesNotContain("boom from handler", entry.Message, StringComparison.Ordinal);
+        Assert.Contains("boom from handler", entry.Exception!.ToString(), StringComparison.Ordinal);
+        Assert.Contains(nameof(BoomHandler), entry.Exception.ToString(), StringComparison.Ordinal);
     }
 
     [Fact]

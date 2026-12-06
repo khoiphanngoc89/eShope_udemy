@@ -44,9 +44,8 @@ public sealed class SearchIndexer<T>(ISearchStore<T> store, ILogger<SearchIndexe
         {
             logger.LogError(
                 ex,
-                "Search sync failed for topic {Topic}\n{StackTrace}",
-                topic,
-                ex.ToString());
+                "Search sync failed for topic {Topic}",
+                topic);
             throw;
         }
     }
