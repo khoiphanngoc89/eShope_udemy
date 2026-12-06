@@ -18,18 +18,19 @@ trap cleanup EXIT INT TERM
 
 echo "forwarding to ${ADDRESS} (Ctrl+C stops all)"
 
-kubectl -n catalog port-forward svc/catalogapi 5000:8080 --address "${ADDRESS}" &
-kubectl -n catalog port-forward svc/catalogdb 5432:5432 --address "${ADDRESS}" &
-kubectl -n search port-forward svc/kafka 9092:9092 --address "${ADDRESS}" &
-kubectl -n search port-forward svc/connect 8083:8083 --address "${ADDRESS}" &
-kubectl -n search port-forward svc/elasticsearch 9200:9200 --address "${ADDRESS}" &
-kubectl -n search port-forward svc/kibana 5601:5601 --address "${ADDRESS}" &
-kubectl -n search port-forward svc/kafka-ui 8080:8080 --address "${ADDRESS}" &
-kubectl -n viewer port-forward svc/lgtm 3000:3000 4317:4317 4318:4318 --address "${ADDRESS}" &
-kubectl -n viewer port-forward svc/postgres-exporter 9187:9187 --address "${ADDRESS}" &
-kubectl -n viewer port-forward svc/elasticsearch-exporter 9114:9114 --address "${ADDRESS}" &
-kubectl -n viewer port-forward svc/kafka-exporter 9308:9308 --address "${ADDRESS}" &
-kubectl -n viewer port-forward svc/cadvisor 8081:8080 --address "${ADDRESS}" &
+# stdout is dropped to hide "Handling connection for <port>"; errors still print on stderr.
+kubectl -n catalog port-forward svc/catalogapi 5000:8080 --address "${ADDRESS}" >/dev/null &
+kubectl -n catalog port-forward svc/catalogdb 5432:5432 --address "${ADDRESS}" >/dev/null &
+kubectl -n search port-forward svc/kafka 9092:9092 --address "${ADDRESS}" >/dev/null &
+kubectl -n search port-forward svc/connect 8083:8083 --address "${ADDRESS}" >/dev/null &
+kubectl -n search port-forward svc/elasticsearch 9200:9200 --address "${ADDRESS}" >/dev/null &
+kubectl -n search port-forward svc/kibana 5601:5601 --address "${ADDRESS}" >/dev/null &
+kubectl -n search port-forward svc/kafka-ui 8080:8080 --address "${ADDRESS}" >/dev/null &
+kubectl -n viewer port-forward svc/lgtm 3000:3000 4317:4317 4318:4318 --address "${ADDRESS}" >/dev/null &
+kubectl -n viewer port-forward svc/postgres-exporter 9187:9187 --address "${ADDRESS}" >/dev/null &
+kubectl -n viewer port-forward svc/elasticsearch-exporter 9114:9114 --address "${ADDRESS}" >/dev/null &
+kubectl -n viewer port-forward svc/kafka-exporter 9308:9308 --address "${ADDRESS}" >/dev/null &
+kubectl -n viewer port-forward svc/cadvisor 8081:8080 --address "${ADDRESS}" >/dev/null &
 
 cat <<'EOF'
 
