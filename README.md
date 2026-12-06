@@ -126,58 +126,11 @@ Grafana, Kibana and Kafka UI also sign in through Keycloak (Administrator only).
 
 ### Diagrams
 
-**Request path and where each concern lives**
+The picture in [Architecture](#architecture) shows the whole request path. Editable source for all of them: [gateway-diagrams.drawio](docs/diagrams/gateway-diagrams.drawio) (open in draw.io, one tab per diagram).
 
-```mermaid
-flowchart LR
-    client["Client"]
-    subgraph gw["namespace gateway"]
-        nginx["nginx (edge)<br/>TLS, rate and size limits,<br/>JSON errors, access log"]
-        yarp["YARP apigateway<br/>JWT check, role policies,<br/>masking, X-Trace-Id"]
-    end
-    subgraph cat["namespace catalog"]
-        catalog["Catalog API<br/>re-checks JWT and roles"]
-        pg[("PostgreSQL")]
-    end
-    subgraph idp["namespace identity"]
-        kc["Keycloak<br/>realm eshop"]
-    end
-    client -->|"HTTP 8088 / HTTPS 8443"| nginx
-    nginx -->|"traceparent"| yarp
-    yarp -->|"user token forwarded"| catalog
-    catalog --> pg
-    yarp -. "signing keys" .-> kc
-    catalog -. "signing keys" .-> kc
-    client -. "sign in, get token" .-> kc
-```
+**Sign-in and role checks** (the same token is checked at YARP and again in Catalog)
 
-Catalog is a ClusterIP service with a NetworkPolicy that admits only the YARP pods, so nothing reaches it except through the gateway.
-
-**Sign-in and role checks** (the same JWT is checked at both YARP and Catalog)
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor U as User
-    participant KC as Keycloak
-    participant N as nginx
-    participant G as YARP gateway
-    participant C as Catalog API
-    U->>KC: sign in (customer1, manager1 or admin1)
-    KC-->>U: access token with realm roles
-    U->>N: POST /api/catalog/products + Bearer token
-    N->>G: forward (size and rate limits passed)
-    G->>G: validate token, then policy CatalogWrite
-    alt no or invalid token
-        G-->>U: 401 JSON error
-    else role is Customer
-        G-->>U: 403 JSON error
-    else CatalogManager or Administrator
-        G->>C: forward with the same Authorization header
-        C->>C: validate token and policy again
-        C-->>U: result (through YARP and nginx)
-    end
-```
+![Sign-in and role checks: user, Keycloak, nginx, YARP and Catalog, with the 401, 403 and forwarded outcomes](docs/diagrams/auth-roles-sequence.svg)
 
 | Operation | Anonymous | Customer | CatalogManager | Administrator |
 |-----------|-----------|----------|----------------|---------------|
@@ -185,100 +138,23 @@ sequenceDiagram
 | `POST`, `PUT` products | 401 | 403 | allowed | allowed |
 | `POST /api/catalog/products/import` | 401 | 403 | 403 | allowed |
 
+Catalog is a ClusterIP service with a NetworkPolicy that admits only the YARP pods, so nothing reaches it except through the gateway.
+
 **One trace ID across every hop**
 
-```mermaid
-sequenceDiagram
-    participant N as nginx
-    participant G as YARP gateway
-    participant C as Catalog API
-    participant L as Grafana LGTM
-    N->>N: take or create the W3C trace ID
-    N->>G: traceparent header
-    G->>C: same traceparent
-    C-->>G: response
-    G-->>N: response + X-Trace-Id
-    N-->>N: write the trace ID in the JSON access log
-    G--)L: spans, metrics and logs over OTLP
-    C--)L: spans and logs over OTLP
-    Note over N,L: One ID finds the request in nginx logs, YARP and Catalog logs, and traces
-```
+![One trace ID from nginx through YARP to Catalog, with logs and traces sent to Grafana](docs/diagrams/trace-id-flow.svg)
 
 **Tools sign-in (Administrator only)**
 
-```mermaid
-flowchart LR
-    admin["Administrator<br/>admin1"]
-    kc["Keycloak<br/>flow: administrator-only browser"]
-    subgraph viewer["namespace viewer"]
-        grafana["Grafana"]
-    end
-    subgraph search["namespace search"]
-        kafkaui["Kafka UI"]
-        proxy["oauth2-proxy"]
-        kibana["Kibana (ClusterIP)"]
-    end
-    admin -->|"OIDC"| grafana
-    admin -->|"OIDC"| kafkaui
-    admin -->|"OIDC"| proxy
-    proxy -->|"only the proxy may connect"| kibana
-    grafana -. "client grafana" .-> kc
-    kafkaui -. "client kafka-ui" .-> kc
-    proxy -. "client kibana-proxy" .-> kc
-    kc -->|"Customer or CatalogManager: access denied"| denied["Sign-in refused"]
-```
+![Grafana, Kafka UI and Kibana behind oauth2-proxy all sign in through Keycloak; only Administrator is admitted](docs/diagrams/tools-sso.svg)
 
 **Token forwarding between services**
 
-```mermaid
-sequenceDiagram
-    participant U as User
-    participant A as Service A
-    participant B as Service B
-    U->>A: request + Bearer token
-    A->>A: validate token (sub, roles)
-    A->>B: AddUserTokenForwarding() copies the Authorization header
-    Note over A,B: Only to hosts in Security:ForwardTo (*.svc, *.svc.cluster.local). Never to other hosts, never logged.
-    B->>B: validate the same token, apply B's own roles
-    B-->>A: response
-    A-->>U: response
-```
+![The user's token is forwarded from service A to service B by AddUserTokenForwarding with host allow-list rules](docs/diagrams/token-forwarding.svg)
 
 **What runs in the cluster**
 
-```mermaid
-flowchart TB
-    subgraph k3s["k3s on WSL2"]
-        subgraph gateway["gateway"]
-            nginx["nginx + exporter"]
-            apigw["apigateway (YARP)"]
-        end
-        subgraph identity["identity"]
-            keycloak["Keycloak 26 (dev realm)"]
-        end
-        subgraph catalog["catalog"]
-            catalogapi["catalogapi"]
-            catalogdb[("catalogdb")]
-        end
-        subgraph search["search"]
-            es["Elasticsearch"]
-            kafka["Kafka + Connect"]
-            kibana["Kibana + oauth2-proxy"]
-            kafkaui["Kafka UI"]
-        end
-        subgraph viewer["viewer"]
-            lgtm["Grafana LGTM"]
-            alloy["Alloy and exporters"]
-        end
-    end
-    pf["port-forward-localhost.sh<br/>8088, 8443, 8180 and tool ports"] --> nginx
-    pf --> keycloak
-    nginx --> apigw --> catalogapi --> catalogdb
-    catalogdb -. "Debezium" .-> kafka --> catalogapi
-    catalogapi --> es
-    apigw -. "OTLP" .-> lgtm
-    alloy -. "logs and metrics" .-> lgtm
-```
+![Namespaces gateway, catalog, identity, search and viewer and the components in each](docs/diagrams/cluster-layout.svg)
 
 **Add a route for a new service (configuration only):**
 
