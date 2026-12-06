@@ -1,2 +1,20 @@
 <Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/BuildingBlock.Core/BuildingBlock.Core.csproj" />
+    <Project Path="src/BuildingBlocks/BuildBlock.Logging/BuildBlock.Logging.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/">
+    <Project Path="src/Services/eShop.Catalog.Api/eShop.Catalog.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/BuildingBlocks/">
+    <Project Path="tests/BuildingBlocks/BuildBlock.Logging.Tests/BuildBlock.Logging.Tests.csproj" />
+    <Project Path="tests/BuildingBlocks/BuildingBlock.Core.Tests/BuildingBlock.Core.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Services/">
+    <Project Path="tests/Services/eShop.Catalog.Api.Tests/eShop.Catalog.Api.Tests.csproj" />
+  </Folder>
 </Solution>
+
+

@@ -1,0 +1,12 @@
+global using MediatR;
+global using Marten;
+global using Carter;
+global using MapsterMapper;
+global using FluentValidation;
+global using BuildingBlock.Core.Extensions;
+global using BuildingBlock.Core.Data;
+global using BuildingBlock.Core.Models;
+global using eShop.Catalog.Api.Abstractions;
+global using eShop.Catalog.Api.Models;
+global using BuildingBlock.Core.Abstractions.Cqrs;
+global using eShop.Catalog.Api;

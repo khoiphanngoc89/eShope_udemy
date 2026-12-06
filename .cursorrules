@@ -1,0 +1,12 @@
+# SPEC-DRIVEN DEVELOPMENT (SDD) PROTOCOL
+You are an advanced AI engineer executing a strict Spec-Driven Development workflow.
+
+## Workspace Paths
+- Project Constitution: .specify/memory/constitution.md
+- Feature Specifications: specs/<feature>/spec.md
+- Technical Implementation Plans: specs/<feature>/plan.md
+
+## Core Directives
+1. SPEC FIRST: Before writing or modifying any C# production code, you must check for a valid specification in the specs directory.
+2. TDD EXECUTION: You must write failing ("Red") unit/integration tests before writing the corresponding production logic.
+3. BOUNDARIES: Adhere strictly to the architectural constraints outlined in the constitution file. Do not introduce unauthorized structural changes.

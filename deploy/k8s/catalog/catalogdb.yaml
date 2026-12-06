@@ -1,0 +1,119 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: catalogdb-init
+  namespace: catalog
+data:
+  01-init-debezium.sh: |
+    #!/bin/sh
+    set -eu
+    psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-EOSQL
+      DO \$\$
+      BEGIN
+        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${DEBEZIUM_USER}') THEN
+          EXECUTE format('CREATE ROLE %I WITH REPLICATION LOGIN PASSWORD %L', '${DEBEZIUM_USER}', '${DEBEZIUM_PASSWORD}');
+        END IF;
+      END
+      \$\$;
+      GRANT CONNECT ON DATABASE "${POSTGRES_DB}" TO "${DEBEZIUM_USER}";
+      GRANT USAGE ON SCHEMA public TO "${DEBEZIUM_USER}";
+      GRANT SELECT ON ALL TABLES IN SCHEMA public TO "${DEBEZIUM_USER}";
+      ALTER DEFAULT PRIVILEGES FOR ROLE "${POSTGRES_USER}" IN SCHEMA public GRANT SELECT ON TABLES TO "${DEBEZIUM_USER}";
+      DO \$\$
+      BEGIN
+        IF NOT EXISTS (SELECT 1 FROM pg_publication WHERE pubname = 'dbz_publication') THEN
+          CREATE PUBLICATION dbz_publication FOR ALL TABLES;
+        END IF;
+      END
+      \$\$;
+    EOSQL
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalogdb
+  namespace: catalog
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: catalogdb
+  template:
+    metadata:
+      labels:
+        app: catalogdb
+    spec:
+      containers:
+        - name: catalogdb
+          image: postgres:16.15
+          args:
+            - postgres
+            - -c
+            - wal_level=logical
+          ports:
+            - containerPort: 5432
+              name: postgres
+          env:
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: catalogdb-credentials
+                  key: username
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: catalogdb-credentials
+                  key: password
+            - name: POSTGRES_DB
+              valueFrom:
+                secretKeyRef:
+                  name: catalogdb-credentials
+                  key: database
+            - name: DEBEZIUM_USER
+              valueFrom:
+                secretKeyRef:
+                  name: catalogdb-credentials
+                  key: debeziumUsername
+            - name: DEBEZIUM_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: catalogdb-credentials
+                  key: debeziumPassword
+          readinessProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 5
+          volumeMounts:
+            - name: catalogdb-data
+              mountPath: /var/lib/postgresql/data
+            - name: catalogdb-init
+              mountPath: /docker-entrypoint-initdb.d
+              readOnly: true
+      volumes:
+        - name: catalogdb-data
+          persistentVolumeClaim:
+            claimName: catalogdb-data
+        - name: catalogdb-init
+          configMap:
+            name: catalogdb-init
+            defaultMode: 0755
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalogdb
+  namespace: catalog
+spec:
+  type: NodePort
+  selector:
+    app: catalogdb
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: 5432
+      nodePort: 30432

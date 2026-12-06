@@ -1,0 +1,13 @@
+global using System.Diagnostics;
+global using BuildingBlock.Core.Abstractions.Cqrs;
+global using BuildingBlock.Core.Data;
+global using BuildingBlock.Core.Extensions;
+global using BuildingBlock.Core.Models;
+global using BuildingBlock.Core.Tests.Support;
+global using Carter;
+global using Marten;
+global using Microsoft.AspNetCore.Builder;
+global using Microsoft.Extensions.DependencyInjection;
+global using Microsoft.Extensions.Logging;
+global using NSubstitute;
+global using Xunit;
