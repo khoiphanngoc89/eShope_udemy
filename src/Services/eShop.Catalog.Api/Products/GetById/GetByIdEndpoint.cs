@@ -2,7 +2,6 @@ using BuildBlock.Security;
 
 namespace eShop.Catalog.Api.Products.GetById;
 
-public sealed record GetByIdRequest(Guid Id);
 public sealed record GetByIdResponse(Product Product);
 public sealed class GetByIdEndpoint : ICarterModule
 {

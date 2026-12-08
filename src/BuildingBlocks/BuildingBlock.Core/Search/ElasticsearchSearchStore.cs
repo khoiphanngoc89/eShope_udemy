@@ -133,8 +133,15 @@ public sealed class ElasticsearchSearchStore<T> : ISearchStore<T> where T : Base
     {
         try
         {
-            var response = await _client.IndexAsync(new IndexRequest<T>(document, _indexName, document.Id), cancellationToken);
-            if (!response.IsValidResponse)
+            var request = new IndexRequest<T>(document, _indexName, document.Id)
+            {
+                // Elasticsearch rejects a write older than the stored one, matching InMemorySearchStore.
+                Version = document.LastModified.UtcTicks,
+                VersionType = VersionType.ExternalGte
+            };
+            var response = await _client.IndexAsync(request, cancellationToken);
+            // 409 means the index already holds a newer version.
+            if (!response.IsValidResponse && response.ApiCallDetails.HttpStatusCode != 409)
             {
                 throw new SearchIndexUnavailableException(response.ElasticsearchServerError?.Error.Reason ?? "Search index is unavailable");
             }

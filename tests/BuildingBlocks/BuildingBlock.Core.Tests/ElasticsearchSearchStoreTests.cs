@@ -50,6 +50,28 @@ public class ElasticsearchSearchStoreTests
         await CreateStore(stub).DeleteAsync(Guid.NewGuid());
     }
 
+    [Fact]
+    public async Task Upsert_VersionsTheDocumentByLastModified()
+    {
+        await using var stub = await ElasticsearchStub.StartAsync(200,
+            """{"_index":"items","_id":"1","_version":1,"result":"created","_shards":{"total":1,"successful":1,"failed":0},"_seq_no":1,"_primary_term":1}""");
+        var document = new SampleDocument { Id = Guid.NewGuid(), LastModified = DateTimeOffset.UtcNow };
+
+        await CreateStore(stub).UpsertAsync(document);
+
+        Assert.Contains($"version={document.LastModified.UtcTicks}", stub.LastRequestQuery);
+        Assert.Contains("version_type=external_gte", stub.LastRequestQuery);
+    }
+
+    [Fact]
+    public async Task Upsert_WhenTheIndexHoldsANewerVersion_KeepsItWithoutFailing()
+    {
+        await using var stub = await ElasticsearchStub.StartAsync(409,
+            """{"error":{"type":"version_conflict_engine_exception","reason":"current version is higher"},"status":409}""");
+
+        await CreateStore(stub).UpsertAsync(new SampleDocument { Id = Guid.NewGuid() });
+    }
+
     private static ElasticsearchSearchStore<SampleDocument> CreateStore(ElasticsearchStub stub) =>
         new(new ElasticsearchOptions { Uri = stub.Uri }, "items");
 

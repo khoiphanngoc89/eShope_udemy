@@ -16,4 +16,12 @@ public class Product : BaseEntity
     public string Description { get; set; } = default!;
     public string ImageFile { get; set; } = default!;
     public List<string> Categories { get; set; } = new List<string>();
+
+    public void DefaultCostPriceToComponents()
+    {
+        if (CostPrice == 0)
+        {
+            CostPrice = SewingCost + FabricCostAccessoriesCost + PackagingCost;
+        }
+    }
 }

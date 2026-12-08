@@ -13,6 +13,7 @@ internal sealed class ElasticsearchStub : IAsyncDisposable
 
     public string Uri => _app.Urls.Single();
     public string LastRequestBody { get; private set; } = string.Empty;
+    public string LastRequestQuery { get; private set; } = string.Empty;
 
     public static async Task<ElasticsearchStub> StartAsync(int statusCode, string responseBody)
     {
@@ -27,6 +28,7 @@ internal sealed class ElasticsearchStub : IAsyncDisposable
                 ? new GZipStream(context.Request.Body, CompressionMode.Decompress)
                 : context.Request.Body;
             using var reader = new StreamReader(body);
+            stub.LastRequestQuery = context.Request.QueryString.Value ?? string.Empty;
             stub.LastRequestBody = await reader.ReadToEndAsync();
             context.Response.StatusCode = statusCode;
             context.Response.ContentType = "application/json";

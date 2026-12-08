@@ -10,25 +10,26 @@ public sealed record CreateProductRequest(
     decimal PackagingCost,
     string Description,
     string ImageFile,
-    List<string> Categories) : ICommand<CreateProductResult>;
+    List<string> Categories);
+
 public sealed record CreateProductResponse(Guid Id);
+
 public sealed class CreateProductEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPost("/products", async (CreateProductCommand command, ISender sender, CancellationToken cancellationToken) =>
+        app.MapPost("/products", async (CreateProductRequest request, IMapper mapper, ISender sender, CancellationToken cancellationToken) =>
         {
+            var command = mapper.Map<CreateProductCommand>(request);
             var result = await sender.Send(command, cancellationToken);
-            return Results.Created($"/products/{result.Id}", result);
+            return Results.Created($"/products/{result.Id}", new CreateProductResponse(result.Id));
         })
         .WithName("CreateProduct")
         .RequireAuthorization(EShopPolicies.CatalogWrite)
         .WithSummary("Create a product")
         .WithDescription("Creates a product and returns the created product result.")
         .WithTags("Products")
-        .Produces<CreateProductResult>(StatusCodes.Status201Created)
+        .Produces<CreateProductResponse>(StatusCodes.Status201Created)
         .Produces(StatusCodes.Status400BadRequest);
     }
-
-
 }

@@ -22,6 +22,7 @@ public sealed class ProductMappingRegister : IRegister
             .Ignore(dest => dest.CreatedBy!)
             .Ignore(dest => dest.LastModifiedBy!);
 
+        config.NewConfig<CreateProductRequest, CreateProductCommand>();
         config.NewConfig<UpdateProductRequest, UpdateProductCommand>();
         config.NewConfig<GetProductsRequest, GetProductsQuery>();
     }

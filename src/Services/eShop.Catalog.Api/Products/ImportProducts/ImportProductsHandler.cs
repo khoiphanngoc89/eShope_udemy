@@ -43,7 +43,9 @@ public sealed class ImportProductsHandler(ICatalogUnitOfWork unitOfWork, IMapper
     {
         foreach (var row in command.Products)
         {
-            unitOfWork.Products.Create(mapper.Map<Product>(row));
+            var product = mapper.Map<Product>(row);
+            product.DefaultCostPriceToComponents();
+            unitOfWork.Products.Create(product);
         }
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
