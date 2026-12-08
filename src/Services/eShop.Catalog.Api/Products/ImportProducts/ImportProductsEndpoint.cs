@@ -39,7 +39,6 @@ public sealed class ImportProductEndpoint : ICarterModule
         .WithSummary("Import products from an Excel workbook")
         .WithDescription("Uploads an .xlsx workbook with product columns and imports its rows.")
         .WithTags("Products")
-        .WithException()
         .DisableAntiforgery()
         .Produces<ImportProductsResponse>(StatusCodes.Status200OK)
         .Produces(StatusCodes.Status400BadRequest)

@@ -45,7 +45,13 @@ public sealed class ElasticsearchSearchStore<T> : ISearchStore<T> where T : Base
             {
                 From = (query.PageNumber - 1) * query.PageSize,
                 Size = query.PageSize,
-                Query = new BoolQuery { Filter = filters }
+                Query = new BoolQuery { Filter = filters },
+                // Id breaks ties so paging stays stable, matching InMemorySearchStore.
+                Sort =
+                [
+                    Sort(query.OrderBy, query.OrderDirection),
+                    Sort(nameof(BaseEntity.Id), OrderDirection.Asc)
+                ]
             }, cancellationToken);
 
             if (!response.IsValidResponse)
@@ -151,7 +157,12 @@ public sealed class ElasticsearchSearchStore<T> : ISearchStore<T> where T : Base
     {
         try
         {
-            await _client.DeleteAsync(new DeleteRequest(_indexName, id), cancellationToken);
+            var response = await _client.DeleteAsync(new DeleteRequest(_indexName, id), cancellationToken);
+            // 404 means the document or the index is already gone, which is what delete asks for.
+            if (!response.IsValidResponse && response.ApiCallDetails.HttpStatusCode != 404)
+            {
+                throw new SearchIndexUnavailableException(response.ElasticsearchServerError?.Error.Reason ?? "Search index is unavailable");
+            }
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -201,6 +212,15 @@ public sealed class ElasticsearchSearchStore<T> : ISearchStore<T> where T : Base
         }
 
         filters.Add(value is decimal exact ? Term(field, (double)exact) : Term(field, value));
+    }
+
+    // Text and Guid values are analyzed text in a dynamic mapping, so they sort on the keyword sub-field.
+    private static SortOptions Sort(string property, OrderDirection direction)
+    {
+        var type = typeof(T).GetProperty(property)?.PropertyType;
+        var field = type == typeof(string) || type == typeof(Guid) ? $"{Camel(property)}.keyword" : Camel(property);
+        var order = direction == OrderDirection.Asc ? SortOrder.Asc : SortOrder.Desc;
+        return new SortOptions { Field = new FieldSort { Field = field, Order = order } };
     }
 
     private static TermQuery Term(string field, object value) => new()

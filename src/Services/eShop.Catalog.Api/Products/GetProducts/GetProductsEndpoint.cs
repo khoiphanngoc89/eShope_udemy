@@ -1,4 +1,3 @@
-using BuildingBlock.Core.Extensions;
 using BuildingBlock.Core.Models;
 using BuildBlock.Security;
 using Microsoft.AspNetCore.Authorization;
@@ -37,7 +36,6 @@ public sealed class GetProductsEndpoint : ICarterModule
         .WithSummary("Get a page of products")
         .WithDescription("Returns a page of catalog products with optional filters and sorting. Defaults to CreatedAt descending.")
         .WithTags("Products")
-        .WithException()
         .Produces<PaginatedResult<Product>>(StatusCodes.Status200OK)
         .Produces(StatusCodes.Status400BadRequest)
         .Produces(StatusCodes.Status503ServiceUnavailable);

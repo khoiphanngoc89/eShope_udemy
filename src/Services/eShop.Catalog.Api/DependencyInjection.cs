@@ -1,4 +1,5 @@
 using BuildBlock.Logging.Extensions;
+using BuildingBlock.Core.Exceptions;
 using BuildingBlock.Core.Extensions;
 using BuildingBlock.Core.Search;
 using eShop.Catalog.Api.Data;
@@ -41,6 +42,8 @@ public static class DependencyInjection
         // Add services to the container.
         // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
         builder.Services.AddOpenApi();
+        builder.Services.AddProblemDetails();
+        builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
         builder.Services.ConfigureHttpJsonOptions(options =>
             options.SerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter()));
         builder.Services.AddFluentValidation();
@@ -114,6 +117,7 @@ public static class DependencyInjection
             });
         }
 
+        app.UseExceptionHandler();
         app.UseHttpsRedirection();
         app.UseAuthentication();
         app.UseAuthorization();

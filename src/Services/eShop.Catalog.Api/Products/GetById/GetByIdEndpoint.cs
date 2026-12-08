@@ -1,4 +1,3 @@
-using BuildingBlock.Core.Extensions;
 using BuildBlock.Security;
 
 namespace eShop.Catalog.Api.Products.GetById;
@@ -19,7 +18,6 @@ public sealed class GetByIdEndpoint : ICarterModule
         .WithSummary("Get a product by ID")
         .WithDescription("Retrieves a product by its ID.")
         .WithTags("Products")
-        .WithException()
         .Produces<GetByIdResponse>(StatusCodes.Status200OK)
         .Produces(StatusCodes.Status404NotFound)
         .Produces(StatusCodes.Status503ServiceUnavailable);

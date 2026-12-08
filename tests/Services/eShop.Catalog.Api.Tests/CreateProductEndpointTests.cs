@@ -54,6 +54,28 @@ public class CreateProductEndpointTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task PostProducts_WhenBodyIsInvalid_ReturnsBadRequest()
+    {
+        var body = new
+        {
+            name = "",
+            amount = 1,
+            costPrice = 40m,
+            sewingCost = 0m,
+            fabricCostAccessoriesCost = 0m,
+            packagingCost = 0m,
+            description = "Safe",
+            imageFile = "helmet.png",
+            categories = new[] { "safety" }
+        };
+
+        var response = await _client.PostAsJsonAsync("/products", body);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Contains("Product name is required.", await response.Content.ReadAsStringAsync());
+    }
+
+    [Fact]
     public async Task PostProducts_WhenCalledTwice_ReturnsDistinctIds()
     {
         var body = new
