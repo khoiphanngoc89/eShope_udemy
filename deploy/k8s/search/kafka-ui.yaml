@@ -42,13 +42,13 @@ spec:
             - name: AUTH_OAUTH2_CLIENT_KEYCLOAK_AUTHORIZATIONGRANTTYPE
               value: authorization_code
             - name: AUTH_OAUTH2_CLIENT_KEYCLOAK_AUTHORIZATIONURI
-              value: http://localhost:8180/realms/eshop/protocol/openid-connect/auth
+              value: http://localhost:8088/auth/realms/eshop/protocol/openid-connect/auth
             - name: AUTH_OAUTH2_CLIENT_KEYCLOAK_TOKENURI
-              value: http://keycloak.identity.svc:8080/realms/eshop/protocol/openid-connect/token
+              value: http://keycloak.identity.svc:8080/auth/realms/eshop/protocol/openid-connect/token
             - name: AUTH_OAUTH2_CLIENT_KEYCLOAK_USERINFOURI
-              value: http://keycloak.identity.svc:8080/realms/eshop/protocol/openid-connect/userinfo
+              value: http://keycloak.identity.svc:8080/auth/realms/eshop/protocol/openid-connect/userinfo
             - name: AUTH_OAUTH2_CLIENT_KEYCLOAK_JWKSETURI
-              value: http://keycloak.identity.svc:8080/realms/eshop/protocol/openid-connect/certs
+              value: http://keycloak.identity.svc:8080/auth/realms/eshop/protocol/openid-connect/certs
             - name: AUTH_OAUTH2_CLIENT_KEYCLOAK_USERNAMEATTRIBUTE
               value: preferred_username
           ports:

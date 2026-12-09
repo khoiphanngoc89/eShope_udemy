@@ -117,10 +117,12 @@ Every client request goes **client → nginx (edge) → YARP (.NET gateway) → 
 |------|-------|
 | Gateway (HTTP / TLS) | `http://localhost:8088`, `https://localhost:8443` (self-signed dev certificate from `scripts/gen-dev-cert.sh`) |
 | Catalog through the gateway | `http://localhost:8088/api/catalog/products` |
-| Keycloak | `http://localhost:8180` (realm `eshop`; users `customer1`, `manager1`, `admin1`; roles `Customer`, `CatalogManager`, `Administrator`) |
+| Keycloak | `http://localhost:8088/auth`, through the gateway (realm `eshop`; users `customer1`, `manager1`, `admin1`; roles `Customer`, `CatalogManager`, `Administrator`) |
 | nginx | TLS, request size and per-client rate limits, JSON error pages, JSON access log with the trace ID |
 | YARP | routing, JWT check and role policies, trace ID header `X-Trace-Id`, masking, reserved-header removal |
 | Port-forwards | `bash deploy/k8s/port-forward-localhost.sh` |
+
+Sign-in follows the same path: client → nginx → YARP → Keycloak. Only the sign-in endpoints are routed; the admin console and `master` realm are not. For development administration (including `gateway-rbac-check.sh --promote`) run `ADMIN_PORT_FORWARD=true bash deploy/k8s/port-forward-localhost.sh`, which opens `http://localhost:8180/auth` on this machine only. Sign-in through the HTTPS port 8443 is not supported.
 
 Grafana, Kibana and Kafka UI also sign in through Keycloak (Administrator only). Services that call other services forward the user's token with `AddUserTokenForwarding()` from `BuildBlock.Security`.
 
@@ -130,7 +132,7 @@ The picture in [Architecture](#architecture) shows the whole request path. Edita
 
 **Sign-in and role checks** (the same token is checked at YARP and again in Catalog)
 
-![Sign-in and role checks: user, Keycloak, nginx, YARP and Catalog, with the 401, 403 and forwarded outcomes](docs/diagrams/auth-roles-sequence.svg)
+![Sign-in and role checks: user signs in through nginx and YARP to Keycloak, then calls Catalog with the token, with the 401, 403 and forwarded outcomes](docs/diagrams/auth-roles-sequence.svg)
 
 | Operation | Anonymous | Customer | CatalogManager | Administrator |
 |-----------|-----------|----------|----------------|---------------|

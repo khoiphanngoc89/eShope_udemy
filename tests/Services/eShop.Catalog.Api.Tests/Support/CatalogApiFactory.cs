@@ -23,7 +23,7 @@ public sealed class CatalogApiFactory : WebApplicationFactory<Program>
             config.AddInMemoryCollection(new Dictionary<string, string?>
             {
                 ["ConnectionStrings:CatalogDb"] = "Host=127.0.0.1;Database=catalog_tests;Username=x;Password=x",
-                ["Security:Issuer"] = "https://issuer.test",
+                ["Security:Issuer"] = "http://localhost:8088/auth/realms/eshop",
                 ["Security:Audience"] = "eshop-api",
                 ["Security:TestSigningKey"] = TestSigningKey,
                 ["Security:RequireHttpsMetadata"] = "false"
@@ -46,7 +46,7 @@ public sealed class CatalogApiFactory : WebApplicationFactory<Program>
     {
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(TestSigningKey));
         var roleJson = System.Text.Json.JsonSerializer.Serialize(new { roles });
-        var token = new JwtSecurityToken("https://issuer.test", "eshop-api", [new Claim("sub", "catalog-test"), new Claim("realm_access", roleJson)],
+        var token = new JwtSecurityToken("http://localhost:8088/auth/realms/eshop", "eshop-api", [new Claim("sub", "catalog-test"), new Claim("realm_access", roleJson)],
             notBefore: DateTime.UtcNow.AddMinutes(-1), expires: DateTime.UtcNow.AddMinutes(5),
             signingCredentials: new SigningCredentials(key, SecurityAlgorithms.HmacSha256));
         return new JwtSecurityTokenHandler().WriteToken(token);

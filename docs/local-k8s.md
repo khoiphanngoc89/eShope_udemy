@@ -529,10 +529,13 @@ wsl -u root -e bash -lc 'cd /mnt/c/Khoi/Rider/eShop &&
 
 ## Keycloak sign-in and roles
 
-Keycloak runs in namespace `identity` (`deploy/k8s/keycloak/dev` is listed in `deploy/k8s/kustomization.yaml`, local use only). The port-forward script exposes it at `kubectl -n identity port-forward svc/keycloak 8180:8080` (http://localhost:8180, admin console login `admin` / `admin`, development only).
+Keycloak runs in namespace `identity` (`deploy/k8s/keycloak/dev` is listed in `deploy/k8s/kustomization.yaml`, local use only). Clients reach it only through the gateway at http://localhost:8088/auth (client → nginx → YARP → Keycloak).
 
 - Realm `eshop` with roles `Customer`, `CatalogManager`, `Administrator`; sample users `customer1`, `manager1`, `admin1` (development passwords are in `deploy/keycloak/eshop-realm.dev.json`). The base realm file `deploy/keycloak/eshop-realm.json` has no users and no password-grant client.
 - Keycloak runs in dev mode with an in-memory database: after a restart the realm is re-imported and new signing keys are generated, so old tokens stop working. Ask for a new token.
+- Get a token: `curl -d grant_type=password -d client_id=eshop-dev-cli -d username=admin1 -d 'password=Dev-admin1!' http://localhost:8088/auth/realms/eshop/protocol/openid-connect/token`.
+- Admin console and `master` realm are not routed. For development administration only, run `ADMIN_PORT_FORWARD=true bash deploy/k8s/port-forward-localhost.sh` (admin API at `http://localhost:8180/auth`, login `admin` / `admin`).
+- Sign-in through the HTTPS port 8443 is not supported.
 - Check the permission matrix through the gateway: `bash scripts/gateway-rbac-check.sh` (add `--promote` for the role-change check).
 - Use long-lived pods for in-cluster probes: a brand-new pod can be refused by the network policies for a few seconds.
 

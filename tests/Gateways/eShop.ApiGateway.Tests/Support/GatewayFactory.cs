@@ -113,6 +113,7 @@ public sealed class GatewayFactory : WebApplicationFactory<Program>
                 ["ReverseProxy:Routes:catalog-import:Order"] = "0",
                 ["ReverseProxy:Routes:catalog-import:Transforms:0:PathRemovePrefix"] = "/api/catalog",
                 ["ReverseProxy:Clusters:catalog:Destinations:catalog:Address"] = address + "/",
+                ["ReverseProxy:Clusters:keycloak:Destinations:keycloak:Address"] = address + "/",
                 ["Security:Issuer"] = "https://issuer.test",
                 ["Security:Audience"] = "eshop-api",
                 ["Security:RequireHttpsMetadata"] = "false",

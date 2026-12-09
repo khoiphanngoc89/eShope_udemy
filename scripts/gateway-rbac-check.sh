@@ -2,7 +2,9 @@
 set -euo pipefail
 
 GATEWAY_URL="${GATEWAY_URL:-http://localhost:8088}"
-KEYCLOAK_URL="${KEYCLOAK_URL:-http://localhost:8180}"
+KEYCLOAK_URL="${KEYCLOAK_URL:-http://localhost:8088/auth}"
+# Admin API for --promote only; needs ADMIN_PORT_FORWARD=true on the port-forward script.
+KEYCLOAK_ADMIN_URL="${KEYCLOAK_ADMIN_URL:-http://localhost:8180/auth}"
 PROMOTE=false
 
 if [[ "${1:-}" == "--promote" ]]; then
@@ -104,7 +106,11 @@ run_matrix_for "admin1" "${TOKENS[admin1]}" "allowed" "allowed" "allowed"
 if [[ "${PROMOTE}" == "true" ]]; then
   echo ""
   echo "Running SC-011 promotion check for customer1 -> CatalogManager..."
-  admin_resp=$(curl -sf -X POST "${KEYCLOAK_URL}/realms/master/protocol/openid-connect/token" \
+  if ! curl -sf -o /dev/null "${KEYCLOAK_ADMIN_URL}/realms/master"; then
+    echo "ERROR: Keycloak admin API unreachable at ${KEYCLOAK_ADMIN_URL}. Run: ADMIN_PORT_FORWARD=true bash deploy/k8s/port-forward-localhost.sh" >&2
+    exit 1
+  fi
+  admin_resp=$(curl -sf -X POST "${KEYCLOAK_ADMIN_URL}/realms/master/protocol/openid-connect/token" \
     -d "grant_type=password" \
     -d "client_id=admin-cli" \
     -d "username=admin" \
@@ -112,24 +118,24 @@ if [[ "${PROMOTE}" == "true" ]]; then
   admin_token=$(python3 -c 'import sys,json; print(json.load(sys.stdin)["access_token"])' <<< "${admin_resp}")
 
   user_id=$(curl -sf -H "Authorization: Bearer ${admin_token}" \
-    "${KEYCLOAK_URL}/admin/realms/eshop/users?username=customer1" \
+    "${KEYCLOAK_ADMIN_URL}/admin/realms/eshop/users?username=customer1" \
     | python3 -c 'import sys,json; print(json.load(sys.stdin)[0]["id"])')
 
   role_json=$(curl -sf -H "Authorization: Bearer ${admin_token}" \
-    "${KEYCLOAK_URL}/admin/realms/eshop/roles/CatalogManager")
+    "${KEYCLOAK_ADMIN_URL}/admin/realms/eshop/roles/CatalogManager")
 
   revert_role() {
     curl -sf -X DELETE -H "Authorization: Bearer ${admin_token}" \
       -H "Content-Type: application/json" \
       -d "[${role_json}]" \
-      "${KEYCLOAK_URL}/admin/realms/eshop/users/${user_id}/role-mappings/realm" >/dev/null || true
+      "${KEYCLOAK_ADMIN_URL}/admin/realms/eshop/users/${user_id}/role-mappings/realm" >/dev/null || true
   }
   trap revert_role EXIT
 
   curl -sf -X POST -H "Authorization: Bearer ${admin_token}" \
     -H "Content-Type: application/json" \
     -d "[${role_json}]" \
-    "${KEYCLOAK_URL}/admin/realms/eshop/users/${user_id}/role-mappings/realm"
+    "${KEYCLOAK_ADMIN_URL}/admin/realms/eshop/users/${user_id}/role-mappings/realm"
 
   promoted_token="$(get_token "customer1" "${PASSWORDS[customer1]}")"
   s=$(call_gw POST "/api/catalog/products" "${promoted_token}" "{}")

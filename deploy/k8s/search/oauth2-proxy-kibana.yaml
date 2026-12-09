@@ -23,10 +23,10 @@ spec:
             - --provider=keycloak-oidc
             - --skip-oidc-discovery
             - --client-id=kibana-proxy
-            - --login-url=http://localhost:8180/realms/eshop/protocol/openid-connect/auth
-            - --redeem-url=http://keycloak.identity.svc:8080/realms/eshop/protocol/openid-connect/token
-            - --oidc-jwks-url=http://keycloak.identity.svc:8080/realms/eshop/protocol/openid-connect/certs
-            - --oidc-issuer-url=http://localhost:8180/realms/eshop
+            - --login-url=http://localhost:8088/auth/realms/eshop/protocol/openid-connect/auth
+            - --redeem-url=http://keycloak.identity.svc:8080/auth/realms/eshop/protocol/openid-connect/token
+            - --oidc-jwks-url=http://keycloak.identity.svc:8080/auth/realms/eshop/protocol/openid-connect/certs
+            - --oidc-issuer-url=http://localhost:8088/auth/realms/eshop
             - --redirect-url=http://localhost:5601/oauth2/callback
             - --upstream=http://kibana:5601
             - --http-address=0.0.0.0:4180

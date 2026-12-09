@@ -56,3 +56,16 @@ if [ "$TRACE_ID_2" != "$EXPECTED_TRACE_ID" ]; then
 fi
 echo "OK: X-Trace-Id=$TRACE_ID_2"
 check_catalog_logs "$TRACE_ID_2"
+
+SIGNIN_TRACE_ID="1bf7651916cd43dd8448eb211c80319d"
+echo "3. Token request through /auth"
+curl -sS -f -o /dev/null -H "traceparent: 00-${SIGNIN_TRACE_ID}-b7ad6b7169203331-01" \
+    -d grant_type=password -d client_id=eshop-dev-cli -d username=customer1 -d 'password=Dev-customer1!' \
+    "${GATEWAY_URL%/}/auth/realms/eshop/protocol/openid-connect/token"
+for target in nginx apigateway; do
+    if ! $KUBECTL -n gateway logs "deploy/$target" --tail=200 | grep -qF "$SIGNIN_TRACE_ID"; then
+        echo "ERROR: no $target log line for sign-in trace_id=$SIGNIN_TRACE_ID" >&2
+        exit 1
+    fi
+    echo "OK: sign-in trace_id found in $target logs"
+done

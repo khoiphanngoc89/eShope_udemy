@@ -71,8 +71,9 @@ public sealed class ToolsSsoRulesTests
         var proxy = File.ReadAllText(Path.Combine(root, "deploy", "k8s", "search", "oauth2-proxy-kibana.yaml"));
         foreach (var manifest in new[] { grafana, kafka, proxy })
         {
-            Assert.Contains("keycloak.identity.svc:8080", manifest, StringComparison.Ordinal);
-            Assert.Contains("localhost:8180", manifest, StringComparison.Ordinal);
+            Assert.Contains("keycloak.identity.svc:8080/auth/", manifest, StringComparison.Ordinal);
+            Assert.Contains("localhost:8088/auth/", manifest, StringComparison.Ordinal);
+            Assert.DoesNotContain("localhost:8180", manifest, StringComparison.Ordinal);
             Assert.Contains("Administrator", manifest, StringComparison.Ordinal);
         }
         Assert.Contains("GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_PATH", grafana, StringComparison.Ordinal);

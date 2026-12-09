@@ -264,7 +264,8 @@ public class LocalK8sRulesTests
 
         Assert.DoesNotContain("svc/catalogapi", script, StringComparison.Ordinal);
         Assert.Contains("kubectl -n gateway port-forward svc/nginx 8088:8080", script, StringComparison.Ordinal);
-        Assert.Contains("kubectl -n identity port-forward svc/keycloak 8180:8080", script, StringComparison.Ordinal);
+        Assert.Contains("ADMIN_PORT_FORWARD:-false", script, StringComparison.Ordinal);
+        Assert.Contains("port-forward svc/keycloak 8180:8080 --address 127.0.0.1", script, StringComparison.Ordinal);
         Assert.Contains("kubectl -n catalog port-forward svc/catalogdb 5432:5432", script, StringComparison.Ordinal);
         Assert.Contains("kubectl -n search port-forward svc/kafka-ui 8080:8080", script, StringComparison.Ordinal);
         Assert.Contains("kubectl -n search port-forward svc/oauth2-proxy-kibana 5601:4180", script, StringComparison.Ordinal);
@@ -295,7 +296,7 @@ public class LocalK8sRulesTests
         Assert.DoesNotContain("http://localhost:5000", readme, StringComparison.Ordinal);
         Assert.Contains("http://localhost:8088/api/catalog/products", readme, StringComparison.Ordinal);
         Assert.Contains("kubectl -n gateway port-forward svc/nginx 8088:8080", readme, StringComparison.Ordinal);
-        Assert.Contains("http://localhost:8180", readme, StringComparison.Ordinal);
+        Assert.Contains("http://localhost:8088/auth", readme, StringComparison.Ordinal);
         Assert.Contains("deploy/compose*.yaml", readme, StringComparison.Ordinal);
         Assert.Contains("not covered by the gateway guarantee", readme, StringComparison.Ordinal);
         Assert.Contains("catalogdb-data", readme, StringComparison.Ordinal);

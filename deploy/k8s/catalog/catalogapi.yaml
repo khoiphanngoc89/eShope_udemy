@@ -47,11 +47,11 @@ spec:
                   name: catalogdb-credentials
                   key: connectionString
             - name: Security__Issuer
-              value: http://localhost:8180/realms/eshop
+              value: http://localhost:8088/auth/realms/eshop
             - name: Security__Audience
               value: eshop-api
             - name: Security__MetadataAddress
-              value: http://keycloak.identity.svc:8080/realms/eshop/.well-known/openid-configuration
+              value: http://keycloak.identity.svc:8080/auth/realms/eshop/.well-known/openid-configuration
             - name: Security__RequireHttpsMetadata
               value: "false"
             - name: Elasticsearch__Uri

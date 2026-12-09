@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Checks FR-006g / SC-012: tools sit behind Keycloak and only Administrator gets in.
-# Needs the port-forwards from deploy/k8s/port-forward-localhost.sh (8180, 3000, 8080, 5601).
+# Needs the port-forwards from deploy/k8s/port-forward-localhost.sh (8088, 3000, 8080, 5601).
 set -uo pipefail
 
-KEYCLOAK_URL="${KEYCLOAK_URL:-http://localhost:8180}"
+KEYCLOAK_URL="${KEYCLOAK_URL:-http://localhost:8088/auth}"
 REALM_FILE="${REALM_FILE:-$(dirname "$0")/../deploy/keycloak/eshop-realm.dev.json}"
 SKIP_TOOLS="${SKIP_TOOLS:-false}"
 

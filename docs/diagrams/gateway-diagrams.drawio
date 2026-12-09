@@ -37,7 +37,7 @@
         <mxCell id="12" parent="1" style="rounded=1;arcSize=14;shadow=1;strokeWidth=2;fontSize=12;fontColor=#263238;fillColor=#F3E5F5;strokeColor=#7B1FA2;whiteSpace=wrap;html=1;" value="&lt;b&gt;Observability&lt;/b&gt;&lt;br&gt;Grafana LGTM, Alloy, exporters" vertex="1">
           <mxGeometry height="50" width="480" x="140" y="500" as="geometry" />
         </mxCell>
-        <mxCell id="13" edge="1" parent="1" source="4" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#546E7A;fontSize=10;fontColor=#37474F;labelBackgroundColor=#FFFFFF;rounded=1;exitX=1;exitY=0.5;html=1;entryX=0;entryY=0.45;entryDx=0;entryDy=0;" target="5" value="HTTPS">
+        <mxCell id="13" edge="1" parent="1" source="4" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#546E7A;fontSize=10;fontColor=#37474F;labelBackgroundColor=#FFFFFF;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.45;html=1;" target="5" value="API, /auth">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="14" edge="1" parent="1" source="5" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#546E7A;fontSize=10;fontColor=#37474F;labelBackgroundColor=#FFFFFF;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="6" value="traceparent">
@@ -46,10 +46,7 @@
         <mxCell id="15" edge="1" parent="1" source="6" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#546E7A;fontSize=10;fontColor=#37474F;labelBackgroundColor=#FFFFFF;rounded=1;exitX=1;exitY=0.5;html=1;entryX=0;entryY=0.42857;entryDx=0;entryDy=0;" target="8" value="user token">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="16" edge="1" parent="1" source="4" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=1.5;strokeColor=#90A4AE;dashed=1;fontSize=10;fontColor=#607D8B;labelBackgroundColor=#FFFFFF;rounded=1;exitX=0.5;exitY=0;entryX=0;entryY=0.5;html=1;" target="7" value="sign in">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="17" edge="1" parent="1" source="6" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=1.5;strokeColor=#90A4AE;dashed=1;fontSize=10;fontColor=#607D8B;labelBackgroundColor=#FFFFFF;rounded=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;html=1;" target="7" value="JWKS">
+        <mxCell id="17" edge="1" parent="1" source="6" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#546E7A;fontSize=10;fontColor=#37474F;labelBackgroundColor=#FFFFFF;rounded=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;html=1;" target="7" value="/auth sign-in, JWKS">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="18" edge="1" parent="1" source="8" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=1.5;strokeColor=#90A4AE;dashed=1;fontSize=10;fontColor=#607D8B;labelBackgroundColor=#FFFFFF;rounded=1;exitX=0.3;exitY=0;entryX=1;entryY=0.5;html=1;" target="7" value="JWKS">
@@ -87,64 +84,73 @@
         <mxCell id="2" parent="1" style="text;fontSize=20;fontStyle=1;fontColor=#263238;whiteSpace=wrap;html=1;" value="Sign-in and role checks" vertex="1">
           <mxGeometry height="30" width="400" x="20" y="8" as="geometry" />
         </mxCell>
-        <mxCell id="3" parent="1" style="text;fontSize=12;fontColor=#78909C;whiteSpace=wrap;html=1;" value="The same token is checked at YARP and again inside Catalog" vertex="1">
-          <mxGeometry height="22" width="500" x="20" y="36" as="geometry" />
+        <mxCell id="3" parent="1" style="text;fontSize=12;fontColor=#78909C;whiteSpace=wrap;html=1;" value="Sign-in and API calls both go through nginx and YARP; the token is checked at YARP and again in Catalog" vertex="1">
+          <mxGeometry height="22" width="750" x="20" y="36" as="geometry" />
         </mxCell>
         <mxCell id="4" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;size=50;shadow=1;strokeWidth=2;fontStyle=1;fontSize=12;fillColor=#ECEFF1;strokeColor=#37474F;fontColor=#263238;whiteSpace=wrap;html=1;" value="User" vertex="1">
-          <mxGeometry height="270" width="110" x="30" y="70" as="geometry" />
+          <mxGeometry height="300" width="110" x="30" y="70" as="geometry" />
         </mxCell>
         <mxCell id="5" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;size=50;shadow=1;strokeWidth=2;fontStyle=1;fontSize=12;fillColor=#FFF8E1;strokeColor=#F9A825;fontColor=#263238;whiteSpace=wrap;html=1;" value="Keycloak" vertex="1">
-          <mxGeometry height="270" width="110" x="190" y="70" as="geometry" />
+          <mxGeometry height="300" width="110" x="510" y="70" as="geometry" />
         </mxCell>
         <mxCell id="6" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;size=50;shadow=1;strokeWidth=2;fontStyle=1;fontSize=12;fillColor=#E8F5E9;strokeColor=#2E7D32;fontColor=#263238;whiteSpace=wrap;html=1;" value="nginx" vertex="1">
-          <mxGeometry height="270" width="110" x="350" y="70" as="geometry" />
+          <mxGeometry height="300" width="110" x="190" y="70" as="geometry" />
         </mxCell>
         <mxCell id="7" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;size=50;shadow=1;strokeWidth=2;fontStyle=1;fontSize=12;fillColor=#E8F5E9;strokeColor=#2E7D32;fontColor=#263238;whiteSpace=wrap;html=1;" value="YARP gateway" vertex="1">
-          <mxGeometry height="270" width="110" x="510" y="70" as="geometry" />
+          <mxGeometry height="300" width="110" x="350" y="70" as="geometry" />
         </mxCell>
         <mxCell id="8" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;size=50;shadow=1;strokeWidth=2;fontStyle=1;fontSize=12;fillColor=#E3F2FD;strokeColor=#1565C0;fontColor=#263238;whiteSpace=wrap;html=1;" value="Catalog API" vertex="1">
-          <mxGeometry height="270" width="110" x="660" y="70" as="geometry" />
+          <mxGeometry height="300" width="110" x="660" y="70" as="geometry" />
         </mxCell>
-        <mxCell id="18" value="&lt;b&gt;validate token, then policy CatalogWrite&lt;/b&gt;" style="rounded=1;arcSize=14;shadow=1;strokeWidth=2;fontColor=#263238;fillColor=#E8F5E9;strokeColor=#2E7D32;fontSize=11;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="480" y="298" width="170" height="38" as="geometry" />
+        <mxCell id="18" parent="1" style="rounded=1;arcSize=14;shadow=1;strokeWidth=2;fontColor=#263238;fillColor=#E8F5E9;strokeColor=#2E7D32;fontSize=11;whiteSpace=wrap;html=1;" value="&lt;b&gt;validate token, then policy CatalogWrite&lt;/b&gt;" vertex="1">
+          <mxGeometry height="38" width="170" x="320" y="326" as="geometry" />
         </mxCell>
-        <mxCell id="19" value="1" style="ellipse;aspect=fixed;fillColor=#37474F;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontSize=11;fontStyle=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="73" y="143" width="24" height="24" as="geometry" />
+        <mxCell id="19" parent="1" style="ellipse;aspect=fixed;fillColor=#37474F;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontSize=11;fontStyle=1;whiteSpace=wrap;html=1;" value="1" vertex="1">
+          <mxGeometry height="24" width="24" x="46" y="138" as="geometry" />
         </mxCell>
-        <mxCell id="20" value="2" style="ellipse;aspect=fixed;fillColor=#37474F;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontSize=11;fontStyle=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="233" y="183" width="24" height="24" as="geometry" />
+        <mxCell id="20" parent="1" style="ellipse;aspect=fixed;fillColor=#37474F;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontSize=11;fontStyle=1;whiteSpace=wrap;html=1;" value="2" vertex="1">
+          <mxGeometry height="24" width="24" x="576" y="228" as="geometry" />
         </mxCell>
-        <mxCell id="21" value="3" style="ellipse;aspect=fixed;fillColor=#37474F;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontSize=11;fontStyle=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="73" y="233" width="24" height="24" as="geometry" />
+        <mxCell id="21" parent="1" style="ellipse;aspect=fixed;fillColor=#37474F;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontSize=11;fontStyle=1;whiteSpace=wrap;html=1;" value="3" vertex="1">
+          <mxGeometry height="24" width="24" x="46" y="273" as="geometry" />
         </mxCell>
-        <mxCell id="22" value="4" style="ellipse;aspect=fixed;fillColor=#37474F;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontSize=11;fontStyle=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="393" y="273" width="24" height="24" as="geometry" />
+        <mxCell id="22" parent="1" style="ellipse;aspect=fixed;fillColor=#37474F;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontSize=11;fontStyle=1;whiteSpace=wrap;html=1;" value="4" vertex="1">
+          <mxGeometry height="24" width="24" x="210" y="316" as="geometry" />
         </mxCell>
-        <mxCell id="23" value="5" style="ellipse;aspect=fixed;fillColor=#37474F;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontSize=11;fontStyle=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="466" y="291" width="24" height="24" as="geometry" />
+        <mxCell id="23" parent="1" style="ellipse;aspect=fixed;fillColor=#37474F;strokeColor=#FFFFFF;strokeWidth=2;fontColor=#FFFFFF;fontSize=11;fontStyle=1;whiteSpace=wrap;html=1;" value="5" vertex="1">
+          <mxGeometry height="24" width="24" x="296" y="333" as="geometry" />
         </mxCell>
         <mxCell id="24" parent="1" style="rounded=1;arcSize=5;fillColor=#FAFAFA;strokeColor=#CFD8DC;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=14;spacingTop=6;fontSize=13;fontColor=#263238;whiteSpace=wrap;html=1;" value="&lt;b&gt;YARP decides&lt;/b&gt;" vertex="1">
-          <mxGeometry height="196" width="740" x="30" y="358" as="geometry" />
+          <mxGeometry height="196" width="740" x="30" y="386" as="geometry" />
         </mxCell>
         <mxCell id="25" parent="1" style="rounded=1;arcSize=14;shadow=1;strokeWidth=2;fontSize=12;fontColor=#263238;fillColor=#FFEBEE;strokeColor=#C62828;align=left;spacingLeft=14;whiteSpace=wrap;html=1;" value="&lt;b&gt;401&lt;/b&gt;  no token, or the token is invalid   →   JSON error goes back to the user" vertex="1">
-          <mxGeometry height="42" width="700" x="50" y="392" as="geometry" />
+          <mxGeometry height="42" width="700" x="50" y="420" as="geometry" />
         </mxCell>
         <mxCell id="26" parent="1" style="rounded=1;arcSize=14;shadow=1;strokeWidth=2;fontSize=12;fontColor=#263238;fillColor=#FFF3E0;strokeColor=#EF6C00;align=left;spacingLeft=14;whiteSpace=wrap;html=1;" value="&lt;b&gt;403&lt;/b&gt;  signed in as Customer only   →   JSON error goes back to the user" vertex="1">
-          <mxGeometry height="42" width="700" x="50" y="442" as="geometry" />
+          <mxGeometry height="42" width="700" x="50" y="470" as="geometry" />
         </mxCell>
         <mxCell id="27" parent="1" style="rounded=1;arcSize=14;shadow=1;strokeWidth=2;fontColor=#263238;fillColor=#E8F5E9;strokeColor=#2E7D32;align=left;spacingLeft=14;fontSize=11;whiteSpace=wrap;html=1;" value="&lt;b&gt;Forwarded&lt;/b&gt;  CatalogManager or Administrator   →   Catalog validates the same token again, then the result returns through YARP and nginx" vertex="1">
-          <mxGeometry height="42" width="700" x="50" y="492" as="geometry" />
+          <mxGeometry height="42" width="700" x="50" y="520" as="geometry" />
         </mxCell>
-        <mxCell id="30" edge="1" parent="1" source="4" style="endArrow=block;endFill=1;strokeWidth=2;fontSize=11;fontColor=#263238;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;strokeColor=#37474F;exitX=0.5;exitY=0;exitDy=85;entryX=0.5;entryY=0;entryDy=85;html=1;" target="5" value="sign in (customer1, manager1 or admin1)">
+        <mxCell id="30" edge="1" parent="1" source="4" style="endArrow=block;endFill=1;strokeWidth=2;fontSize=11;fontColor=#263238;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;strokeColor=#37474F;exitX=0.5;exitY=0;exitDy=80;entryX=0.5;entryY=0;entryDy=80;html=1;" target="6" value="sign in at /auth">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="31" edge="1" parent="1" source="5" style="endArrow=block;endFill=1;strokeWidth=2;fontSize=11;fontColor=#263238;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;dashed=1;strokeColor=#F9A825;exitX=0.5;exitY=0;exitDy=125;entryX=0.5;entryY=0;entryDy=125;html=1;" target="4" value="access token with realm roles">
+        <mxCell id="31" edge="1" parent="1" source="5" style="endArrow=block;endFill=1;strokeWidth=2;fontSize=11;fontColor=#263238;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;dashed=1;strokeColor=#F9A825;exitX=0.5;exitY=0;exitDy=170;entryX=0.5;entryY=0;entryDy=170;html=1;" target="4" value="access token with realm roles, back through YARP and nginx">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="32" edge="1" parent="1" source="4" style="endArrow=block;endFill=1;strokeWidth=2;fontSize=11;fontColor=#263238;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;strokeColor=#37474F;exitX=0.5;exitY=0;exitDy=175;entryX=0.5;entryY=0;entryDy=175;html=1;" target="6" value="POST /api/catalog/products + Bearer token">
+        <mxCell id="32" edge="1" parent="1" source="4" style="endArrow=block;endFill=1;strokeWidth=2;fontSize=11;fontColor=#263238;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;strokeColor=#37474F;exitX=0.5;exitY=0;exitDy=215;entryX=0.5;entryY=0;entryDy=215;html=1;" target="6" value="POST + Bearer token">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="33" edge="1" parent="1" source="6" style="endArrow=block;endFill=1;strokeWidth=2;fontSize=11;fontColor=#263238;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;strokeColor=#2E7D32;exitX=0.5;exitY=0;exitDy=215;entryX=0.5;entryY=0;entryDy=215;html=1;" target="7" value="size and rate limits passed">
+        <mxCell id="33" edge="1" parent="1" source="6" style="endArrow=block;endFill=1;strokeWidth=2;fontSize=11;fontColor=#263238;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;strokeColor=#2E7D32;exitX=0.5;exitY=0;exitDy=240;entryX=0.5;entryY=0;entryDy=240;html=1;" target="7" value="limits passed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="34" edge="1" parent="1" source="6" style="endArrow=block;endFill=1;strokeWidth=2;fontSize=11;fontColor=#263238;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;strokeColor=#2E7D32;exitX=0.5;exitY=0;exitDy=105;entryX=0.5;entryY=0;entryDy=105;html=1;" target="7" value="limits passed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="35" edge="1" parent="1" source="7" style="endArrow=block;endFill=1;strokeWidth=2;fontSize=11;fontColor=#263238;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;strokeColor=#2E7D32;exitX=0.5;exitY=0;exitDy=130;entryX=0.5;entryY=0;entryDy=130;html=1;" target="5" value="no token needed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="36" edge="1" parent="1" source="18" style="endArrow=block;endFill=1;strokeWidth=2;fontSize=11;fontColor=#263238;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;strokeColor=#2E7D32;exitX=1;exitY=0.5;entryX=0.5;entryY=0;entryDy=275;html=1;" target="8" value="if allowed">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
@@ -235,8 +241,8 @@
         <mxCell id="2" parent="1" style="text;fontSize=20;fontStyle=1;fontColor=#263238;whiteSpace=wrap;html=1;" value="Tools sign-in: Administrator only" vertex="1">
           <mxGeometry height="30" width="500" x="20" y="8" as="geometry" />
         </mxCell>
-        <mxCell id="3" parent="1" style="text;fontSize=12;fontColor=#78909C;whiteSpace=wrap;html=1;" value="Grafana, Kafka UI and Kibana all sign in through Keycloak" vertex="1">
-          <mxGeometry height="22" width="600" x="20" y="36" as="geometry" />
+        <mxCell id="3" parent="1" style="text;fontSize=12;fontColor=#78909C;whiteSpace=wrap;html=1;" value="Browser sign-in: nginx → YARP → Keycloak at localhost:8088/auth. Tools fetch tokens from Keycloak inside the cluster." vertex="1">
+          <mxGeometry height="22" width="750" x="20" y="36" as="geometry" />
         </mxCell>
         <mxCell id="4" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;strokeWidth=2;strokeColor=#37474F;fillColor=#ECEFF1;fontStyle=1;html=1;" value="Administrator&lt;br&gt;admin1" vertex="1">
           <mxGeometry height="60" width="40" x="40" y="235" as="geometry" />
@@ -253,7 +259,7 @@
         <mxCell id="8" parent="1" style="rounded=1;arcSize=14;shadow=1;strokeWidth=2;fontSize=12;fontColor=#263238;fillColor=#E0F2F1;strokeColor=#00796B;whiteSpace=wrap;html=1;" value="&lt;b&gt;Kibana&lt;/b&gt;&lt;br&gt;ClusterIP, no direct access" vertex="1">
           <mxGeometry height="55" width="150" x="240" y="400" as="geometry" />
         </mxCell>
-        <mxCell id="9" parent="1" style="rounded=1;arcSize=14;shadow=1;strokeWidth=2;fontSize=12;fontColor=#263238;fillColor=#FFF8E1;strokeColor=#F9A825;whiteSpace=wrap;html=1;" value="&lt;b&gt;Keycloak&lt;/b&gt;&lt;br&gt;realm eshop&lt;br&gt;&lt;br&gt;browser flow:&lt;br&gt;administrator-only&lt;br&gt;&lt;br&gt;Administrator role: signed in" vertex="1">
+        <mxCell id="9" parent="1" style="rounded=1;arcSize=14;shadow=1;strokeWidth=2;fontSize=12;fontColor=#263238;fillColor=#FFF8E1;strokeColor=#F9A825;whiteSpace=wrap;html=1;" value="&lt;b&gt;Keycloak&lt;/b&gt;&lt;br&gt;realm eshop, path /auth&lt;br&gt;behind nginx and YARP&lt;br&gt;&lt;br&gt;browser flow:&lt;br&gt;administrator-only&lt;br&gt;&lt;br&gt;Administrator role: signed in" vertex="1">
           <mxGeometry height="200" width="210" x="540" y="110" as="geometry" />
         </mxCell>
         <mxCell id="10" parent="1" style="rounded=1;arcSize=14;shadow=1;strokeWidth=2;fontSize=12;fontColor=#263238;fillColor=#FFEBEE;strokeColor=#C62828;whiteSpace=wrap;html=1;" value="&lt;b&gt;Customer, CatalogManager&lt;/b&gt;&lt;br&gt;access denied" vertex="1">
@@ -356,7 +362,7 @@
         <mxCell id="3" value="k3s on WSL2, one namespace per concern" style="text;fontSize=12;fontColor=#78909C;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="20" y="36" width="500" height="22" as="geometry" />
         </mxCell>
-        <mxCell id="4" value="&lt;b&gt;port-forward-localhost.sh&lt;/b&gt;   8088, 8443 (gateway)   8180 (Keycloak)   tool ports" style="rounded=1;arcSize=14;shadow=1;strokeWidth=2;fontColor=#263238;cSlateX;fillColor=#ECEFF1;strokeColor=#37474F;fontSize=11;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+        <mxCell id="4" value="&lt;b&gt;port-forward-localhost.sh&lt;/b&gt;   8088, 8443 (gateway, sign-in at /auth)   tool ports" style="rounded=1;arcSize=14;shadow=1;strokeWidth=2;fontColor=#263238;fillColor=#ECEFF1;strokeColor=#37474F;fontSize=11;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="20" y="66" width="760" height="34" as="geometry" />
         </mxCell>
         <mxCell id="5" value="gateway" style="rounded=1;arcSize=4;dashed=1;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=12;fontStyle=1;fillColor=#F1F8F1;strokeColor=#81C784;fontColor=#2E7D32;whiteSpace=wrap;html=1;" vertex="1" parent="1">
@@ -407,10 +413,7 @@
         <mxCell id="20" value="&lt;b&gt;Alloy&lt;/b&gt;&lt;br&gt;+ exporters" style="rounded=1;arcSize=14;shadow=1;strokeWidth=2;fontSize=12;fontColor=#263238;fillColor=#F3E5F5;strokeColor=#7B1FA2;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="500" y="450" width="120" height="60" as="geometry" />
         </mxCell>
-        <mxCell id="21" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#546E7A;fontSize=10;fontColor=#37474F;labelBackgroundColor=#FFFFFF;rounded=1;exitX=0.25;exitY=1;entryX=0.5;entryY=0;html=1;" edge="1" parent="1" source="4" target="10">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="22" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#546E7A;fontSize=10;fontColor=#37474F;labelBackgroundColor=#FFFFFF;rounded=1;exitX=0.95;exitY=1;entryX=0.5;entryY=0;html=1;" edge="1" parent="1" source="4" target="14">
+        <mxCell id="21" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#546E7A;rounded=1;exitX=0.089;exitY=1;entryX=0.5;entryY=0;html=1;" edge="1" parent="1" source="4" target="10">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="23" value="route" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#546E7A;fontSize=10;fontColor=#37474F;labelBackgroundColor=#FFFFFF;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" edge="1" parent="1" source="10" target="11">
@@ -421,6 +424,14 @@
         </mxCell>
         <mxCell id="25" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#546E7A;fontSize=10;fontColor=#37474F;labelBackgroundColor=#FFFFFF;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" edge="1" parent="1" source="12" target="13">
           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="26" value="/auth" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#546E7A;fontSize=10;fontColor=#37474F;labelBackgroundColor=#FFFFFF;rounded=1;exitX=0.5;exitY=0;entryX=0.5;entryY=0;html=1;" edge="1" parent="1" source="11" target="14">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="233" y="113" />
+              <mxPoint x="698" y="113" />
+            </Array>
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>

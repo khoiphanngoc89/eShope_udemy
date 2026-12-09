@@ -50,8 +50,15 @@ spec:
               value: "8080"
             - name: KC_HEALTH_ENABLED
               value: "true"
+            - name: KC_HTTP_RELATIVE_PATH
+              value: /auth
+            # The management port would inherit /auth and break the readiness probe.
+            - name: KC_HTTP_MANAGEMENT_RELATIVE_PATH
+              value: /
+            - name: KC_PROXY_HEADERS
+              value: xforwarded
             - name: KC_HOSTNAME
-              value: http://localhost:8180
+              value: http://localhost:8088/auth
             - name: KC_HOSTNAME_BACKCHANNEL_DYNAMIC
               value: "true"
           resources:
