@@ -44,7 +44,9 @@ public static class LoggingExtensions
 
             configuration
                 .Enrich.FromLogContext()
-                .Enrich.With(new SensitiveDataEnricher())
+                .Enrich.With(new SensitiveDataEnricher(
+                    context.Configuration.GetSection("Gateway:RedactHeaders").Get<string[]>(),
+                    context.Configuration.GetSection("Gateway:RedactQueryParameters").Get<string[]>()))
                 .Enrich.WithProperty("service.name", serviceName)
                 .Enrich.WithProperty("deployment.environment", environmentName);
 

@@ -16,6 +16,43 @@ spec:
       containers:
         - name: lgtm
           image: grafana/otel-lgtm:0.38.0
+          env:
+            - name: GF_SERVER_ROOT_URL
+              value: http://localhost:3000
+            - name: GF_AUTH_GENERIC_OAUTH_ENABLED
+              value: "true"
+            - name: GF_AUTH_GENERIC_OAUTH_NAME
+              value: Keycloak
+            - name: GF_AUTH_GENERIC_OAUTH_CLIENT_ID
+              value: grafana
+            - name: GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: grafana-oidc
+                  key: client-secret
+            - name: GF_AUTH_GENERIC_OAUTH_SCOPES
+              value: openid profile email
+            - name: GF_AUTH_GENERIC_OAUTH_AUTH_URL
+              value: http://localhost:8088/auth/realms/eshop/protocol/openid-connect/auth
+            - name: GF_AUTH_GENERIC_OAUTH_TOKEN_URL
+              value: http://keycloak.identity.svc:8080/auth/realms/eshop/protocol/openid-connect/token
+            - name: GF_AUTH_GENERIC_OAUTH_API_URL
+              value: http://keycloak.identity.svc:8080/auth/realms/eshop/protocol/openid-connect/userinfo
+            - name: GF_AUTH_GENERIC_OAUTH_LOGIN_ATTRIBUTE_PATH
+              value: preferred_username
+            - name: GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_PATH
+              value: "contains(roles[*], 'Administrator') && 'GrafanaAdmin' || 'None'"
+            - name: GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_STRICT
+              value: "true"
+            - name: GF_AUTH_GENERIC_OAUTH_ALLOW_ASSIGN_GRAFANA_ADMIN
+              value: "true"
+            - name: GF_AUTH_GENERIC_OAUTH_AUTO_LOGIN
+              value: "true"
+            # The login form is disabled; sign-in goes through Keycloak.
+            - name: GF_AUTH_DISABLE_LOGIN_FORM
+              value: "true"
+            - name: GF_AUTH_ANONYMOUS_ENABLED
+              value: "false"
           volumeMounts:
             - name: prometheus
               mountPath: /otel-lgtm/prometheus.yaml

@@ -2,7 +2,7 @@ discovery.kubernetes "pods" {
   role = "pod"
 
   namespaces {
-    names = ["catalog", "search", "viewer"]
+    names = ["catalog", "search", "viewer", "gateway"]
   }
 }
 
@@ -11,13 +11,13 @@ discovery.relabel "keep_logs" {
 
   rule {
     source_labels = ["__meta_kubernetes_namespace"]
-    regex         = "catalog|search|viewer"
+    regex         = "catalog|search|viewer|gateway"
     action        = "keep"
   }
 
   rule {
     source_labels = ["__meta_kubernetes_pod_label_app"]
-    regex         = "catalogapi|log-collector|lgtm"
+    regex         = "catalogapi|log-collector|lgtm|apigateway"
     action        = "drop"
   }
 

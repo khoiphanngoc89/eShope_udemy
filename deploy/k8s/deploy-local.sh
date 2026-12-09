@@ -1,5 +1,12 @@
 #!/usr/bin/env bash
-# Build the Catalog image, import it into k3s, deploy the stack, forward to localhost.
+# One command for the whole local stack on k3s (WSL2):
+#   1. start k3s
+#   2. build + import the Catalog and API gateway images (no Docker needed)
+#   3. create the secrets the stack needs (nginx TLS cert, tool SSO client secrets)
+#      by calling the separate scripts in scripts/ - they stay standalone files
+#   4. apply every manifest (catalog, search, viewer, gateway, keycloak dev realm)
+#   5. restart Catalog + gateway so they pick up the freshly imported images
+#   6. wait for everything to be ready, then port-forward to localhost
 # Run from Ubuntu WSL2: bash deploy/k8s/deploy-local.sh   (Ctrl+C stops the forwards)
 # From Windows, use deploy-local.ps1 instead.
 set -euo pipefail
@@ -12,6 +19,10 @@ if ! command -v dotnet >/dev/null 2>&1 && [ -x "$HOME/.dotnet/dotnet" ]; then
   export PATH="$PATH:$DOTNET_ROOT"
 fi
 command -v dotnet >/dev/null 2>&1 || { echo "dotnet not found. See docs/local-k8s.md (One-time setup)." >&2; exit 1; }
+# The secret scripts need openssl (TLS cert, cookie secret) and python3 (read the realm file).
+for tool in openssl python3; do
+  command -v "$tool" >/dev/null 2>&1 || { echo "$tool not found. Install it: sudo apt-get install -y $tool" >&2; exit 1; }
+done
 
 SUDO=sudo
 if [ "$(id -u)" -eq 0 ]; then SUDO=; fi
@@ -89,13 +100,42 @@ run_step "Publish the Catalog image" dotnet publish src/Services/eShop.Catalog.A
 
 run_step "Import the image into k3s" $SUDO k3s ctr images import src/Services/eShop.Catalog.Api/eshop-catalog-api-local.tar
 
+# API gateway (YARP) image, same no-Docker route as Catalog. The tar lands next to the project.
+run_step "Publish the API gateway image" dotnet publish src/Gateways/eShop.ApiGateway/eShop.ApiGateway.csproj -c Release \
+  -t:PublishContainer -p:ContainerRepository=eshop-api-gateway -p:ContainerImageTag=local \
+  -p:ContainerArchiveOutputPath=./eshop-api-gateway-local.tar
+
+run_step "Import the gateway image into k3s" $SUDO k3s ctr images import src/Gateways/eShop.ApiGateway/eshop-api-gateway-local.tar
+
+# Namespaces first: the secrets below live in them.
 run_step "Apply namespace manifest" kube apply -f deploy/k8s/namespace.yaml
+
+# nginx mounts Secret nginx-tls. Only create it when missing, so re-running this script
+# does not rotate the certificate (nginx would keep serving the old one until restarted).
+if kube -n gateway get secret nginx-tls >/dev/null 2>&1; then
+  step "TLS certificate nginx-tls already exists, keeping it"
+else
+  run_step "Create the nginx TLS certificate" bash scripts/gen-dev-cert.sh
+fi
+
+# Grafana, Kafka UI and the Kibana oauth2-proxy read their Keycloak client secrets from
+# Secrets. The script reads them from the dev realm file and is safe to re-run
+# (it keeps the existing Kibana cookie secret).
+run_step "Create the tools SSO secrets" bash scripts/gen-tools-secrets.sh
+
 run_step "Apply stack manifests" kube apply -k deploy/k8s
 
 # Same image tag with imagePullPolicy: Never does not restart the pod by itself.
 run_step "Restart Catalog" kube -n catalog rollout restart deploy/catalogapi
+run_step "Restart API gateway" kube -n gateway rollout restart deploy/apigateway
 run_step "Wait for Catalog database" kube -n catalog rollout status deploy/catalogdb --timeout=300s
 run_step "Wait for Catalog API" kube -n catalog rollout status deploy/catalogapi --timeout=300s
+
+# Keycloak (SSO) first, then the gateway that validates its tokens, then the nginx edge.
+# Keycloak takes a minute or two on a cold start.
+run_step "Wait for Keycloak" kube -n identity rollout status deploy/keycloak --timeout=300s
+run_step "Wait for API gateway" kube -n gateway rollout status deploy/apigateway --timeout=300s
+run_step "Wait for nginx" kube -n gateway rollout status deploy/nginx --timeout=300s
 
 # A forward to a pod that is not ready exits at once, so wait for the rest too.
 # A slow search or viewer service does not fail the deploy.

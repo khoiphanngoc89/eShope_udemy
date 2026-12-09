@@ -1,5 +1,5 @@
-using BuildingBlock.Core.Extensions;
 using eShop.Catalog.Api.Exceptions;
+using BuildBlock.Security;
 
 namespace eShop.Catalog.Api.Products.UpdateProduct;
 
@@ -31,10 +31,10 @@ public sealed class UpdateProductEndpoint : ICarterModule
             return Results.Ok(response);
         })
         .WithName("UpdateProduct")
+        .RequireAuthorization(EShopPolicies.CatalogWrite)
         .WithSummary("Update a product")
         .WithDescription("Updates a product and returns the updated product result.")
         .WithTags("Products")
-        .WithException()
         .Produces<UpdateProductResponse>(StatusCodes.Status200OK)
         .Produces(StatusCodes.Status400BadRequest)
         .Produces(StatusCodes.Status404NotFound);

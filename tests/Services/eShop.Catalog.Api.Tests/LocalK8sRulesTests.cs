@@ -64,13 +64,14 @@ public class LocalK8sRulesTests
         Assert.Contains("imagePullPolicy: Never", yaml, StringComparison.Ordinal);
         Assert.Contains("replicas: 1", yaml, StringComparison.Ordinal);
         Assert.Contains("8080", yaml, StringComparison.Ordinal);
-        Assert.Contains("type: NodePort", yaml, StringComparison.Ordinal);
-        Assert.Contains("nodePort: 30050", yaml, StringComparison.Ordinal);
-        Assert.DoesNotContain("nodePort: 5000", yaml, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("type: NodePort", yaml, StringComparison.Ordinal);
+        Assert.DoesNotContain("nodePort: 30050", yaml, StringComparison.Ordinal);
+        Assert.Contains("port: 8080", yaml, StringComparison.Ordinal);
         Assert.Contains("ConnectionStrings__CatalogDb", yaml, StringComparison.Ordinal);
-        Assert.Contains("Host=catalogdb;Port=5432;Database=catalog;Username=catalog;Password=catalog", yaml, StringComparison.Ordinal);
+        Assert.Contains("secretKeyRef:", yaml, StringComparison.Ordinal);
+        Assert.Contains("key: connectionString", yaml, StringComparison.Ordinal);
         Assert.Contains("initContainers", yaml, StringComparison.Ordinal);
-        Assert.Contains("pg_isready -h catalogdb -U catalog -d catalog", yaml, StringComparison.Ordinal);
+        Assert.Contains("pg_isready -h catalogdb", yaml, StringComparison.Ordinal);
         Assert.True(
             yaml.Contains("tcpSocket:", StringComparison.Ordinal)
             || yaml.Contains("httpGet:", StringComparison.Ordinal),
@@ -245,12 +246,15 @@ public class LocalK8sRulesTests
         Assert.Contains("nodePort: 30000", lgtm, StringComparison.Ordinal);
         Assert.Contains("type: NodePort", kafkaUi, StringComparison.Ordinal);
         Assert.Contains("nodePort: 30080", kafkaUi, StringComparison.Ordinal);
-        Assert.Contains("type: NodePort", kibana, StringComparison.Ordinal);
-        Assert.Contains("nodePort: 30561", kibana, StringComparison.Ordinal);
+        Assert.Contains("type: ClusterIP", kibana, StringComparison.Ordinal);
+        Assert.DoesNotContain("nodePort:", kibana, StringComparison.Ordinal);
+        var proxy = ReadRequired("deploy", "k8s", "search", "oauth2-proxy-kibana.yaml");
+        Assert.Contains("name: oauth2-proxy-kibana", proxy, StringComparison.Ordinal);
+        Assert.Contains("app: oauth2-proxy-kibana", proxy, StringComparison.Ordinal);
+        Assert.Contains("app: kibana", proxy, StringComparison.Ordinal);
 
-        Assert.Contains("type: NodePort", catalogApi, StringComparison.Ordinal);
-        Assert.Contains("nodePort: 30050", catalogApi, StringComparison.Ordinal);
-        Assert.DoesNotContain("nodePort: 5000", catalogApi, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("type: NodePort", catalogApi, StringComparison.Ordinal);
+        Assert.DoesNotContain("nodePort: 30050", catalogApi, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -258,10 +262,13 @@ public class LocalK8sRulesTests
     {
         var script = ReadRequired("deploy", "k8s", "port-forward-localhost.sh");
 
-        Assert.Contains("kubectl -n catalog port-forward svc/catalogapi 5000:8080", script, StringComparison.Ordinal);
+        Assert.DoesNotContain("svc/catalogapi", script, StringComparison.Ordinal);
+        Assert.Contains("kubectl -n gateway port-forward svc/nginx 8088:8080", script, StringComparison.Ordinal);
+        Assert.Contains("ADMIN_PORT_FORWARD:-false", script, StringComparison.Ordinal);
+        Assert.Contains("port-forward svc/keycloak 8180:8080 --address 127.0.0.1", script, StringComparison.Ordinal);
         Assert.Contains("kubectl -n catalog port-forward svc/catalogdb 5432:5432", script, StringComparison.Ordinal);
         Assert.Contains("kubectl -n search port-forward svc/kafka-ui 8080:8080", script, StringComparison.Ordinal);
-        Assert.Contains("kubectl -n search port-forward svc/kibana 5601:5601", script, StringComparison.Ordinal);
+        Assert.Contains("kubectl -n search port-forward svc/oauth2-proxy-kibana 5601:4180", script, StringComparison.Ordinal);
         Assert.Contains("kubectl -n viewer port-forward svc/lgtm 3000:3000", script, StringComparison.Ordinal);
         Assert.Contains("--address", script, StringComparison.Ordinal);
         Assert.Contains("sudo k3s kubectl", script, StringComparison.Ordinal);
@@ -285,8 +292,13 @@ public class LocalK8sRulesTests
         Assert.Contains("kubectl apply -f deploy/k8s/namespace.yaml", readme, StringComparison.Ordinal);
         Assert.Contains("kubectl apply -k deploy/k8s", readme, StringComparison.Ordinal);
         Assert.Contains("deploy/k8s/port-forward-localhost.sh", readme, StringComparison.Ordinal);
-        Assert.Contains("kubectl -n catalog port-forward svc/catalogapi 5000:8080", readme, StringComparison.Ordinal);
-        Assert.Contains("http://localhost:5000", readme, StringComparison.Ordinal);
+        Assert.DoesNotContain("kubectl -n catalog port-forward svc/catalogapi 5000:8080", readme, StringComparison.Ordinal);
+        Assert.DoesNotContain("http://localhost:5000", readme, StringComparison.Ordinal);
+        Assert.Contains("http://localhost:8088/api/catalog/products", readme, StringComparison.Ordinal);
+        Assert.Contains("kubectl -n gateway port-forward svc/nginx 8088:8080", readme, StringComparison.Ordinal);
+        Assert.Contains("http://localhost:8088/auth", readme, StringComparison.Ordinal);
+        Assert.Contains("deploy/compose*.yaml", readme, StringComparison.Ordinal);
+        Assert.Contains("not covered by the gateway guarantee", readme, StringComparison.Ordinal);
         Assert.Contains("catalogdb-data", readme, StringComparison.Ordinal);
         Assert.Contains("systemctl stop k3s", readme, StringComparison.Ordinal);
         Assert.Contains("kubectl delete pvc catalogdb-data -n catalog", readme, StringComparison.Ordinal);
@@ -298,12 +310,12 @@ public class LocalK8sRulesTests
         Assert.Contains("hostname -I", readme, StringComparison.Ordinal);
         Assert.Contains(":30000", readme, StringComparison.Ordinal);
         Assert.Contains(":30080", readme, StringComparison.Ordinal);
-        Assert.Contains(":30561", readme, StringComparison.Ordinal);
-        Assert.Contains(":30050", readme, StringComparison.Ordinal);
+        Assert.DoesNotContain(":30561", readme, StringComparison.Ordinal);
+        Assert.DoesNotContain(":30050", readme, StringComparison.Ordinal);
         Assert.Contains(":30432", readme, StringComparison.Ordinal);
         Assert.Contains("EXTERNAL-IP", readme, StringComparison.Ordinal);
         Assert.Contains("<none>", readme, StringComparison.Ordinal);
-        Assert.Contains("8080:30050/TCP", readme, StringComparison.Ordinal);
+        Assert.DoesNotContain("8080:30050/TCP", readme, StringComparison.Ordinal);
         Assert.Contains("5432:30432/TCP", readme, StringComparison.Ordinal);
         Assert.Contains("empty", readme, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("defect", readme, StringComparison.OrdinalIgnoreCase);

@@ -139,6 +139,16 @@ public class ProductMappingTests
     }
 
     [Fact]
+    public void Map_CreateProductRequest_To_CreateProductCommand_CopiesEveryMember()
+    {
+        var request = new CreateProductRequest("Bike", 3, 10m, 1m, 2m, 0.5m, "Trail", "bike.png", ["bikes"]);
+
+        var command = TestMapper.Create().Map<CreateProductCommand>(request);
+
+        Assert.Equivalent(request, command, strict: true);
+    }
+
+    [Fact]
     public void Map_UpdateProductRequest_To_UpdateProductCommand_CopiesEveryMember()
     {
         var request = new UpdateProductRequest(

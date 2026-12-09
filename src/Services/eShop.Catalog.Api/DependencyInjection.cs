@@ -1,4 +1,5 @@
 using BuildBlock.Logging.Extensions;
+using BuildingBlock.Core.Exceptions;
 using BuildingBlock.Core.Extensions;
 using BuildingBlock.Core.Search;
 using eShop.Catalog.Api.Data;
@@ -11,6 +12,8 @@ using eShop.Catalog.Api.Options;
 using JasperFx;
 using JasperFx.OpenTelemetry;
 using OpenTelemetry.Metrics;
+using BuildBlock.Security;
+using Microsoft.AspNetCore.Authorization;
 
 namespace eShop.Catalog.Api;
 
@@ -34,9 +37,13 @@ public static class DependencyInjection
     {
         builder.AddCatalogErrorLogSink();
         builder.AddAppLogging();
+        builder.Services.AddEShopAuthentication(builder.Configuration, builder.Environment);
+        builder.Services.AddAuthorization(options => options.FallbackPolicy = new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
         // Add services to the container.
         // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
         builder.Services.AddOpenApi();
+        builder.Services.AddProblemDetails();
+        builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
         builder.Services.ConfigureHttpJsonOptions(options =>
             options.SerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter()));
         builder.Services.AddFluentValidation();
@@ -110,7 +117,10 @@ public static class DependencyInjection
             });
         }
 
+        app.UseExceptionHandler();
         app.UseHttpsRedirection();
+        app.UseAuthentication();
+        app.UseAuthorization();
         app.MapCarter();
         return app;
     }

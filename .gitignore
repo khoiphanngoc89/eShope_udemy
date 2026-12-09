@@ -545,5 +545,6 @@ eshop-catalog-api-local.tar
 /.agents/
 /graphify-out/
 /graphify_out/
+eshop-api-gateway-local.tar
 /specs/
 /specify/

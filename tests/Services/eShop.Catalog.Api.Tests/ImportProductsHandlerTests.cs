@@ -8,6 +8,20 @@ public class ImportProductsHandlerTests
         new("Road Bike", 5, 20m, 3m, 4m, 1.5m, "Road", "road.png", ["bikes", "road"])
     ];
 
+    [Theory]
+    [InlineData(0, 6)]
+    [InlineData(9, 9)]
+    public async Task Handle_WhenCostPriceIsZero_UsesTheSumOfCostComponents(int costPrice, int expected)
+    {
+        var unitOfWork = new InMemoryDocumentSession().CreateUnitOfWork();
+        var handler = new ImportProductsHandler(unitOfWork, TestMapper.Create());
+        var row = new ImportedProduct("Dress", 1, costPrice, 1m, 2m, 3m, "", "", []);
+
+        await handler.Handle(new ImportProductsCommand([row]), CancellationToken.None);
+
+        Assert.Equal(expected, Assert.Single(unitOfWork.Products.FindAll().ToList()).CostPrice);
+    }
+
     [Fact]
     public async Task Handle_StoresEveryRowAsAnActiveProduct()
     {

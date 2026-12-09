@@ -25,14 +25,14 @@ public class ImportProductsReaderTests
     }
 
     [Fact]
-    public void Read_WhenPerProductCostIsBlank_DerivesItFromCostComponents()
+    public void Read_WhenPerProductCostIsBlank_LeavesItZero()
     {
         using var workbook = CreateWorkbook(costPrice: null);
         var reader = new ImportProductsReader();
 
         var product = Assert.Single(reader.Read(workbook));
 
-        Assert.Equal(205000m, product.CostPrice);
+        Assert.Equal(0m, product.CostPrice);
     }
 
     [Fact]
