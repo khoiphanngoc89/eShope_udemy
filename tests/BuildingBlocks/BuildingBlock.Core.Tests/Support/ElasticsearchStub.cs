@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Http;
 
 namespace BuildingBlock.Core.Tests.Support;
 
-/// <summary>A local HTTP server that answers every request with one canned Elasticsearch response.</summary>
 internal sealed class ElasticsearchStub : IAsyncDisposable
 {
     private readonly WebApplication _app;

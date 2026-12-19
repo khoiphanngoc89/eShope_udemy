@@ -1,6 +1,5 @@
 using System.Text.Json;
 using eShop.ApiGateway.Tests.Support;
-using Microsoft.AspNetCore.Hosting;
 
 namespace eShop.ApiGateway.Tests;
 

@@ -1,6 +1,5 @@
-using BuildingBlock.Core.Models;
+using eShop.Catalog.Api.OpenApi;
 using BuildBlock.Security;
-using Microsoft.AspNetCore.Authorization;
 
 namespace eShop.Catalog.Api.Products.GetProducts;
 
@@ -36,6 +35,8 @@ public sealed class GetProductsEndpoint : ICarterModule
         .WithSummary("Get a page of products")
         .WithDescription("Returns a page of catalog products with optional filters and sorting. Defaults to CreatedAt descending.")
         .WithTags("Products")
+        .WithVersion("1.0")
+        .ProducesAuthErrors(roleRestricted: false)
         .Produces<PaginatedResult<Product>>(StatusCodes.Status200OK)
         .Produces(StatusCodes.Status400BadRequest)
         .Produces(StatusCodes.Status503ServiceUnavailable);

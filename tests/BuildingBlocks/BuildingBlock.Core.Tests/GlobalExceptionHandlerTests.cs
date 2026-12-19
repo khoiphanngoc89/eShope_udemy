@@ -1,9 +1,6 @@
 using System.Text;
 using BuildingBlock.Core.Exceptions;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
-using NSubstitute;
 
 namespace BuildingBlock.Core.Tests;
 

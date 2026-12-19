@@ -10,6 +10,7 @@ public sealed class ErrorTests
     {
         await using var factory = new GatewayFactory(downstreamUnavailable: true);
         using var client = factory.CreateClient();
+        client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", GatewayFactory.CreateToken(roles: ["Customer"]));
 
         using var response = await client.GetAsync("/api/catalog/products");
 
@@ -41,6 +42,7 @@ public sealed class ErrorTests
             return context.Response.WriteAsync("service-error");
         });
         using var client = factory.CreateClient();
+        client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", GatewayFactory.CreateToken(roles: ["Customer"]));
 
         using var response = await client.GetAsync("/api/catalog/products");
 
@@ -53,6 +55,7 @@ public sealed class ErrorTests
     {
         await using var factory = new GatewayFactory(async _ => await Task.Delay(TimeSpan.FromSeconds(5)));
         using var client = factory.CreateClient();
+        client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", GatewayFactory.CreateToken(roles: ["Customer"]));
 
         using var response = await client.GetAsync("/api/catalog/products");
 

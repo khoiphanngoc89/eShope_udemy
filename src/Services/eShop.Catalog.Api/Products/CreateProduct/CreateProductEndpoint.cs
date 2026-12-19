@@ -1,3 +1,4 @@
+using eShop.Catalog.Api.OpenApi;
 namespace eShop.Catalog.Api.Products.CreateProduct;
 using BuildBlock.Security;
 
@@ -29,6 +30,8 @@ public sealed class CreateProductEndpoint : ICarterModule
         .WithSummary("Create a product")
         .WithDescription("Creates a product and returns the created product result.")
         .WithTags("Products")
+        .WithVersion("1.0")
+        .ProducesAuthErrors(roleRestricted: true)
         .Produces<CreateProductResponse>(StatusCodes.Status201Created)
         .Produces(StatusCodes.Status400BadRequest);
     }

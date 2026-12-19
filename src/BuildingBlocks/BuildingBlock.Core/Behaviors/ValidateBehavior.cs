@@ -36,7 +36,6 @@ public sealed class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<
 
             if (failures.Count != 0)
             {
-                // Throw your custom validation exception (or return a Result pattern)
                 _logger.LogWarning("Validation failed for request {RequestType} with errors: {Errors}", typeof(TRequest).Name, failures);
                 throw new ValidationException(failures);
             }

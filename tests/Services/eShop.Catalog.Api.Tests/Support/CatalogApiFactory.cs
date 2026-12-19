@@ -3,9 +3,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.IdentityModel.Tokens;
-using System.Security.Cryptography;
 using System.Text;
-using System.Text.Json;
 
 namespace eShop.Catalog.Api.Tests.Support;
 

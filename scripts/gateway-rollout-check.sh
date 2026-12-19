@@ -7,6 +7,9 @@ LOAD_NAME=gateway-rollout-load
 TARGET='http://nginx.gateway.svc:8080/api/catalog/products?pageNumber=1&pageSize=10'
 LOAD_PID=
 
+source "$(dirname "${BASH_SOURCE[0]}")/dev-token.sh"
+TOKEN="$(dev_token)" # catalog reads need a signed-in user
+
 if ! command -v kubectl >/dev/null 2>&1; then
   kubectl() { sudo k3s kubectl "$@"; }
 fi
@@ -32,7 +35,7 @@ export const options = {
   thresholds: { checks: ['rate==1'], gateway_failed_requests: ['count==0'] }
 };
 export default function () {
-  const response = http.get('${TARGET}');
+  const response = http.get('${TARGET}', { headers: { Authorization: 'Bearer ${TOKEN}' } });
   requests.add(1);
   const body = String(response.body || '');
   const ok = !(response.status === 0 || (response.status >= 502 && (body === '' || body.includes('upstream_'))));

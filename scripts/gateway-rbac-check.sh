@@ -98,7 +98,7 @@ run_matrix_for() {
   check_case "${caller}" "POST /api/catalog/products/import" "${exp_import}" "${s}" || failures=$((failures + 1))
 }
 
-run_matrix_for "anonymous" "" "allowed" "401" "401"
+run_matrix_for "anonymous" "" "401" "401" "401"
 run_matrix_for "customer1" "${TOKENS[customer1]}" "allowed" "403" "403"
 run_matrix_for "manager1" "${TOKENS[manager1]}" "allowed" "allowed" "403"
 run_matrix_for "admin1" "${TOKENS[admin1]}" "allowed" "allowed" "allowed"

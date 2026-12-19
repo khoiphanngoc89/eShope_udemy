@@ -1,6 +1,3 @@
-using eShop.Catalog.Api.Data;
-using FluentValidation;
-
 namespace eShop.Catalog.Api.Products.ImportProducts;
 
 public sealed record ImportedProduct(

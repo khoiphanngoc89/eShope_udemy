@@ -6,12 +6,16 @@ metadata:
 data:
   01-init-debezium.sh: |
     #!/bin/sh
+    # Safe to run again. Postgres runs it only on an empty data volume, so deploy-local.sh
+    # re-runs it after each deploy to fix older databases (missing role, changed password).
     set -eu
     psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-EOSQL
       DO \$\$
       BEGIN
         IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${DEBEZIUM_USER}') THEN
           EXECUTE format('CREATE ROLE %I WITH REPLICATION LOGIN PASSWORD %L', '${DEBEZIUM_USER}', '${DEBEZIUM_PASSWORD}');
+        ELSE
+          EXECUTE format('ALTER ROLE %I WITH REPLICATION LOGIN PASSWORD %L', '${DEBEZIUM_USER}', '${DEBEZIUM_PASSWORD}');
         END IF;
       END
       \$\$;

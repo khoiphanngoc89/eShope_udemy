@@ -30,7 +30,8 @@ public sealed class RbacTests
         using var response = await client.SendAsync(request);
         var isRead = method == "GET";
         var allowed = isRead || role == "Administrator" || role == "CatalogManager" && path != "/api/catalog/products/import";
-        var expected = role is null && !isRead ? HttpStatusCode.Unauthorized : allowed ? HttpStatusCode.Accepted : HttpStatusCode.Forbidden;
+        var authorizedStatus = allowed ? HttpStatusCode.Accepted : HttpStatusCode.Forbidden;
+        var expected = role is null ? HttpStatusCode.Unauthorized : authorizedStatus;
         Assert.Equal(expected, response.StatusCode);
         if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
         {

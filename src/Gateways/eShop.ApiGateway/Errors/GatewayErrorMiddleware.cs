@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using System.Text.Json;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Timeouts;
 using Yarp.ReverseProxy.Forwarder;
 
@@ -9,55 +8,65 @@ namespace eShop.ApiGateway.Errors;
 public sealed class GatewayErrorMiddleware(RequestDelegate next, ILogger<GatewayErrorMiddleware> logger)
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
+    private static readonly Action<ILogger, Exception?> LogUnhandledGatewayException =
+        LoggerMessage.Define(LogLevel.Error, new EventId(1001, nameof(LogUnhandledGatewayException)), "Unhandled gateway exception");
 
     public async Task InvokeAsync(HttpContext context)
     {
         try
         {
             await next(context);
-            if (context.Response.HasStarted)
+            if (!context.Response.HasStarted)
             {
-                return;
-            }
-
-            if (context.Response.StatusCode is StatusCodes.Status401Unauthorized or StatusCodes.Status403Forbidden)
-            {
-                var forbidden = context.Response.StatusCode == StatusCodes.Status403Forbidden;
-                await WriteAsync(context, context.Response.StatusCode,
-                    forbidden ? "forbidden" : "unauthorized",
-                    forbidden ? "The caller is not allowed to access this resource" : "Authentication is required");
-                return;
-            }
-
-            var feature = context.Features.Get<IForwarderErrorFeature>();
-            if (feature is not null)
-            {
-                var timeout = feature.Error == ForwarderError.RequestTimedOut
-                    || feature.Exception is TimeoutException
-                    || context.Features.Get<IHttpRequestTimeoutFeature>()?.RequestTimeoutToken.IsCancellationRequested == true;
-                await WriteAsync(context, timeout ? StatusCodes.Status504GatewayTimeout : StatusCodes.Status502BadGateway,
-                    timeout ? "upstream_timeout" : "upstream_unavailable",
-                    timeout ? "The upstream service timed out" : "The upstream service is unavailable");
+                await HandleResponseAsync(context);
             }
         }
         catch (OperationCanceledException exception)
         {
             logger.LogWarning(exception, "Unhandled gateway cancellation");
-            var timedOut = context.Features.Get<IHttpRequestTimeoutFeature>()?.RequestTimeoutToken.IsCancellationRequested == true;
-            await WriteAsync(context, timedOut ? StatusCodes.Status504GatewayTimeout : StatusCodes.Status502BadGateway,
-                timedOut ? "upstream_timeout" : "upstream_unavailable",
-                timedOut ? "The upstream service timed out" : "The upstream service is unavailable");
+            await WriteUpstreamFailureAsync(context, IsRequestTimeoutTriggered(context));
         }
         catch (TimeoutException)
         {
-            await WriteAsync(context, StatusCodes.Status504GatewayTimeout, "upstream_timeout", "The upstream service timed out");
+            await WriteUpstreamFailureAsync(context, true);
         }
         catch (Exception exception)
         {
-            logger.LogError(exception, "Unhandled gateway exception");
-            await WriteAsync(context, StatusCodes.Status502BadGateway, "upstream_unavailable", "The upstream service is unavailable");
+            LogUnhandledGatewayException(logger, exception);
+            await WriteUpstreamFailureAsync(context, false);
         }
     }
+
+    private static Task HandleResponseAsync(HttpContext context)
+    {
+        var status = context.Response.StatusCode;
+        if (status == StatusCodes.Status403Forbidden)
+        {
+            return WriteAsync(context, status, "forbidden", "The caller is not allowed to access this resource");
+        }
+
+        if (status == StatusCodes.Status401Unauthorized)
+        {
+            return WriteAsync(context, status, "unauthorized", "Authentication is required");
+        }
+
+        var feature = context.Features.Get<IForwarderErrorFeature>();
+        return feature is null
+            ? Task.CompletedTask
+            : WriteUpstreamFailureAsync(context, IsTimeout(context, feature));
+    }
+
+    private static bool IsTimeout(HttpContext context, IForwarderErrorFeature feature) =>
+        feature.Error == ForwarderError.RequestTimedOut
+        || feature.Exception is TimeoutException
+        || IsRequestTimeoutTriggered(context);
+
+    private static bool IsRequestTimeoutTriggered(HttpContext context) =>
+        context.Features.Get<IHttpRequestTimeoutFeature>()?.RequestTimeoutToken.IsCancellationRequested == true;
+
+    private static Task WriteUpstreamFailureAsync(HttpContext context, bool timedOut) => timedOut
+        ? WriteAsync(context, StatusCodes.Status504GatewayTimeout, "upstream_timeout", "The upstream service timed out")
+        : WriteAsync(context, StatusCodes.Status502BadGateway, "upstream_unavailable", "The upstream service is unavailable");
 
     internal static Task WriteAsync(HttpContext context, int status, string code, string message)
     {

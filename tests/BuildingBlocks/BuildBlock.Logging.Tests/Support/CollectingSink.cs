@@ -14,8 +14,6 @@ public sealed class CollectingSink : ILogEventSink
 
     public void Clear()
     {
-        while (_events.TryDequeue(out _))
-        {
-        }
+        _events.Clear();
     }
 }

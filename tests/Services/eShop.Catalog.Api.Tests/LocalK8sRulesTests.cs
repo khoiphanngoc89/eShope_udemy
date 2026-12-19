@@ -47,7 +47,7 @@ public class LocalK8sRulesTests
         Assert.Contains("nodePort: 30432", yaml, StringComparison.Ordinal);
         Assert.Contains("5432", yaml, StringComparison.Ordinal);
         Assert.DoesNotContain("nodePort: 5000", yaml, StringComparison.OrdinalIgnoreCase);
-        Assert.Contains("pg_isready -U catalog -d catalog", yaml, StringComparison.Ordinal);
+        Assert.Contains("pg_isready -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\"", yaml, StringComparison.Ordinal);
         Assert.Contains("catalogdb-data", yaml, StringComparison.Ordinal);
         Assert.Contains("/var/lib/postgresql/data", yaml, StringComparison.Ordinal);
     }

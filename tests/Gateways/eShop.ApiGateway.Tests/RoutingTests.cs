@@ -9,6 +9,7 @@ public sealed class RoutingTests
     {
         await using var factory = new GatewayFactory();
         using var client = factory.CreateClient();
+        client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", GatewayFactory.CreateToken(roles: ["Customer"]));
 
         using var response = await client.GetAsync("/api/catalog/products");
 

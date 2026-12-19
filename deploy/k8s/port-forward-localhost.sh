@@ -16,6 +16,14 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
+# Stop forwards left by an earlier run (or a second terminal), otherwise every port below
+# fails with "address already in use". Killing the old script runs its cleanup trap too.
+for old in $(pgrep -f 'port-forward-localhost.sh' || true); do
+  [ "$old" = "$$" ] || kill "$old" 2>/dev/null || true
+done
+pkill -f 'kubectl.* port-forward' 2>/dev/null || true
+sleep 1
+
 echo "forwarding to ${ADDRESS} (Ctrl+C stops all)"
 
 # stdout is dropped to hide "Handling connection for <port>"; errors still print on stderr.
@@ -45,7 +53,7 @@ localhost (same ports as compose):
   API Gateway      http://localhost:8088
   API Gateway TLS  https://localhost:8443
   Keycloak         http://localhost:8088/auth
-  Catalog          http://localhost:8088/api/catalog/products
+  Catalog docs     http://localhost:8088/api/catalog/docs
   Grafana          http://localhost:3000   (Keycloak sign-in as Administrator: admin1 / Dev-admin1!)
   Kafka UI         http://localhost:8080   (Keycloak sign-in as Administrator: admin1 / Dev-admin1!)
   Kibana           http://localhost:5601   (signs in through Keycloak)

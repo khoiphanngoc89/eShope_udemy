@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Text;
-using eShop.Catalog.Api.Abstractions;
 using eShop.Catalog.Api.Products.ImportProducts;
 
 namespace eShop.Catalog.Api.Services;

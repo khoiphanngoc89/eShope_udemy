@@ -3,11 +3,9 @@ using BuildBlock.Security;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.RateLimiting;
 using OpenTelemetry.Metrics;
-using System.Threading.RateLimiting;
 using eShop.ApiGateway.Errors;
 using eShop.ApiGateway.Masking;
 using eShop.ApiGateway.Tracing;
-using Yarp.ReverseProxy;
 using Yarp.ReverseProxy.Transforms;
 
 var builder = WebApplication.CreateBuilder(args);

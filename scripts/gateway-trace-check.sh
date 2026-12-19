@@ -4,6 +4,9 @@ set -euo pipefail
 GATEWAY_URL="${GATEWAY_URL:-http://localhost:8088}"
 ENDPOINT="${GATEWAY_URL%/}/api/catalog/products"
 
+source "$(dirname "${BASH_SOURCE[0]}")/dev-token.sh"
+TOKEN="$(dev_token)" # catalog reads need a signed-in user
+
 if command -v kubectl >/dev/null 2>&1; then
     KUBECTL="kubectl"
 elif command -v k3s >/dev/null 2>&1; then
@@ -35,7 +38,7 @@ TMP_HEADERS_2="$(mktemp)"
 trap 'rm -f "$TMP_HEADERS_1" "$TMP_HEADERS_2"' EXIT
 
 echo "1. Request without traceparent -> $ENDPOINT"
-curl -sS -D "$TMP_HEADERS_1" -o /dev/null "$ENDPOINT"
+curl -sS -D "$TMP_HEADERS_1" -o /dev/null -H "Authorization: Bearer $TOKEN" "$ENDPOINT"
 TRACE_ID_1="$(extract_trace_id "$TMP_HEADERS_1")"
 if [[ ! "$TRACE_ID_1" =~ ^[0-9a-fA-F]{32}$ ]]; then
     echo "ERROR: expected 32-hex-char X-Trace-Id, got '$TRACE_ID_1'" >&2
@@ -48,7 +51,7 @@ EXPECTED_TRACE_ID="0af7651916cd43dd8448eb211c80319c"
 TRACEPARENT="00-${EXPECTED_TRACE_ID}-b7ad6b7169203331-01"
 
 echo "2. Request with W3C traceparent ($TRACEPARENT) -> $ENDPOINT"
-curl -sS -D "$TMP_HEADERS_2" -o /dev/null -H "traceparent: $TRACEPARENT" "$ENDPOINT"
+curl -sS -D "$TMP_HEADERS_2" -o /dev/null -H "Authorization: Bearer $TOKEN" -H "traceparent: $TRACEPARENT" "$ENDPOINT"
 TRACE_ID_2="$(extract_trace_id "$TMP_HEADERS_2")"
 if [ "$TRACE_ID_2" != "$EXPECTED_TRACE_ID" ]; then
     echo "ERROR: expected X-Trace-Id=$EXPECTED_TRACE_ID, got '$TRACE_ID_2'" >&2

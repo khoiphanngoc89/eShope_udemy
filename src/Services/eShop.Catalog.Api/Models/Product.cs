@@ -1,5 +1,4 @@
 using System.Text.Json.Serialization;
-using BuildingBlock.Core.Models;
 
 namespace eShop.Catalog.Api.Models;
 

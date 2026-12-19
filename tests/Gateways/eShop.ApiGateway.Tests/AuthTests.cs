@@ -33,18 +33,24 @@ public sealed class AuthTests
     }
 
     [Fact]
-    public async Task CatalogReadRoutes_AllowAnonymousAndUnconfiguredRoutesRequireAuthentication()
+    public async Task CatalogReadRoutes_RequireSignInAndUnconfiguredRoutesRequireAuthentication()
     {
         await using var factory = new GatewayFactory();
         using var client = factory.CreateClient();
 
+        using var anonymousRead = await client.GetAsync("/api/catalog/products");
+        using var anonymousReadById = await client.GetAsync("/api/catalog/products/42");
+        using var protectedRoute = await client.DeleteAsync("/api/catalog/products/42");
+        Assert.Equal(HttpStatusCode.Unauthorized, anonymousRead.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, anonymousReadById.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, protectedRoute.StatusCode);
+        Assert.Equal(0, factory.Calls);
+
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", GatewayFactory.CreateToken(roles: ["Customer"]));
         using var read = await client.GetAsync("/api/catalog/products");
         using var readById = await client.GetAsync("/api/catalog/products/42");
-        using var protectedRoute = await client.DeleteAsync("/api/catalog/products/42");
-
         Assert.Equal(HttpStatusCode.Accepted, read.StatusCode);
         Assert.Equal(HttpStatusCode.Accepted, readById.StatusCode);
-        Assert.Equal(HttpStatusCode.Unauthorized, protectedRoute.StatusCode);
         Assert.Equal(2, factory.Calls);
     }
 
@@ -64,7 +70,7 @@ public sealed class AuthTests
     }
 
     [Fact]
-    public async Task UnreachableMetadataRejectsProtectedTokenWhileReadRouteRemainsAvailable()
+    public async Task UnreachableMetadataRejectsEveryTokenButSwaggerStaysAvailable()
     {
         await using var factory = new GatewayFactory(metadataAddress: "http://127.0.0.1:1/metadata", useTestSigningKey: false);
         using var client = factory.CreateClient();
@@ -72,7 +78,7 @@ public sealed class AuthTests
 
         using var protectedResponse = await client.PostAsync("/api/catalog/products", new StringContent("{}"));
         client.DefaultRequestHeaders.Authorization = null;
-        using var publicResponse = await client.GetAsync("/api/catalog/products");
+        using var publicResponse = await client.GetAsync("/api/catalog/openapi/v1.json");
 
         Assert.True(protectedResponse.StatusCode == HttpStatusCode.Unauthorized, await protectedResponse.Content.ReadAsStringAsync() + string.Join(" | ", factory.CapturedLogs.Where(l => l.Contains("Unhandled"))));
         Assert.Equal(HttpStatusCode.Accepted, publicResponse.StatusCode);

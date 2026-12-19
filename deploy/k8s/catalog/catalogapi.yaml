@@ -41,6 +41,9 @@ spec:
           env:
             - name: ASPNETCORE_ENVIRONMENT
               value: Development
+            # Swagger UI "Try it out" must call through the gateway prefix.
+            - name: OpenApi__ServerUrl
+              value: /api/catalog
             - name: ConnectionStrings__CatalogDb
               valueFrom:
                 secretKeyRef:

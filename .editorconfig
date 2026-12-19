@@ -1,0 +1,71 @@
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+insert_final_newline = true
+
+[*.cs]
+indent_size = 4
+
+# ---------------------------------------------------------------
+# Quality gate. Violations FAIL `dotnet build` and the pre-commit hook.
+# ---------------------------------------------------------------
+
+# KISS: complexity / size
+dotnet_diagnostic.CA1502.severity = error   # cyclomatic complexity (limit: CodeMetricsConfig.txt)
+dotnet_diagnostic.CA1505.severity = error   # maintainability index
+dotnet_diagnostic.S3776.severity = error    # cognitive complexity (default 15)
+dotnet_diagnostic.S138.severity = error     # method too long (80 lines)
+dotnet_diagnostic.S107.severity = error     # too many parameters (7)
+dotnet_diagnostic.S104.severity = error     # file too long (1000 lines)
+dotnet_diagnostic.S3358.severity = error    # nested ternary
+dotnet_diagnostic.S134.severity = error     # deep nesting
+
+# SOLID: SRP / ISP / DIP via coupling & size
+dotnet_diagnostic.CA1506.severity = error   # excessive class coupling
+dotnet_diagnostic.S1200.severity = error    # class depends on too many types
+dotnet_diagnostic.S1448.severity = error    # too many methods in a class
+dotnet_diagnostic.S1820.severity = error    # too many fields
+dotnet_diagnostic.S4023.severity = none     # CQRS marker interfaces are intentional
+dotnet_diagnostic.S3260.severity = error    # seal private classes (OCP-safe)
+dotnet_diagnostic.CA1812.severity = none
+
+# DRY
+dotnet_diagnostic.S1192.severity = error    # duplicated string literals
+dotnet_diagnostic.S4144.severity = error    # identical method bodies
+dotnet_diagnostic.S1871.severity = error    # identical branches
+dotnet_diagnostic.S3923.severity = error    # all branches same
+dotnet_diagnostic.S2589.severity = error    # redundant conditions
+
+# Clean code
+dotnet_diagnostic.IDE0005.severity = error  # unused usings
+dotnet_diagnostic.IDE0051.severity = error  # unused private member
+dotnet_diagnostic.IDE0052.severity = error  # unread private member
+dotnet_diagnostic.IDE0059.severity = error  # unnecessary assignment
+dotnet_diagnostic.IDE1006.severity = error  # naming
+dotnet_diagnostic.S1481.severity = error    # unused local
+dotnet_diagnostic.S125.severity = error     # commented-out code
+dotnet_diagnostic.S1135.severity = warning  # TODO
+dotnet_diagnostic.S1186.severity = error    # empty method
+dotnet_diagnostic.S2486.severity = error    # swallowed exception
+dotnet_diagnostic.S108.severity = error     # empty block
+dotnet_diagnostic.CA1822.severity = error   # static-able member
+
+dotnet_naming_rule.interfaces_prefix_i.symbols = interfaces
+dotnet_naming_rule.interfaces_prefix_i.style = prefix_i
+dotnet_naming_rule.interfaces_prefix_i.severity = error
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+dotnet_naming_style.prefix_i.required_prefix = I
+dotnet_naming_style.prefix_i.capitalization = pascal_case
+
+dotnet_naming_rule.types_pascal.symbols = types
+dotnet_naming_rule.types_pascal.style = pascal
+dotnet_naming_rule.types_pascal.severity = error
+dotnet_naming_symbols.types.applicable_kinds = class, struct, enum, delegate
+dotnet_naming_style.pascal.capitalization = pascal_case
+
+# Composition roots wire many types by design.
+[{Program.cs,DependencyInjection.cs}]
+dotnet_diagnostic.CA1506.severity = none
+dotnet_diagnostic.CA1505.severity = none

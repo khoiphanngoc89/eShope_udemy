@@ -39,7 +39,6 @@ public class SearchIndexerHostedServiceTests
     {
         var run = await RunAsync(failuresBeforeSuccess: 1, Upsert(Guid.NewGuid()));
 
-        // Read while the store is still failing, so a stalled sync shows its lag.
         Assert.InRange(run.LagAtFirstAttempt, 120, 180);
     }
 
@@ -66,7 +65,6 @@ public class SearchIndexerHostedServiceTests
             return Task.CompletedTask;
         });
 
-        // A one-partition log: Consume reads at the current position and Seek moves it.
         var position = 0;
         var storedOffsets = new ConcurrentQueue<long>();
         var drained = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);

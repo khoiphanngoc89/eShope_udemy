@@ -6,6 +6,9 @@ NAMESPACE=gateway
 TARGET=http://nginx.gateway.svc:8080/api/catalog/products?pageNumber=1\&pageSize=10
 MODE=${1:-steady}
 
+source "$(dirname "${BASH_SOURCE[0]}")/dev-token.sh"
+TOKEN="$(dev_token)" # catalog reads need a signed-in user
+
 if ! command -v kubectl >/dev/null 2>&1; then
   kubectl() { sudo k3s kubectl "$@"; }
 fi
@@ -18,7 +21,7 @@ run_k6() {
 import http from 'k6/http';
 import { check } from 'k6';
 export const options = { scenarios: { load: { executor: 'constant-arrival-rate', rate: ${rate}, timeUnit: '1s', duration: '${duration}', preAllocatedVUs: ${vus}, maxVUs: ${vus} } } };
-export default function () { const r = http.get('${url}'); check(r, { 'not rate limited (status != 429)': (x) => x.status !== 429 }); }
+export default function () { const r = http.get('${url}', { headers: { Authorization: 'Bearer ${TOKEN}' } }); check(r, { 'not rate limited (status != 429)': (x) => x.status !== 429 }); }
 EOF
 k6 run --summary-trend-stats='avg,min,med,max,p(90),p(95),p(99)' /tmp/load.js"
 }

@@ -23,6 +23,7 @@ Restore from the repo root with `dotnet restore eShop.slnx`. `dotnet build`, `do
 | | Serilog.Sinks.OpenTelemetry | 4.2.0 | Logs → OTLP / Loki |
 | `eShop.Catalog.Api` | Marten | 9.54.2 | Product documents |
 | | Elastic.Serilog.Sinks | 8.18.2 | Catalog Error/Fatal → ES |
+| | Asp.Versioning.Http | 8.1.0 | API versions on endpoints |
 | | Microsoft.AspNetCore.OpenApi | 10.0.1 | OpenAPI |
 | | Microsoft.OpenApi | 2.7.5 | OpenAPI model |
 | | Swashbuckle.AspNetCore.SwaggerUI | 10.3.1 | Swagger UI |

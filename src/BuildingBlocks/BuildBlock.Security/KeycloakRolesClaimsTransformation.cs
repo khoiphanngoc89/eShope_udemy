@@ -16,25 +16,34 @@ public sealed class KeycloakRolesClaimsTransformation : IClaimsTransformation
 
         foreach (var claim in identity.FindAll("realm_access").ToArray())
         {
-            try
-            {
-                using var document = JsonDocument.Parse(claim.Value);
-                if (document.RootElement.TryGetProperty("roles", out var roles) && roles.ValueKind == JsonValueKind.Array)
-                {
-                    foreach (var role in roles.EnumerateArray())
-                    {
-                        if (role.ValueKind == JsonValueKind.String && !identity.HasClaim(ClaimTypes.Role, role.GetString()!))
-                        {
-                            identity.AddClaim(new Claim(ClaimTypes.Role, role.GetString()!));
-                        }
-                    }
-                }
-            }
-            catch (JsonException)
-            {
-            }
+            AddRealmRoles(identity, claim.Value);
         }
 
         return Task.FromResult(principal);
+    }
+
+    private static void AddRealmRoles(ClaimsIdentity identity, string realmAccessJson)
+    {
+        try
+        {
+            using var document = JsonDocument.Parse(realmAccessJson);
+            if (!document.RootElement.TryGetProperty("roles", out var roles) || roles.ValueKind != JsonValueKind.Array)
+            {
+                return;
+            }
+
+            foreach (var role in roles.EnumerateArray().Where(r => r.ValueKind == JsonValueKind.String))
+            {
+                var name = role.GetString()!;
+                if (!identity.HasClaim(ClaimTypes.Role, name))
+                {
+                    identity.AddClaim(new Claim(ClaimTypes.Role, name));
+                }
+            }
+        }
+        catch (JsonException)
+        {
+            return;
+        }
     }
 }

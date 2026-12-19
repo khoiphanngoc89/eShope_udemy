@@ -1,3 +1,4 @@
+using eShop.Catalog.Api.OpenApi;
 
 namespace eShop.Catalog.Api.Products.ImportProducts;
 using BuildBlock.Security;
@@ -39,6 +40,8 @@ public sealed class ImportProductEndpoint : ICarterModule
         .WithSummary("Import products from an Excel workbook")
         .WithDescription("Uploads an .xlsx workbook with product columns and imports its rows.")
         .WithTags("Products")
+        .WithVersion("1.0")
+        .ProducesAuthErrors(roleRestricted: true)
         .DisableAntiforgery()
         .Produces<ImportProductsResponse>(StatusCodes.Status200OK)
         .Produces(StatusCodes.Status400BadRequest)

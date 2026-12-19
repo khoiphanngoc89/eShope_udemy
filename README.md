@@ -116,7 +116,7 @@ Every client request goes **client → nginx (edge) → YARP (.NET gateway) → 
 | What | Where |
 |------|-------|
 | Gateway (HTTP / TLS) | `http://localhost:8088`, `https://localhost:8443` (self-signed dev certificate from `scripts/gen-dev-cert.sh`) |
-| Catalog through the gateway | `http://localhost:8088/api/catalog/products` |
+| Catalog API docs through the gateway | `http://localhost:8088/api/catalog/docs` |
 | Keycloak | `http://localhost:8088/auth`, through the gateway (realm `eshop`; users `customer1`, `manager1`, `admin1`; roles `Customer`, `CatalogManager`, `Administrator`) |
 | nginx | TLS, request size and per-client rate limits, JSON error pages, JSON access log with the trace ID |
 | YARP | routing, JWT check and role policies, trace ID header `X-Trace-Id`, masking, reserved-header removal |
@@ -136,7 +136,7 @@ The picture in [Architecture](#architecture) shows the whole request path. Edita
 
 | Operation | Anonymous | Customer | CatalogManager | Administrator |
 |-----------|-----------|----------|----------------|---------------|
-| `GET /api/catalog/products` and `/{id}` | allowed | allowed | allowed | allowed |
+| `GET /api/catalog/products` and `/{id}` | 401 | allowed | allowed | allowed |
 | `POST`, `PUT` products | 401 | 403 | allowed | allowed |
 | `POST /api/catalog/products/import` | 401 | 403 | 403 | allowed |
 

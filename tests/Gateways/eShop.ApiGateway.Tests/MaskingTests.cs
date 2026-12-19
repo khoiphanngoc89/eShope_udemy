@@ -20,14 +20,15 @@ public sealed class MaskingTests
         await using var factory = new GatewayFactory();
         using var client = factory.CreateClient();
         using var request = new HttpRequestMessage(HttpMethod.Get, "/api/catalog/products?password=query-secret&token=query-token&ok=yes");
-        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", "header-secret");
+        var token = GatewayFactory.CreateToken(roles: ["Customer"]);
+        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
         request.Headers.Add("Cookie", "session=cookie-secret");
 
         using var response = await client.SendAsync(request);
         var searchable = string.Join("\n", factory.CapturedLogs.Concat(activities.ToArray().SelectMany(activity => activity.TagObjects.Select(tag => $"{tag.Key}={tag.Value}"))));
 
         Assert.Equal(HttpStatusCode.Accepted, response.StatusCode);
-        Assert.DoesNotContain("header-secret", searchable, StringComparison.Ordinal);
+        Assert.DoesNotContain(token, searchable, StringComparison.Ordinal);
         Assert.DoesNotContain("cookie-secret", searchable, StringComparison.Ordinal);
         Assert.DoesNotContain("query-secret", searchable, StringComparison.Ordinal);
         Assert.DoesNotContain("query-token", searchable, StringComparison.Ordinal);

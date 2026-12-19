@@ -29,7 +29,6 @@ public sealed class SearchIndexerHostedService<T>(
             GroupId = kafka.GroupId,
             AutoOffsetReset = AutoOffsetReset.Earliest,
             EnableAutoCommit = true,
-            // Offsets are stored by hand, so only applied messages are committed.
             EnableAutoOffsetStore = false
         };
 
@@ -49,7 +48,6 @@ public sealed class SearchIndexerHostedService<T>(
                     continue;
                 }
 
-                // Set before applying, so retries of a failing message keep raising it.
                 RecordLag(result.Message.Timestamp);
 
                 await using var scope = scopeFactory.CreateAsyncScope();
@@ -60,7 +58,6 @@ public sealed class SearchIndexerHostedService<T>(
                 }
                 catch (JsonException)
                 {
-                    // Already logged by the indexer. Retrying can never succeed, so move past it.
                     logger.LogWarning("Skipping malformed message at {Offset}", result.TopicPartitionOffset);
                 }
 
@@ -100,7 +97,6 @@ public sealed class SearchIndexerHostedService<T>(
         }
         catch (KafkaException ex)
         {
-            // The partition was revoked. Its offset was not stored, so the next owner re-reads it.
             logger.LogWarning(ex, "Could not rewind to {Offset}", failed.TopicPartitionOffset);
         }
     }

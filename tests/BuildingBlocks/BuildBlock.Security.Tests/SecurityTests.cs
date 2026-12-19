@@ -1,7 +1,6 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
-using BuildBlock.Security;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -29,7 +28,8 @@ public sealed class SecurityTests
         services.AddEShopAuthentication(new ConfigurationBuilder().Build(), new TestEnvironment());
         using var provider = services.BuildServiceProvider();
         var authorization = provider.GetRequiredService<IAuthorizationService>();
-        Assert.True((await authorization.AuthorizeAsync(new ClaimsPrincipal(new ClaimsIdentity()), EShopPolicies.CatalogRead)).Succeeded);
+        Assert.False((await authorization.AuthorizeAsync(new ClaimsPrincipal(new ClaimsIdentity()), EShopPolicies.CatalogRead)).Succeeded);
+        Assert.True((await authorization.AuthorizeAsync(principal, EShopPolicies.CatalogRead)).Succeeded);
         Assert.False((await authorization.AuthorizeAsync(principal, EShopPolicies.CatalogImport)).Succeeded);
         principal.AddIdentity(new ClaimsIdentity([new Claim(ClaimTypes.Role, EShopRoles.Administrator)], "other"));
         Assert.True((await authorization.AuthorizeAsync(principal, EShopPolicies.CatalogWrite)).Succeeded);
@@ -49,7 +49,9 @@ public sealed class SecurityTests
         services.AddSingleton<IHostEnvironment>(new TestEnvironment());
         services.AddEShopAuthentication(new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
         {
-            ["Security:Issuer"] = "https://issuer.test", ["Security:Audience"] = "eshop-api", ["Security:TestSigningKey"] = keyText
+            ["Security:Issuer"] = "https://issuer.test",
+            ["Security:Audience"] = "eshop-api",
+            ["Security:TestSigningKey"] = keyText
         }).Build(), new TestEnvironment());
         using var provider = services.BuildServiceProvider();
         var validation = provider.GetRequiredService<IOptionsMonitor<Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerOptions>>().Get("Bearer").TokenValidationParameters;

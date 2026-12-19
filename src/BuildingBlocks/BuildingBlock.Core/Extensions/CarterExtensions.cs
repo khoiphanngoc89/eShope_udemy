@@ -1,4 +1,3 @@
-using System.Linq;
 using System.Reflection;
 using Carter;
 using Microsoft.Extensions.DependencyInjection;

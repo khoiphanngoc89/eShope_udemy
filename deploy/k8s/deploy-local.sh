@@ -92,20 +92,33 @@ run_step() {
 # Ask for the password now, not halfway through.
 if [ -n "$SUDO" ]; then $SUDO -v; fi
 
+# Clean slate first. A second run, old port-forwards or half-written image tars each make
+# this script fail in a confusing way.
+step "Clean up the previous run"
+for old in $(pgrep -f 'deploy-local\.sh' || true); do
+  [ "$old" = "$$" ] || [ "$old" = "$PPID" ] || { echo "stopping earlier deploy (pid $old)"; $SUDO kill "$old" 2>/dev/null || true; }
+done
+$SUDO pkill -f 'port-forward-localhost\.sh' 2>/dev/null || true
+$SUDO pkill -f 'kubectl.* port-forward' 2>/dev/null || true
+rm -f src/Services/eShop.Catalog.Api/eshop-catalog-api-local.tar src/Gateways/eShop.ApiGateway/eshop-api-gateway-local.tar
+IMG_DIR=${TMPDIR:-/tmp}/eshop-images
+rm -rf "$IMG_DIR"
+mkdir -p "$IMG_DIR"
+
 run_step "Start k3s" $SUDO systemctl start k3s
 
 run_step "Publish the Catalog image" dotnet publish src/Services/eShop.Catalog.Api/eShop.Catalog.Api.csproj -c Release \
   -t:PublishContainer -p:ContainerRepository=eshop-catalog-api -p:ContainerImageTag=local \
-  -p:ContainerArchiveOutputPath=./eshop-catalog-api-local.tar
+  -p:ContainerArchiveOutputPath="$IMG_DIR/eshop-catalog-api-local.tar"
 
-run_step "Import the image into k3s" $SUDO k3s ctr images import src/Services/eShop.Catalog.Api/eshop-catalog-api-local.tar
+run_step "Import the image into k3s" $SUDO k3s ctr images import "$IMG_DIR/eshop-catalog-api-local.tar"
 
-# API gateway (YARP) image, same no-Docker route as Catalog. The tar lands next to the project.
+# API gateway (YARP) image, same no-Docker route as Catalog. Tars go to the Linux disk, not /mnt/c: writing big files to the Windows mount can fail with ENOMEM.
 run_step "Publish the API gateway image" dotnet publish src/Gateways/eShop.ApiGateway/eShop.ApiGateway.csproj -c Release \
   -t:PublishContainer -p:ContainerRepository=eshop-api-gateway -p:ContainerImageTag=local \
-  -p:ContainerArchiveOutputPath=./eshop-api-gateway-local.tar
+  -p:ContainerArchiveOutputPath="$IMG_DIR/eshop-api-gateway-local.tar"
 
-run_step "Import the gateway image into k3s" $SUDO k3s ctr images import src/Gateways/eShop.ApiGateway/eshop-api-gateway-local.tar
+run_step "Import the gateway image into k3s" $SUDO k3s ctr images import "$IMG_DIR/eshop-api-gateway-local.tar"
 
 # Namespaces first: the secrets below live in them.
 run_step "Apply namespace manifest" kube apply -f deploy/k8s/namespace.yaml
@@ -123,12 +136,17 @@ fi
 # (it keeps the existing Kibana cookie secret).
 run_step "Create the tools SSO secrets" bash scripts/gen-tools-secrets.sh
 
+# A Job pod template cannot be changed in place, so drop the old one; apply recreates it.
+run_step "Reset connect-register job" kube -n search delete job connect-register --ignore-not-found
 run_step "Apply stack manifests" kube apply -k deploy/k8s
 
 # Same image tag with imagePullPolicy: Never does not restart the pod by itself.
 run_step "Restart Catalog" kube -n catalog rollout restart deploy/catalogapi
 run_step "Restart API gateway" kube -n gateway rollout restart deploy/apigateway
 run_step "Wait for Catalog database" kube -n catalog rollout status deploy/catalogdb --timeout=300s
+# initdb scripts run only on an empty volume. Re-run ours so an older database gets the
+# debezium role and password too (otherwise connect waits forever at its init container).
+run_step "Sync Debezium database role" kube -n catalog exec deploy/catalogdb -- sh /docker-entrypoint-initdb.d/01-init-debezium.sh
 run_step "Wait for Catalog API" kube -n catalog rollout status deploy/catalogapi --timeout=300s
 
 # Keycloak (SSO) first, then the gateway that validates its tokens, then the nginx edge.

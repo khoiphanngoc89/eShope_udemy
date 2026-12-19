@@ -1,7 +1,5 @@
-using System.Net;
 using System.Net.Http.Headers;
 using eShop.ApiGateway.Tests.Support;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 
 namespace eShop.ApiGateway.Tests;

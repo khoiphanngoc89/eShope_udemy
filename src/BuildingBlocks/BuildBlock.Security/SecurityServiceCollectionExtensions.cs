@@ -1,11 +1,9 @@
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
-using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
 
 namespace BuildBlock.Security;
@@ -57,7 +55,7 @@ public static class SecurityServiceCollectionExtensions
         services.AddTransient<Microsoft.AspNetCore.Authentication.IClaimsTransformation, KeycloakRolesClaimsTransformation>();
         services.AddAuthorization(options =>
         {
-            options.AddPolicy(EShopPolicies.CatalogRead, policy => policy.RequireAssertion(_ => true));
+            options.AddPolicy(EShopPolicies.CatalogRead, policy => policy.RequireAuthenticatedUser());
             options.AddPolicy(EShopPolicies.CatalogWrite, policy => policy.RequireRole(EShopRoles.CatalogManager, EShopRoles.Administrator));
             options.AddPolicy(EShopPolicies.CatalogImport, policy => policy.RequireRole(EShopRoles.Administrator));
         });

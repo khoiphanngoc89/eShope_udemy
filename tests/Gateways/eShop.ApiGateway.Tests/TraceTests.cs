@@ -9,6 +9,7 @@ public sealed class TraceTests
     {
         await using var factory = new GatewayFactory();
         using var client = factory.CreateClient();
+        client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", GatewayFactory.CreateToken(roles: ["Customer"]));
 
         using var response = await client.GetAsync("/api/catalog/products");
 
@@ -24,6 +25,7 @@ public sealed class TraceTests
         const string spanId = "00f067aa0ba902b7";
         await using var factory = new GatewayFactory();
         using var client = factory.CreateClient();
+        client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", GatewayFactory.CreateToken(roles: ["Customer"]));
         client.DefaultRequestHeaders.TryAddWithoutValidation("traceparent", $"00-{traceId}-{spanId}-01");
 
         using var response = await client.GetAsync("/api/catalog/products");
@@ -39,6 +41,7 @@ public sealed class TraceTests
     {
         await using var factory = new GatewayFactory();
         using var client = factory.CreateClient();
+        client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", GatewayFactory.CreateToken(roles: ["Customer"]));
         client.DefaultRequestHeaders.TryAddWithoutValidation("traceparent", "not-a-traceparent");
 
         using var response = await client.GetAsync("/api/catalog/products");

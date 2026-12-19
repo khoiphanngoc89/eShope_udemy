@@ -6,7 +6,6 @@ namespace eShop.Catalog.Api.Services;
 
 internal sealed record WorksheetRow(int RowNumber, Dictionary<int, string> Cells);
 
-/// <summary>Reads the non-empty rows of one worksheet in an .xlsx file.</summary>
 internal static class XlsxWorksheet
 {
     private static readonly XNamespace SpreadsheetNamespace = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
@@ -103,33 +102,29 @@ internal static class XlsxWorksheet
                 ?? throw new InvalidDataException("A worksheet cell is missing its reference.");
             var column = GetColumnIndex(reference);
             var type = (string?)cell.Attribute("t");
-            string value;
-            if (type == "inlineStr")
-            {
-                value = string.Concat(cell.Descendants(SpreadsheetNamespace + "t").Select(text => text.Value));
-            }
-            else
-            {
-                var rawValue = (string?)cell.Element(SpreadsheetNamespace + "v") ?? string.Empty;
-                if (type == "s" && int.TryParse(rawValue, NumberStyles.None, CultureInfo.InvariantCulture, out var index))
-                {
-                    if (index < 0 || index >= sharedStrings.Count)
-                    {
-                        throw new InvalidDataException($"Shared string index '{index}' is out of range.");
-                    }
-
-                    value = sharedStrings[index];
-                }
-                else
-                {
-                    value = rawValue;
-                }
-            }
-
+            var value = ReadCellValue(cell, type, sharedStrings);
             cells[column] = value;
         }
 
         return cells;
+    }
+
+    private static string ReadCellValue(XElement cell, string? type, IReadOnlyList<string> sharedStrings)
+    {
+        if (type == "inlineStr")
+        {
+            return string.Concat(cell.Descendants(SpreadsheetNamespace + "t").Select(text => text.Value));
+        }
+
+        var rawValue = (string?)cell.Element(SpreadsheetNamespace + "v") ?? string.Empty;
+        if (type != "s" || !int.TryParse(rawValue, NumberStyles.None, CultureInfo.InvariantCulture, out var index))
+        {
+            return rawValue;
+        }
+
+        return index >= 0 && index < sharedStrings.Count
+            ? sharedStrings[index]
+            : throw new InvalidDataException($"Shared string index '{index}' is out of range.");
     }
 
     private static int GetColumnIndex(string cellReference)

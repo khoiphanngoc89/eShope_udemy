@@ -17,7 +17,6 @@ public sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logge
             ValidationException => Message(exception.Message, StatusCodes.Status400BadRequest),
             SearchIndexUnavailableException => Unavailable(exception, "Search index is unavailable"),
             ServiceUnavailableException => Unavailable(exception, "Service is unavailable"),
-            // Request binding failures carry their own client error status.
             BadHttpRequestException bad => Results.Problem(statusCode: bad.StatusCode),
             _ => Unexpected(exception)
         };
@@ -29,14 +28,12 @@ public sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logge
     private static IResult Message(string message, int statusCode) =>
         Results.Json(new { message }, statusCode: statusCode);
 
-    // The reason can name internal hosts or indices, so only the log gets it.
     private IResult Unavailable(Exception exception, string message)
     {
         logger.LogError(exception, "Dependency unavailable");
         return Message(message, StatusCodes.Status503ServiceUnavailable);
     }
 
-    // The exception text can hold internal details, so it goes to the log and not to the client.
     private IResult Unexpected(Exception exception)
     {
         logger.LogError(exception, "Unhandled exception");

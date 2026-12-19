@@ -6,7 +6,8 @@ Deploy, connect, redeploy, check and stop the local stack. Overview: [repository
 
 | Service | Port-forward or Compose | k3s NodePort | In-stack | Sign-in / notes |
 |---------|-------------------------|--------------|----------|-----------------|
-| API Gateway / Catalog | http://localhost:8088/api/catalog/products | | `catalogapi:8080` via gateway | no auth |
+| API Gateway / Catalog docs | http://localhost:8088/api/catalog/docs | | `catalogapi:8080` via gateway | needs a token (sign in with Swagger or `scripts/dev-token.sh`) |
+| Swagger UI | http://localhost:8088/api/catalog/docs | | via gateway | public page; click Authorize, client `eshop-dev-cli`, user `customer1` / `manager1` / `admin1` (passwords in the dev realm, e.g. `admin1` / `Dev-admin1!`) |
 | Grafana (`lgtm`) | http://localhost:3000 | `http://<wsl-ip>:30000` | `lgtm:3000` | Keycloak; Administrator only |
 | Grafana Ops/Infra | http://localhost:3000/d/eshop-ops-infra/ops-infra | `http://<wsl-ip>:30000/d/eshop-ops-infra/ops-infra` | | product-stack health, CPU, RAM |
 | Kafka UI | http://localhost:8080 | `http://<wsl-ip>:30080` | | filter topics `eshop.catalog.sync` |
@@ -45,7 +46,7 @@ In Ubuntu WSL:
 bash deploy/k8s/deploy-local.sh
 ```
 
-In Windows PowerShell (runs the same script inside WSL; add `-Distro <name>` if your distribution is not `Ubuntu`):
+In Windows PowerShell (**does everything**: installs missing systemd, k3s, .NET 10, openssl and python3 inside WSL, then runs the same script; no sudo prompt; add `-Distro <name>` if your distribution is not `Ubuntu`; only WSL itself must already be installed):
 
 ```powershell
 .\deploy\k8s\deploy-local.ps1
