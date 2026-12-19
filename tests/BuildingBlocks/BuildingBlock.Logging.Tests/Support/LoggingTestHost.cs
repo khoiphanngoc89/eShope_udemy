@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 
-namespace BuildBlock.Logging.Tests.Support;
+namespace BuildingBlock.Logging.Tests.Support;
 
 public static class LoggingTestHost
 {

@@ -552,10 +552,10 @@ When a service calls another service while handling a user request, it passes th
 
 ```csharp
 builder.Services.AddHttpClient("orders", c => c.BaseAddress = new Uri("http://orders.orders.svc:8080"))
-    .AddUserTokenForwarding();   // BuildBlock.Security.Forwarding
+    .AddUserTokenForwarding();   // BuildingBlock.Security.Forwarding
 ```
 
 - The token is copied only to hosts listed in `Security:ForwardTo` (default `*.svc`, `*.svc.cluster.local`); other hosts get no token. A call made without a user token (for example a background job) carries none.
 - The receiving service uses `AddEShopAuthentication` with the same audience `eshop-api` and reads the user from claims (`sub`, `preferred_username`, `realm_access.roles`); `X-User-*` headers are ignored and stripped at YARP.
 - The header value is never logged. Every service shares the audience `eshop-api`, so the 600-second token lifetime is the limit if a service leaks a token.
-- Proof: `tests/BuildingBlocks/BuildBlock.Security.Tests/TokenForwardingTests.cs` (two in-process services).
+- Proof: `tests/BuildingBlocks/BuildingBlock.Security.Tests/TokenForwardingTests.cs` (two in-process services).

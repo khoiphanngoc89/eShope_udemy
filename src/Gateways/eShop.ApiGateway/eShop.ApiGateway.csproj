@@ -13,7 +13,7 @@
     <PackageReference Include="Yarp.ReverseProxy" Version="2.3.0" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="../../BuildingBlocks/BuildBlock.Logging/BuildBlock.Logging.csproj" />
-    <ProjectReference Include="../../BuildingBlocks/BuildBlock.Security/BuildBlock.Security.csproj" />
+    <ProjectReference Include="../../BuildingBlocks/BuildingBlock.Logging/BuildingBlock.Logging.csproj" />
+    <ProjectReference Include="../../BuildingBlocks/BuildingBlock.Security/BuildingBlock.Security.csproj" />
   </ItemGroup>
 </Project>

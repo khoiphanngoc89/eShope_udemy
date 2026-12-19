@@ -1,6 +1,6 @@
 using eShop.Catalog.Api.OpenApi;
 namespace eShop.Catalog.Api.Products.CreateProduct;
-using BuildBlock.Security;
+using BuildingBlock.Security;
 
 public sealed record CreateProductRequest(
     string Name,

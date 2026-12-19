@@ -1,6 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 
-namespace BuildBlock.Security.Forwarding;
+namespace BuildingBlock.Security.Forwarding;
 
 public static class UserTokenForwardingExtensions
 {

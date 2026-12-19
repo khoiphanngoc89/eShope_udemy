@@ -2,8 +2,8 @@
   <Folder Name="/src/" />
   <Folder Name="/src/BuildingBlocks/">
     <Project Path="src/BuildingBlocks/BuildingBlock.Core/BuildingBlock.Core.csproj" />
-    <Project Path="src/BuildingBlocks/BuildBlock.Logging/BuildBlock.Logging.csproj" />
-    <Project Path="src/BuildingBlocks/BuildBlock.Security/BuildBlock.Security.csproj" />
+    <Project Path="src/BuildingBlocks/BuildingBlock.Logging/BuildingBlock.Logging.csproj" />
+    <Project Path="src/BuildingBlocks/BuildingBlock.Security/BuildingBlock.Security.csproj" />
   </Folder>
   <Folder Name="/src/Services/">
     <Project Path="src/Services/eShop.Catalog.Api/eShop.Catalog.Api.csproj" />
@@ -13,8 +13,8 @@
   </Folder>
   <Folder Name="/tests/" />
   <Folder Name="/tests/BuildingBlocks/">
-    <Project Path="tests/BuildingBlocks/BuildBlock.Security.Tests/BuildBlock.Security.Tests.csproj" />
-    <Project Path="tests/BuildingBlocks/BuildBlock.Logging.Tests/BuildBlock.Logging.Tests.csproj" />
+    <Project Path="tests/BuildingBlocks/BuildingBlock.Security.Tests/BuildingBlock.Security.Tests.csproj" />
+    <Project Path="tests/BuildingBlocks/BuildingBlock.Logging.Tests/BuildingBlock.Logging.Tests.csproj" />
     <Project Path="tests/BuildingBlocks/BuildingBlock.Core.Tests/BuildingBlock.Core.Tests.csproj" />
   </Folder>
   <Folder Name="/tests/Services/">

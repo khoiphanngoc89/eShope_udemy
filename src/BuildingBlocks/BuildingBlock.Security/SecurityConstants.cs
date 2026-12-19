@@ -1,4 +1,4 @@
-namespace BuildBlock.Security;
+namespace BuildingBlock.Security;
 
 public static class EShopRoles
 {

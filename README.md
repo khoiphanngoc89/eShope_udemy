@@ -45,8 +45,8 @@ Reads are eventually consistent: a saved product is readable only after search s
 | Project | Role |
 |---------|------|
 | [BuildingBlock.Core](src/BuildingBlocks/BuildingBlock.Core/) | Shared CQRS markers and behaviors, Carter registration, repository and unit of work, search store and indexer |
-| [BuildBlock.Logging](src/BuildingBlocks/BuildBlock.Logging/) | Shared Serilog and OTLP logging |
-| [BuildBlock.Security](src/BuildingBlocks/BuildBlock.Security/) | Keycloak JWT authentication, role policies, user-token forwarding |
+| [BuildingBlock.Logging](src/BuildingBlocks/BuildingBlock.Logging/) | Shared Serilog and OTLP logging |
+| [BuildingBlock.Security](src/BuildingBlocks/BuildingBlock.Security/) | Keycloak JWT authentication, role policies, user-token forwarding |
 | [eShop.Catalog.Api](src/Services/eShop.Catalog.Api/) | Catalog HTTP API |
 | [eShop.ApiGateway](src/Gateways/eShop.ApiGateway/) | YARP gateway behind nginx |
 
@@ -124,7 +124,7 @@ Every client request goes **client → nginx (edge) → YARP (.NET gateway) → 
 
 Sign-in follows the same path: client → nginx → YARP → Keycloak. Only the sign-in endpoints are routed; the admin console and `master` realm are not. For development administration (including `gateway-rbac-check.sh --promote`) run `ADMIN_PORT_FORWARD=true bash deploy/k8s/port-forward-localhost.sh`, which opens `http://localhost:8180/auth` on this machine only. Sign-in through the HTTPS port 8443 is not supported.
 
-Grafana, Kibana and Kafka UI also sign in through Keycloak (Administrator only). Services that call other services forward the user's token with `AddUserTokenForwarding()` from `BuildBlock.Security`.
+Grafana, Kibana and Kafka UI also sign in through Keycloak (Administrator only). Services that call other services forward the user's token with `AddUserTokenForwarding()` from `BuildingBlock.Security`.
 
 ### Diagrams
 
@@ -199,7 +199,7 @@ eShop.slnx
 src/
   BuildingBlocks/
     BuildingBlock.Core/     CQRS, Carter, repository / unit of work, search
-    BuildBlock.Logging/     Serilog + OTLP; AddAppLogging()
+    BuildingBlock.Logging/     Serilog + OTLP; AddAppLogging()
   Services/
     eShop.Catalog.Api/      HTTP API, Marten, product create/update/import/get/browse
 tests/                      Isolated suites (no live Postgres, no Grafana)

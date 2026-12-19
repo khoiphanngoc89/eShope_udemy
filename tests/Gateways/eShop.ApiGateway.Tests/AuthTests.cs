@@ -1,6 +1,6 @@
 using eShop.ApiGateway.Tests.Support;
 using System.Net.Http.Headers;
-using BuildBlock.Security;
+using BuildingBlock.Security;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;

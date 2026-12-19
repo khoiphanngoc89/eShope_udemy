@@ -1,5 +1,5 @@
-using BuildBlock.Logging.Extensions;
-using BuildBlock.Security;
+using BuildingBlock.Logging.Extensions;
+using BuildingBlock.Security;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.RateLimiting;
 using OpenTelemetry.Metrics;

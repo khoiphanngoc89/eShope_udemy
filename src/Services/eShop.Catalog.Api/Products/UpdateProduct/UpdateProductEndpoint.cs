@@ -1,5 +1,5 @@
 using eShop.Catalog.Api.OpenApi;
-using BuildBlock.Security;
+using BuildingBlock.Security;
 
 namespace eShop.Catalog.Api.Products.UpdateProduct;
 

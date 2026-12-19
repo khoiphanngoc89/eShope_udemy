@@ -18,7 +18,7 @@ Restore from the repo root with `dotnet restore eShop.slnx`. `dotnet build`, `do
 | | OpenTelemetry.Exporter.OpenTelemetryProtocol | 1.20.1 | OTLP export |
 | | OpenTelemetry.Instrumentation.AspNetCore | 1.20.1 | ASP.NET metrics |
 | | OpenTelemetry.Instrumentation.Http | 1.20.1 | HTTP client metrics |
-| `BuildBlock.Logging` | Serilog.AspNetCore | 9.0.0 | Request logging |
+| `BuildingBlock.Logging` | Serilog.AspNetCore | 9.0.0 | Request logging |
 | | Serilog.Enrichers.Environment | 3.0.1 | Environment enricher |
 | | Serilog.Sinks.OpenTelemetry | 4.2.0 | Logs → OTLP / Loki |
 | `eShop.Catalog.Api` | Marten | 9.54.2 | Product documents |

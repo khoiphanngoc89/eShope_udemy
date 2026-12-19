@@ -22,8 +22,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\BuildingBlocks\BuildingBlock.Core\BuildingBlock.Core.csproj" />
-    <ProjectReference Include="..\..\BuildingBlocks\BuildBlock.Logging\BuildBlock.Logging.csproj" />
-    <ProjectReference Include="..\..\BuildingBlocks\BuildBlock.Security\BuildBlock.Security.csproj" />
+    <ProjectReference Include="..\..\BuildingBlocks\BuildingBlock.Logging\BuildingBlock.Logging.csproj" />
+    <ProjectReference Include="..\..\BuildingBlocks\BuildingBlock.Security\BuildingBlock.Security.csproj" />
   </ItemGroup>
 
   <ItemGroup>

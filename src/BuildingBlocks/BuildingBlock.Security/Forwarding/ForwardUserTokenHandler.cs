@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
-namespace BuildBlock.Security.Forwarding;
+namespace BuildingBlock.Security.Forwarding;
 
 public sealed class ForwardUserTokenHandler(
     IHttpContextAccessor accessor,

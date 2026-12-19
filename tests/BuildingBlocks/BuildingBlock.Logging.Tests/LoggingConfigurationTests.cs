@@ -1,4 +1,4 @@
-namespace BuildBlock.Logging.Tests;
+namespace BuildingBlock.Logging.Tests;
 
 public class LoggingConfigurationTests
 {

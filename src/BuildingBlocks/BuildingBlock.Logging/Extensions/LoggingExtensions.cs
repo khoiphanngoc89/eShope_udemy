@@ -1,4 +1,4 @@
-using BuildBlock.Logging.Enrichers;
+using BuildingBlock.Logging.Enrichers;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -7,7 +7,7 @@ using Serilog;
 using Serilog.Core;
 using Serilog.Events;
 
-namespace BuildBlock.Logging.Extensions;
+namespace BuildingBlock.Logging.Extensions;
 
 public static class LoggingExtensions
 {

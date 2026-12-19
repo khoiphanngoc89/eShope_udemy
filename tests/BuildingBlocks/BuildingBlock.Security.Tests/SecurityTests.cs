@@ -9,7 +9,7 @@ using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Xunit;
 
-namespace BuildBlock.Security.Tests;
+namespace BuildingBlock.Security.Tests;
 
 public sealed class SecurityTests
 {

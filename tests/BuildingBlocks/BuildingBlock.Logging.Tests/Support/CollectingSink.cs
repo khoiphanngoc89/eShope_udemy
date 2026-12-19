@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
 
-namespace BuildBlock.Logging.Tests.Support;
+namespace BuildingBlock.Logging.Tests.Support;
 
 public sealed class CollectingSink : ILogEventSink
 {

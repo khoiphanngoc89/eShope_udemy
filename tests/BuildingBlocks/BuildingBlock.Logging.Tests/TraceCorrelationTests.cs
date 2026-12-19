@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace BuildBlock.Logging.Tests;
+namespace BuildingBlock.Logging.Tests;
 
 public class TraceCorrelationTests
 {

@@ -1,7 +1,7 @@
 using eShop.Catalog.Api.OpenApi;
 
 namespace eShop.Catalog.Api.Products.ImportProducts;
-using BuildBlock.Security;
+using BuildingBlock.Security;
 
 public sealed record ImportProductsResponse(int ImportedCount);
 public sealed class ImportProductEndpoint : ICarterModule

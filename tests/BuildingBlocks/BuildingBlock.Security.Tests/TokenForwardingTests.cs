@@ -4,7 +4,7 @@ using System.Net.Http.Headers;
 using System.Security.Claims;
 using System.Text;
 using System.Text.Json;
-using BuildBlock.Security.Forwarding;
+using BuildingBlock.Security.Forwarding;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.TestHost;
@@ -14,7 +14,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
 using Xunit;
 
-namespace BuildBlock.Security.Tests;
+namespace BuildingBlock.Security.Tests;
 
 public sealed class TokenForwardingTests : IAsyncLifetime
 {

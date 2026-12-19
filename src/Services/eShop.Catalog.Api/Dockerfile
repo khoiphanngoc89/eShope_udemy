@@ -7,7 +7,7 @@ ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 COPY ["src/Services/eShop.Catalog.Api/eShop.Catalog.Api.csproj", "src/Services/eShop.Catalog.Api/"]
 COPY ["src/BuildingBlocks/BuildingBlock.Core/BuildingBlock.Core.csproj", "src/BuildingBlocks/BuildingBlock.Core/"]
-COPY ["src/BuildingBlocks/BuildBlock.Logging/BuildBlock.Logging.csproj", "src/BuildingBlocks/BuildBlock.Logging/"]
+COPY ["src/BuildingBlocks/BuildingBlock.Logging/BuildingBlock.Logging.csproj", "src/BuildingBlocks/BuildingBlock.Logging/"]
 RUN dotnet restore "src/Services/eShop.Catalog.Api/eShop.Catalog.Api.csproj"
 COPY src/ src/
 WORKDIR /src/src/Services/eShop.Catalog.Api

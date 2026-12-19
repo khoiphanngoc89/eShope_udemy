@@ -1,4 +1,4 @@
-using BuildBlock.Logging.Extensions;
+using BuildingBlock.Logging.Extensions;
 using BuildingBlock.Core.Exceptions;
 using BuildingBlock.Core.Search;
 using eShop.Catalog.Api.Data;
@@ -10,7 +10,7 @@ using Microsoft.Extensions.Options;
 using eShop.Catalog.Api.Options;
 using JasperFx;
 using JasperFx.OpenTelemetry;
-using BuildBlock.Security;
+using BuildingBlock.Security;
 using eShop.Catalog.Api.OpenApi;
 using Microsoft.AspNetCore.Authorization;
 

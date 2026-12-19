@@ -2,7 +2,7 @@ using Serilog.Core;
 using Serilog.Events;
 using System.Text.RegularExpressions;
 
-namespace BuildBlock.Logging.Enrichers;
+namespace BuildingBlock.Logging.Enrichers;
 
 internal sealed class SensitiveDataEnricher : ILogEventEnricher
 {

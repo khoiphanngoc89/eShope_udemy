@@ -6,7 +6,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 
-namespace BuildBlock.Security;
+namespace BuildingBlock.Security;
 
 public static class SecurityServiceCollectionExtensions
 {

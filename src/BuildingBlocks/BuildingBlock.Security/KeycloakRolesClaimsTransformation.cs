@@ -2,7 +2,7 @@ using System.Security.Claims;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authentication;
 
-namespace BuildBlock.Security;
+namespace BuildingBlock.Security;
 
 public sealed class KeycloakRolesClaimsTransformation : IClaimsTransformation
 {

@@ -1,5 +1,5 @@
-global using BuildBlock.Logging.Extensions;
-global using BuildBlock.Logging.Tests.Support;
+global using BuildingBlock.Logging.Extensions;
+global using BuildingBlock.Logging.Tests.Support;
 global using Microsoft.AspNetCore.Builder;
 global using Microsoft.Extensions.DependencyInjection;
 global using Microsoft.Extensions.Logging;
