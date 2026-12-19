@@ -1,0 +1,23 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: identity
+resources:
+  - ../base
+configMapGenerator:
+  - name: keycloak-realm-dev
+    files:
+      - eshop-realm.dev.json
+patches:
+  - patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: keycloak
+        namespace: identity
+      spec:
+        template:
+          spec:
+            volumes:
+              - name: realm-import
+                configMap:
+                  name: keycloak-realm-dev

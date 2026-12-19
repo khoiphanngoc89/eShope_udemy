@@ -15,7 +15,7 @@ public abstract class GenericRepository<T>(IDocumentSession session) : Repositor
 
     private void Store(T entity, Action<DateTimeOffset>? change = null)
     {
-        var documentSession = Session; // throws once disposed, before the entity is touched
+        var documentSession = Session;
         var now = DateTimeOffset.UtcNow;
         change?.Invoke(now);
         entity.LastModified = now;

@@ -153,7 +153,8 @@ spec:
             - -c
             - |
               until curl -sf http://connect:8083/; do sleep 2; done
-              until curl -sf http://catalogapi.catalog.svc:8080/; do sleep 2; done
+              # No wait for catalogapi here: its NetworkPolicy only admits the gateway.
+              # The wait-product-table init container already proves Catalog is up.
               if ! curl -sf http://connect:8083/connectors/eshop-catalog-product >/dev/null; then
                 curl -sf -X POST http://connect:8083/connectors -H "Content-Type: application/json" --data @/connector.json
               fi

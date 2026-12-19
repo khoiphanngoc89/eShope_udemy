@@ -1,0 +1,92 @@
+/* eShop API docs: three-pane layout around Swagger UI (header, left menu, page, right outline). */
+:root {
+  --bg: #f8fafc; --panel: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
+  --accent: #4f46e5; --accent-soft: #eef2ff; --code: #f1f5f9; --header-h: 64px; --left-w: 280px; --right-w: 260px;
+}
+html[data-theme="dark"] {
+  --bg: #0b1020; --panel: #111833; --text: #e2e8f0; --muted: #94a3b8; --border: #1f2a4d;
+  --accent: #a5b4fc; --accent-soft: #1b2450; --code: #0f1630;
+}
+html, body { background: var(--bg); color: var(--text); margin: 0; }
+body, .swagger-ui, .swagger-ui .btn, .swagger-ui input, .swagger-ui select, .swagger-ui textarea,
+.swagger-ui .opblock-tag, .swagger-ui .opblock .opblock-summary-description {
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+code, pre, .swagger-ui .microlight, .swagger-ui .opblock-summary-path { font-family: "Cascadia Code", Consolas, "SF Mono", Menlo, monospace; }
+
+/* ---- header (the Swagger top bar, restyled) ---- */
+.swagger-ui .topbar {
+  position: fixed; inset: 0 0 auto 0; z-index: 60; height: var(--header-h); box-sizing: border-box; padding: 0 24px;
+  background: var(--panel); border-bottom: 1px solid var(--border); display: flex; align-items: center;
+}
+.swagger-ui .topbar .topbar-wrapper { display: flex; align-items: center; gap: 20px; width: 100%; max-width: none; padding: 0; }
+.swagger-ui .topbar a.link { display: none; }
+.docs-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+.docs-logo { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #6366f1, #3b82f6); color: #fff;
+  display: grid; place-items: center; font-weight: 800; }
+.docs-pill { border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: .8rem; color: var(--muted); background: var(--panel); }
+.docs-search { flex: 1; display: flex; justify-content: center; }
+.docs-search input { width: min(420px, 100%); box-sizing: border-box; border: 1px solid var(--border); border-radius: 999px; padding: 9px 16px;
+  background: var(--panel); color: var(--text); font-size: .9rem; outline: none; }
+.docs-search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.docs-links { display: flex; align-items: center; gap: 6px; }
+.docs-links a, .docs-links button { border: 0; background: none; color: var(--text); font: inherit; font-size: .88rem; padding: 8px 12px; border-radius: 999px;
+  cursor: pointer; text-decoration: none; }
+.docs-links a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.docs-links button { border: 1px solid var(--border); width: 36px; height: 36px; padding: 0; }
+.swagger-ui .topbar .download-url-wrapper { display: flex; align-items: center; gap: 8px; margin: 0; }
+.swagger-ui .topbar .download-url-wrapper .select-label { margin: 0; color: var(--muted); font-size: .8rem; }
+.swagger-ui .topbar .download-url-wrapper .select-label span { display: none; }
+.swagger-ui .topbar .download-url-wrapper select { border: 1px solid var(--border); border-radius: 8px; background: var(--panel); color: var(--text); padding: 6px 10px; box-shadow: none; }
+
+/* ---- left menu and right outline ---- */
+.docs-left, .docs-right { position: fixed; top: var(--header-h); bottom: 0; overflow-y: auto; box-sizing: border-box; background: var(--panel); z-index: 40; }
+.docs-left { left: 0; width: var(--left-w); border-right: 1px solid var(--border); padding: 16px 0 32px; }
+.docs-right { right: 0; width: var(--right-w); border-left: 1px solid var(--border); padding: 24px 20px; }
+.docs-left h2 { margin: 4px 24px 12px; font-size: 1.5rem; }
+.docs-group { border-top: 1px solid var(--border); }
+.docs-group > button { width: 100%; display: flex; justify-content: space-between; align-items: center; border: 0; background: none; color: var(--text);
+  font: inherit; font-weight: 600; padding: 14px 24px; cursor: pointer; }
+.docs-group.closed .docs-items { display: none; }
+.docs-items { padding: 0 12px 12px; }
+.docs-item { display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; text-align: left; border: 1px solid transparent; background: none;
+  color: var(--text); font: inherit; font-size: .9rem; padding: 9px 12px; border-radius: 12px; cursor: pointer; }
+.docs-item:hover { background: var(--bg); }
+.docs-item.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.docs-method { font-size: .66rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); min-width: 34px; text-align: center; }
+.docs-method.get { color: #0f766e; } .docs-method.post { color: #1d4ed8; } .docs-method.put { color: #b45309; } .docs-method.delete { color: #b91c1c; }
+.docs-right h3 { margin: 0 0 14px; font-size: 1.15rem; }
+.docs-right a { display: block; padding: 7px 12px; border-radius: 10px; color: var(--muted); font-size: .85rem; text-decoration: none; }
+.docs-right a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.docs-right .docs-section { margin: 16px 0 6px 12px; font-size: .8rem; font-weight: 700; color: var(--text); }
+.docs-help { margin-top: 28px; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; font-size: .82rem; color: var(--muted); background: var(--bg); }
+.docs-help strong { display: block; color: var(--text); margin-bottom: 6px; }
+.docs-help code { background: var(--code); padding: 1px 5px; border-radius: 4px; }
+
+/* ---- page ---- */
+#swagger-ui { padding-top: var(--header-h); margin: 0 var(--right-w) 0 var(--left-w); }
+.swagger-ui .wrapper { max-width: 900px; padding: 0 40px 64px; }
+.swagger-ui .info { margin: 36px 0 20px; }
+.swagger-ui .info::before { content: "Home  \203A  API Reference  \203A  Catalog"; display: block; margin-bottom: 18px; font-size: .82rem; color: var(--muted); }
+.swagger-ui .info .title { font-size: 2.4rem; font-weight: 700; color: var(--text); }
+.swagger-ui .info .title small { background: var(--accent); border-radius: 999px; }
+.swagger-ui .info p, .swagger-ui .info li, .swagger-ui .info a, .swagger-ui .info .base-url { color: var(--muted); font-size: .95rem; }
+.swagger-ui .info code { background: var(--code); border-radius: 5px; padding: 1px 6px; }
+.swagger-ui .scheme-container { background: transparent; box-shadow: none; padding: 0 0 16px; border-bottom: 1px solid var(--border); margin: 0 0 24px; }
+.swagger-ui .btn.authorize { color: var(--accent); border-color: var(--accent); border-radius: 10px; }
+.swagger-ui .btn.authorize svg { fill: var(--accent); }
+.swagger-ui .opblock-tag { border-bottom: 1px solid var(--border); font-size: 1.5rem; color: var(--text); }
+.swagger-ui .opblock { border-radius: 14px; box-shadow: none; background: var(--panel); border-width: 1px; margin: 0 0 14px; }
+.swagger-ui .opblock .opblock-summary-path, .swagger-ui .opblock .opblock-summary-description { color: var(--text); }
+.swagger-ui .filter-container { display: none; }
+.swagger-ui .scroll-to-top { scroll-margin-top: 90px; }
+.swagger-ui .opblock, .swagger-ui .opblock-tag-section { scroll-margin-top: calc(var(--header-h) + 16px); }
+html[data-theme="dark"] .swagger-ui .wrapper { filter: invert(90%) hue-rotate(180deg); }
+html[data-theme="dark"] .swagger-ui .wrapper .info::before { filter: none; }
+
+@media (max-width: 1180px) {
+  .docs-right { display: none; } #swagger-ui { margin-right: 0; }
+}
+@media (max-width: 860px) {
+  .docs-left, .docs-search, .docs-links a { display: none; } #swagger-ui { margin-left: 0; } .swagger-ui .wrapper { padding: 0 16px 48px; }
+}

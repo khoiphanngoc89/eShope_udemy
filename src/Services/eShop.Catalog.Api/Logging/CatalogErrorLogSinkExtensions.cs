@@ -57,7 +57,7 @@ public static class CatalogErrorLogSinkExtensions
             }
             catch (Exception)
             {
-                // Fail-open: console + OTLP/Loki still receive the event.
+                return;
             }
         }
     }

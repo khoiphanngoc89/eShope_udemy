@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: gateway
+resources:
+  - apigateway.yaml
+  - nginx.yaml
+  - networkpolicies.yaml
+configMapGenerator:
+  - name: nginx-config
+    files:
+      - nginx.conf
+      - locations.conf
+  - name: nginx-limits
+    files:
+      - limits.conf
+      - limit-req.conf
+      - trusted-proxies.conf
+    options:
+      disableNameSuffixHash: true

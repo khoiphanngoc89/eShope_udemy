@@ -539,11 +539,16 @@ kubeconfig*
 eshop-catalog-api-local.tar
 
 # Local agent tooling, generated analysis, and planning files
-/.claude/
-/.cursor/
 /.specify/
 /.agents/
 /graphify-out/
-/graphify_out/
+eshop-api-gateway-local.tar
 /specs/
 /specify/
+/.github/
+.claude/skills/solid-review/SKILL.md
+.claude/skills/speckit-*
+.cursor/rules/speckit-*
+.cursor/skills/speckit-*
+deploy/k8s/deploy-local.ps1
+/.agent/

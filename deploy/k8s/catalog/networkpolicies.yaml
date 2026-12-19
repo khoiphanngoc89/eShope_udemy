@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: catalogapi-ingress
+  namespace: catalog
+spec:
+  podSelector:
+    matchLabels:
+      app: catalogapi
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: gateway
+          podSelector:
+            matchLabels:
+              app: apigateway
+      ports:
+        - protocol: TCP
+          port: 8080

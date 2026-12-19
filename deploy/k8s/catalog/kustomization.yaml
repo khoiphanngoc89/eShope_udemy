@@ -6,3 +6,4 @@ resources:
   - catalogdb-pvc.yaml
   - catalogdb.yaml
   - catalogapi.yaml
+  - networkpolicies.yaml

@@ -15,6 +15,7 @@ configMapGenerator:
   - name: lgtm-grafana-dashboards
     files:
       - ops-infra.json
+      - gateway-dashboard.json
   - name: lgtm-grafana-dashboard-provider
     files:
       - eshop-dashboards.yaml

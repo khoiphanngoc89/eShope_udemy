@@ -1,6 +1,4 @@
 using BuildingBlock.Core.Abstractions;
-using BuildingBlock.Core.Abstractions.Cqrs;
-using BuildingBlock.Core.Models;
 
 namespace BuildingBlock.Core.Data;
 

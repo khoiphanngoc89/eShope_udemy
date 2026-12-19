@@ -10,7 +10,7 @@ Writes go to PostgreSQL through `CatalogUnitOfWork` and `ProductRepository`. Rea
 
 ## Endpoints
 
-Host port **5000** → container **8080** (`catalogapi:8080` in-stack). HTTP only, no auth, no public delete or activate routes. Swagger is on in Development.
+Host port **5000** → container **8080** (`catalogapi:8080` in-stack). HTTP only, no public delete or activate routes. Reads need a signed-in user; writes need a role. The docs page and OpenAPI document are public and on in Development only.
 
 | What | Method | Path | Reads |
 |------|--------|------|-------|
@@ -20,7 +20,7 @@ Host port **5000** → container **8080** (`catalogapi:8080` in-stack). HTTP onl
 | Get product by id | `GET` | `/products/{id}` | Elasticsearch `catalog-products` |
 | Update product | `PUT` | `/products/{id}` | catalog store (write) |
 | OpenAPI document | `GET` | `/openapi/v1.json` |
-| Swagger UI | `GET` | `/swagger` |
+| API docs (Swagger UI) | `GET` | `/docs` (through the gateway: `/api/catalog/docs`) |
 
 ### Create a product
 

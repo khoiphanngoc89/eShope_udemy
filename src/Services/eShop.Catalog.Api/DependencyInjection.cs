@@ -1,5 +1,5 @@
-using BuildBlock.Logging.Extensions;
-using BuildingBlock.Core.Extensions;
+using BuildingBlock.Logging.Extensions;
+using BuildingBlock.Core.Exceptions;
 using BuildingBlock.Core.Search;
 using eShop.Catalog.Api.Data;
 using eShop.Catalog.Api.Data.Repositories;
@@ -10,7 +10,9 @@ using Microsoft.Extensions.Options;
 using eShop.Catalog.Api.Options;
 using JasperFx;
 using JasperFx.OpenTelemetry;
-using OpenTelemetry.Metrics;
+using BuildingBlock.Security;
+using eShop.Catalog.Api.OpenApi;
+using Microsoft.AspNetCore.Authorization;
 
 namespace eShop.Catalog.Api;
 
@@ -34,9 +36,12 @@ public static class DependencyInjection
     {
         builder.AddCatalogErrorLogSink();
         builder.AddAppLogging();
-        // Add services to the container.
-        // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-        builder.Services.AddOpenApi();
+        builder.Services.AddEShopAuthentication(builder.Configuration, builder.Environment);
+        builder.Services.AddAuthorization(options => options.FallbackPolicy = new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
+        builder.Services.AddCatalogOpenApi(builder.Configuration);
+        builder.Services.AddCatalogApiVersioning();
+        builder.Services.AddProblemDetails();
+        builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
         builder.Services.ConfigureHttpJsonOptions(options =>
             options.SerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter()));
         builder.Services.AddFluentValidation();
@@ -73,8 +78,8 @@ public static class DependencyInjection
             options.Connection(databaseOptions.CatalogDb);
             options.AutoCreateSchemaObjects = AutoCreate.CreateOrUpdate;
             options.Schema.For<Product>();
-            options.OpenTelemetry.TrackConnections = TrackLevel.Normal; // Spans for DB commands
-            options.OpenTelemetry.TrackEventCounters(); // Optional: Metrics for Event Store
+            options.OpenTelemetry.TrackConnections = TrackLevel.Normal;
+            options.OpenTelemetry.TrackEventCounters();
             return options;
         }).UseLightweightSessions();
 
@@ -101,16 +106,20 @@ public static class DependencyInjection
 
         if (app.Environment.IsDevelopment())
         {
-            app.MapOpenApi();
-            // Serves the interactive Swagger UI page
+            app.MapOpenApi().AllowAnonymous();
+            app.UseCatalogDocsRedirect();
+            app.MapCatalogDocsAssets();
             app.UseSwaggerUI(options =>
             {
-                // Tell Swagger UI where to read the generated OpenAPI JSON document
-                options.SwaggerEndpoint("/openapi/v1.json", "My API v1");
+                options.AddCatalogDefinitions();
+                options.AddCatalogTheme();
             });
         }
 
+        app.UseExceptionHandler();
         app.UseHttpsRedirection();
+        app.UseAuthentication();
+        app.UseAuthorization();
         app.MapCarter();
         return app;
     }

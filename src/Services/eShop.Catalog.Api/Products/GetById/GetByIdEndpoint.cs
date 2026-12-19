@@ -1,8 +1,8 @@
-using BuildingBlock.Core.Extensions;
+using eShop.Catalog.Api.OpenApi;
+using BuildingBlock.Security;
 
 namespace eShop.Catalog.Api.Products.GetById;
 
-public sealed record GetByIdRequest(Guid Id);
 public sealed record GetByIdResponse(Product Product);
 public sealed class GetByIdEndpoint : ICarterModule
 {
@@ -14,10 +14,12 @@ public sealed class GetByIdEndpoint : ICarterModule
             return Results.Ok(result);
         })
         .WithName("GetById")
+        .RequireAuthorization(EShopPolicies.CatalogRead)
         .WithSummary("Get a product by ID")
         .WithDescription("Retrieves a product by its ID.")
         .WithTags("Products")
-        .WithException()
+        .WithVersion("1.0")
+        .ProducesAuthErrors(roleRestricted: false)
         .Produces<GetByIdResponse>(StatusCodes.Status200OK)
         .Produces(StatusCodes.Status404NotFound)
         .Produces(StatusCodes.Status503ServiceUnavailable);

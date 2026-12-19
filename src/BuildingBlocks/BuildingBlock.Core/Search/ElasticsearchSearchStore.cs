@@ -7,6 +7,8 @@ namespace BuildingBlock.Core.Search;
 
 public sealed class ElasticsearchSearchStore<T> : ISearchStore<T> where T : BaseEntity
 {
+    private const string UnavailableMessage = "Search index is unavailable";
+
     private readonly ElasticsearchClient _client;
     private readonly string _indexName;
 
@@ -45,14 +47,18 @@ public sealed class ElasticsearchSearchStore<T> : ISearchStore<T> where T : Base
             {
                 From = (query.PageNumber - 1) * query.PageSize,
                 Size = query.PageSize,
-                Query = new BoolQuery { Filter = filters }
+                Query = new BoolQuery { Filter = filters },
+                Sort =
+                [
+                    Sort(query.OrderBy, query.OrderDirection),
+                    Sort(nameof(BaseEntity.Id), OrderDirection.Asc)
+                ]
             }, cancellationToken);
 
             if (!response.IsValidResponse)
             {
                 var type = response.ElasticsearchServerError?.Error.Type;
                 var reason = response.ElasticsearchServerError?.Error.Reason;
-                // Missing index is an empty catalog, not an outage. See IsMissingIndex.
                 if (IsMissingIndex(type, reason))
                 {
                     return new PaginatedResult<T>(
@@ -64,7 +70,7 @@ public sealed class ElasticsearchSearchStore<T> : ISearchStore<T> where T : Base
                         query.OrderDirection);
                 }
 
-                throw new SearchIndexUnavailableException(reason ?? "Search index is unavailable");
+                throw new SearchIndexUnavailableException(reason ?? UnavailableMessage);
             }
 
             return new PaginatedResult<T>(
@@ -85,7 +91,7 @@ public sealed class ElasticsearchSearchStore<T> : ISearchStore<T> where T : Base
         }
         catch (Exception ex) when (IsTransportFailure(ex))
         {
-            throw new SearchIndexUnavailableException("Search index is unavailable", ex);
+            throw new SearchIndexUnavailableException(UnavailableMessage, ex);
         }
     }
 
@@ -103,7 +109,7 @@ public sealed class ElasticsearchSearchStore<T> : ISearchStore<T> where T : Base
                     return null;
                 }
 
-                throw new SearchIndexUnavailableException(reason ?? "Search index is unavailable");
+                throw new SearchIndexUnavailableException(reason ?? UnavailableMessage);
             }
 
             var document = response.Source;
@@ -119,7 +125,7 @@ public sealed class ElasticsearchSearchStore<T> : ISearchStore<T> where T : Base
         }
         catch (Exception ex) when (IsTransportFailure(ex))
         {
-            throw new SearchIndexUnavailableException("Search index is unavailable", ex);
+            throw new SearchIndexUnavailableException(UnavailableMessage, ex);
         }
     }
 
@@ -127,10 +133,15 @@ public sealed class ElasticsearchSearchStore<T> : ISearchStore<T> where T : Base
     {
         try
         {
-            var response = await _client.IndexAsync(new IndexRequest<T>(document, _indexName, document.Id), cancellationToken);
-            if (!response.IsValidResponse)
+            var request = new IndexRequest<T>(document, _indexName, document.Id)
             {
-                throw new SearchIndexUnavailableException(response.ElasticsearchServerError?.Error.Reason ?? "Search index is unavailable");
+                Version = document.LastModified.UtcTicks,
+                VersionType = VersionType.ExternalGte
+            };
+            var response = await _client.IndexAsync(request, cancellationToken);
+            if (!response.IsValidResponse && response.ApiCallDetails.HttpStatusCode != 409)
+            {
+                throw new SearchIndexUnavailableException(response.ElasticsearchServerError?.Error.Reason ?? UnavailableMessage);
             }
         }
         catch (SearchIndexUnavailableException)
@@ -143,7 +154,7 @@ public sealed class ElasticsearchSearchStore<T> : ISearchStore<T> where T : Base
         }
         catch (Exception ex) when (IsTransportFailure(ex))
         {
-            throw new SearchIndexUnavailableException("Search index is unavailable", ex);
+            throw new SearchIndexUnavailableException(UnavailableMessage, ex);
         }
     }
 
@@ -151,7 +162,11 @@ public sealed class ElasticsearchSearchStore<T> : ISearchStore<T> where T : Base
     {
         try
         {
-            await _client.DeleteAsync(new DeleteRequest(_indexName, id), cancellationToken);
+            var response = await _client.DeleteAsync(new DeleteRequest(_indexName, id), cancellationToken);
+            if (!response.IsValidResponse && response.ApiCallDetails.HttpStatusCode != 404)
+            {
+                throw new SearchIndexUnavailableException(response.ElasticsearchServerError?.Error.Reason ?? UnavailableMessage);
+            }
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -159,24 +174,13 @@ public sealed class ElasticsearchSearchStore<T> : ISearchStore<T> where T : Base
         }
         catch (Exception ex) when (IsTransportFailure(ex))
         {
-            throw new SearchIndexUnavailableException("Search index is unavailable", ex);
+            throw new SearchIndexUnavailableException(UnavailableMessage, ex);
         }
     }
 
-    // Only connectivity/transport failures mean the index is unavailable. Client
-    // cancellation and programming errors (bad query building, etc.) must not be
-    // reported as a 503 search outage. A timeout-driven cancellation (token not
-    // cancelled) is still a transport failure.
     private static bool IsTransportFailure(Exception ex) =>
         ex is Elastic.Transport.TransportException or HttpRequestException or TimeoutException or OperationCanceledException;
 
-    // Before: wildcard on the analyzed text field (e.g. name).
-    // ES standard analyzer splits "Đầm Alice - size 1 (Xanh dương)" into tokens
-    // (đầm, alice, size, 1, xanh, dương). A full-name / multi-word contains
-    // then matched no token → GET /products?name=... returned totalCount 0.
-    // After: case-insensitive contains on the whole string (name.keyword),
-    // matching InMemorySearchStore / spec "name contains, ignore case".
-    // Accent-folding is not applied: "dam" still does not match "Đầm".
     internal static WildcardQuery ContainsQuery(string field, string value) => new()
     {
         Field = $"{Camel(field)}.keyword",
@@ -184,10 +188,6 @@ public sealed class ElasticsearchSearchStore<T> : ISearchStore<T> where T : Base
         CaseInsensitive = true
     };
 
-    // Before: any invalid ES response became SearchIndexUnavailableException (HTTP 503).
-    // After import, CDC had not created catalog-products yet, so search returned
-    // "no such index [catalog-products]" even though Elasticsearch was up.
-    // After: index_not_found is an empty page. Connection / cluster failures stay 503.
     internal static bool IsMissingIndex(string? type, string? reason) =>
         string.Equals(type, "index_not_found_exception", StringComparison.OrdinalIgnoreCase)
         || (!string.IsNullOrWhiteSpace(reason)
@@ -201,6 +201,14 @@ public sealed class ElasticsearchSearchStore<T> : ISearchStore<T> where T : Base
         }
 
         filters.Add(value is decimal exact ? Term(field, (double)exact) : Term(field, value));
+    }
+
+    private static SortOptions Sort(string property, OrderDirection direction)
+    {
+        var type = typeof(T).GetProperty(property)?.PropertyType;
+        var field = type == typeof(string) || type == typeof(Guid) ? $"{Camel(property)}.keyword" : Camel(property);
+        var order = direction == OrderDirection.Asc ? SortOrder.Asc : SortOrder.Desc;
+        return new SortOptions { Field = new FieldSort { Field = field, Order = order } };
     }
 
     private static TermQuery Term(string field, object value) => new()

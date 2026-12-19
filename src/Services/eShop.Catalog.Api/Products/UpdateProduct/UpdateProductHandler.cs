@@ -1,6 +1,4 @@
-using eShop.Catalog.Api.Data;
 using eShop.Catalog.Api.Exceptions;
-using FluentValidation;
 
 namespace eShop.Catalog.Api.Products.UpdateProduct;
 

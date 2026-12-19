@@ -8,3 +8,4 @@ resources:
   - elasticsearch.yaml
   - kibana.yaml
   - kafka-ui.yaml
+  - oauth2-proxy-kibana.yaml

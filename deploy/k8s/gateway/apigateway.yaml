@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apigateway
+  namespace: gateway
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: apigateway
+  template:
+    metadata:
+      labels:
+        app: apigateway
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: apigateway
+          image: eshop-api-gateway:local
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8080
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 10
+          env:
+            - name: ASPNETCORE_URLS
+              value: http://+:8080
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: http://lgtm.viewer.svc:4318
+            - name: OTEL_EXPORTER_OTLP_PROTOCOL
+              value: http/protobuf
+            - name: OTEL_SERVICE_NAME
+              value: eShop.ApiGateway
+            - name: Serilog__WriteTo__1__Args__endpoint
+              value: http://lgtm.viewer.svc:4318
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: apigateway
+  namespace: gateway
+spec:
+  type: ClusterIP
+  selector:
+    app: apigateway
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080

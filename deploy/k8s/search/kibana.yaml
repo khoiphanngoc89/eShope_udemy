@@ -35,11 +35,10 @@ metadata:
   name: kibana
   namespace: search
 spec:
-  type: NodePort
+  type: ClusterIP
   selector:
     app: kibana
   ports:
     - name: http
       port: 5601
       targetPort: 5601
-      nodePort: 30561
